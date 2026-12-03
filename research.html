@@ -1,0 +1,2379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Shared measurement: consent defaults must precede both Google loaders. -->
+    <script id="site-tag-bootstrap" data-google-tag="GT-K8DQBD5J" data-tag-manager="GTM-5FLHSQXH">
+      (() => {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag =
+          window.gtag ||
+          function () {
+            window.dataLayer.push(arguments);
+          };
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+        });
+
+        // Local files and development hosts must not create production analytics.
+        if (!['mindversecomputing.com', 'www.mindversecomputing.com'].includes(location.hostname))
+          return;
+        const { googleTag, tagManager } = document.currentScript.dataset;
+        // Contact-page query strings can contain free-text topics; omit them.
+        let referrer = '';
+        try {
+          const previous = new URL(document.referrer);
+          referrer = previous.origin + previous.pathname;
+        } catch {}
+        gtag('set', {
+          page_location: location.origin + location.pathname,
+          page_referrer: referrer,
+        });
+        gtag('js', new Date());
+        gtag('config', googleTag);
+
+        const google = document.createElement('script');
+        google.async = true;
+        google.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleTag;
+        document.head.appendChild(google);
+
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const manager = document.createElement('script');
+        manager.async = true;
+        manager.src = 'https://www.googletagmanager.com/gtm.js?id=' + tagManager;
+        document.head.appendChild(manager);
+      })();
+    </script>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090c10" />
+    <meta name="author" content="Mindverse Computing" />
+    <meta
+      name="robots"
+      content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Research &amp; Methods — Mindverse Computing</title>
+    <meta
+      name="description"
+      content="Explore FluidPhasor, PlasmaPhasor, and proposed Agentome architectures for fluids, plasmas, quantum matter, cellular omics, EEG, and quantum finance."
+    />
+    <link rel="canonical" href="https://www.mindversecomputing.com/research.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mindverse Computing" />
+    <meta property="og:title" content="Research &amp; Methods" />
+    <meta
+      property="og:description"
+      content="Explore FluidPhasor, PlasmaPhasor, and proposed Agentome architectures for fluids, plasmas, quantum matter, cellular omics, EEG, and quantum finance."
+    />
+    <meta property="og:url" content="https://www.mindversecomputing.com/research.html" />
+    <meta
+      property="og:image"
+      content="https://www.mindversecomputing.com/images/physics/fluid-dynamics.jpg"
+    />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Representative fluid-dynamics research illustration" />
+    <meta name="twitter:site" content="@MindverseX" />
+    <meta name="twitter:creator" content="@MindverseX" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Research &amp; Methods" />
+    <meta
+      name="twitter:description"
+      content="Explore FluidPhasor, PlasmaPhasor, and proposed Agentome architectures for fluids, plasmas, quantum matter, cellular omics, EEG, and quantum finance."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.mindversecomputing.com/images/physics/fluid-dynamics.jpg"
+    />
+    <meta name="twitter:image:alt" content="Representative fluid-dynamics research illustration" />
+    <link rel="icon" href="images/favicon-32.png?v=22af50e72d9c" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/integrated-ai.css?v=60ae9b35d72b" />
+    <link rel="stylesheet" href="css/agentome.css?v=f6f01f5c5202" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Mindverse Computing",
+        "url": "https://www.mindversecomputing.com/",
+        "logo": "https://www.mindversecomputing.com/images/brand-mark.png",
+        "description": "Physics AI for complex systems through hybrid modeling, physics-informed surrogates, and quantum state research.",
+        "legalName": "Mindverse Computing LLC",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lynnwood",
+          "addressRegion": "WA",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://x.com/MindverseX",
+          "https://www.linkedin.com/company/mindverse-computing",
+          "https://www.youtube.com/@mindversecomputing",
+          "https://www.facebook.com/MindverseComputing"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "research enquiries",
+          "url": "https://www.mindversecomputing.com/contact.html"
+        }
+      }
+    </script>
+    <script defer src="js/site-analytics.js?v=25318efff672"></script>
+    <script defer src="js/subscription-service.js?v=9a629299a9fb"></script>
+    <script defer src="js/integrated-ai.js?v=73c100cfbab2"></script>
+    <script defer src="js/agentome-diagram.js?v=9c7759d820a7"></script>
+    <script defer src="js/phasorflow.js?v=8749d6a84858"></script>
+  </head>
+  <body>
+    <!-- Google Tag Manager fallback retained from the previous website. -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-5FLHSQXH"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+        title="Google Tag Manager"
+        aria-hidden="true"
+      ></iframe>
+    </noscript>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="Mindverse Computing home"
+          ><img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" /><span
+            class="brand-name"
+            >Mindverse Computing</span
+          ></a
+        ><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          Menu +
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="platform.html">Platform</a>
+          <details class="domain-menu">
+            <summary>Domains</summary>
+            <div class="domain-dropdown">
+              <span class="domain-category">Physics AI</span
+              ><a href="platform.html#fluid-dynamics"
+                ><span class="dot" style="--accent: var(--fluid)" aria-hidden="true"></span>Fluid
+                Dynamics</a
+              ><a href="platform.html#plasma-dynamics"
+                ><span class="dot" style="--accent: var(--plasma)" aria-hidden="true"></span>Plasma
+                Dynamics</a
+              ><span class="domain-category">Quantum AI</span
+              ><a href="platform.html#quantum-matter"
+                ><span class="dot" style="--accent: var(--matter)" aria-hidden="true"></span>Quantum
+                Matter</a
+              ><a href="platform.html#omics"
+                ><span class="dot" style="--accent: var(--omics)" aria-hidden="true"></span>Quantum
+                Virtual Omics</a
+              ><a href="platform.html#mind"
+                ><span class="dot" style="--accent: var(--mind)" aria-hidden="true"></span>Quantum
+                Virtual Mind (BCI)</a
+              ><span class="domain-category">Quantum Finance</span
+              ><a href="platform.html#finance"
+                ><span class="dot" style="--accent: var(--finance)" aria-hidden="true"></span
+                >Quantum Virtual Finance</a
+              >
+            </div>
+          </details>
+          <a href="services.html">Applications</a
+          ><a href="research.html" aria-current="page">Research</a>
+          <details class="domain-menu resources-menu">
+            <summary>Resources</summary>
+            <div class="domain-dropdown">
+              <a href="demo.html">Demo</a>
+              <a href="planning.html">Research roadmap</a
+              ><a href="workshops.html">Workshops & learning</a
+              ><a href="market.html">Application focus</a><a href="invest.html">Company & vision</a>
+            </div>
+          </details>
+          <a href="contact.html" class="nav-contact">Contact ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-hero research-hero">
+        <div class="container">
+          <div class="research-hero-intro">
+            <div class="research-hero-copy">
+              <p class="eyebrow">Methods &amp; evaluation</p>
+              <h1>Shared infrastructure.<br />Distinct scientific models.</h1>
+              <p class="lead">
+                Choose representations and computational methods for the domain. Compare them against
+                appropriate references before interpreting the outputs.
+              </p>
+              <a class="text-link" id="phasor-enlarge" href="reference-images/phasorflow.jpeg?v=bd0f20cf3c16">
+                View full PhasorFlow diagram <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="phasor-slot">
+              <figure class="phasor-map" aria-label="Interactive PhasorFlow architecture">
+                <div class="phasor-scroll" tabindex="0" aria-label="PhasorFlow diagram, scroll horizontally if needed">
+                  <div class="phasor-art">
+                    <img
+                      src="reference-images/phasorflow.webp?v=f4d4f995d48a"
+                      width="2752"
+                      height="1536"
+                      fetchpriority="high"
+                      alt="Four stages connect phasor hardware to the PhasorFlow engine, five domain models, and quantum mapping at the QPU."
+                    />
+                    <svg class="phasor-ink" viewBox="0 0 1100 614" aria-hidden="true"></svg>
+                    <svg class="phasor-lines" viewBox="0 0 1100 614" aria-hidden="true"></svg>
+                    <div class="phasor-targets" role="group" aria-label="Explore processors and scientific models"></div>
+                  </div>
+                </div>
+                <figcaption class="phasor-detail" hidden>
+                  <p aria-live="polite" aria-atomic="true">Select a model or processor to trace its connections.</p>
+                  <a class="text-link" hidden>Explore research <span aria-hidden="true">↗</span></a>
+                  <button type="button" class="phasor-matter" aria-pressed="false">Quantum Matter</button>
+                </figcaption>
+              </figure>
+            </div>
+            <dialog class="phasor-dialog" aria-labelledby="phasor-dialog-title">
+              <header>
+                <h2 id="phasor-dialog-title">PhasorFlow architecture</h2>
+                <button type="button" class="phasor-scale" aria-pressed="false">Actual size</button>
+                <button type="button" class="phasor-close" autofocus>Close <span aria-hidden="true">×</span></button>
+              </header>
+            </dialog>
+          </div>
+          <div class="subnav">
+            <a href="#hybrid-modeling">Physics-informed surrogates ↓</a
+            ><a href="#agentic-fluid">Fluid Agentome</a
+            ><a href="#agentic-plasma">Plasma Agentome</a
+            ><a href="#quantum-architecture">Quantum digital twins ↓</a
+            ><a href="#agentic-matter">Quantum Matter Agentome</a
+            ><a href="#agentic-omics">Agentic Omics architecture</a
+            ><a href="#agentic-bci">Agentic BCI architecture</a
+            ><a href="#agentic-finance">Quantum Finance Agentome</a
+            ><a href="#physics-architecture">Physical model architecture ↓</a
+            ><a href="#methods">Quantum methods ↓</a><a href="#evaluation">Evaluation ↓</a
+            ><a href="#roadmap">Development gates ↓</a>
+          </div>
+        </div>
+      </section>
+      <section class="section workflow" id="hybrid-modeling">
+        <span id="approach" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Physics-informed modeling</p>
+              <h2>Hybrid model development.<br />Evaluated scenario exploration.</h2>
+            </div>
+            <p>
+              Across Quantum Matter, Plasma, and Fluids, our research direction combines
+              classical–quantum HPC with physics-informed surrogate modeling.
+            </p>
+          </div>
+          <ol class="technology-path">
+            <li>
+              <span>01 / COMPUTE</span>
+              <h3>Classical–quantum HPC</h3>
+              <p>
+                Co-design classical simulation and quantum workflows for the physical problem, using
+                CPU, GPU, and quantum computing resources in the research pipeline.
+              </p>
+            </li>
+            <li>
+              <span>02 / MODEL</span>
+              <h3>PhysicsNeMo &amp; PINNs</h3>
+              <p>
+                Investigate physics-informed neural networks, neural operators, and surrogate
+                architectures using physical equations and reference data.
+              </p>
+            </li>
+            <li>
+              <span>03 / EVALUATE</span>
+              <h3>Surrogate development</h3>
+              <p>
+                Train and compare models over a defined set of systems and operating conditions,
+                with explicit accuracy and applicability measures.
+              </p>
+            </li>
+            <li>
+              <span>04 / EXPLORE</span>
+              <h3>Scenario inference</h3>
+              <p>
+                Use an evaluated surrogate to compare scenarios without repeating the full
+                reference-model development workflow for every query.
+              </p>
+            </li>
+          </ol>
+          <p class="note">
+            The rapid scenario step is surrogate inference. The role and benefit of each classical
+            or quantum component are evaluated within the research workflow.
+          </p>
+          <p class="method-reference">
+            Technology references:
+            <a
+              href="https://developer.nvidia.com/physicsnemo"
+              target="_blank"
+              rel="noopener noreferrer"
+              >NVIDIA PhysicsNeMo ↗</a
+            >
+            <span aria-hidden="true"> · </span>
+            <a href="https://developer.nvidia.com/cuda-q" target="_blank" rel="noopener noreferrer"
+              >NVIDIA CUDA-Q ↗</a
+            >
+          </p>
+        </div>
+      </section>
+      <section class="section section-border" id="agentic-fluid" aria-labelledby="agentic-fluid-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Physics AI / Fluid Dynamics</p>
+              <h2 id="agentic-fluid-title">Fluid Agentome</h2>
+            </div>
+            <p>
+              The proposed Fluid Agentome would help researchers compare predicted flows with
+              measurements or reference simulations. Its agents would track the mesh and boundary
+              conditions for each run and show where a model reproduces the observed flow.
+            </p>
+          </div>
+          <details class="agentome-fallback" id="fluid-agents">
+            <summary>Explore Fluid Agentome roles</summary>
+            <div class="agentome-role-groups">
+              <div class="agent-group" id="fluid-backend-agents">
+                <h3>Backend agents</h3>
+                <p>
+                  Prepare mesh and flow data, fit surrogates, and update candidates as snapshots
+                  arrive. Select an accepted model from the Fluid LPM core registry by geometry,
+                  boundary conditions, and observable.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="fluid-mesh-curator" data-map-label="Flow data|steward" data-map-slot="backend-1">
+                    <summary>Flow data steward</summary>
+                    <p>
+                      Align velocity and pressure snapshots on documented meshes. Preserve geometry,
+                      units, wall conditions, time steps, and the distinction between measured and
+                      simulated fields.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-grid-reviewer" data-map-label="Flow model|selector" data-map-slot="backend-2">
+                    <summary>Flow model selector</summary>
+                    <p>
+                      Query the core registry by geometry, boundary conditions, and requested
+                      observable. Match a validated FluidPhasor representation to circulation, an
+                      inverse PINN to viscosity, or a Darcy operator to pressure.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-model-builder" data-map-label="Surrogate|trainer" data-map-slot="backend-3">
+                    <summary>Flow surrogate trainer</summary>
+                    <p>
+                      Fit candidate flow models on complete training runs. Record the loss, physical
+                      constraints, and data split so a held-out geometry or forcing frequency can
+                      test generalization.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-phase-analyst" data-map-label="Stream|updater" data-map-slot="backend-4">
+                    <summary>Flow stream updater</summary>
+                    <p>
+                      Accumulate incoming snapshots into independent run batches. Update a candidate
+                      from the last training checkpoint and send it for evaluation before a registry
+                      change.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-balance-auditor" data-map-label="Balance|auditor" data-map-slot="backend-5">
+                    <summary>Flow conservation auditor</summary>
+                    <p>
+                      Check mass balance, kinetic-energy budgets, and the sign of flux through a
+                      specified cutoff. Flag cases where identical resolved fields admit different
+                      transfers.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-baseline-tester" data-map-label="Reference|analyst" data-map-slot="backend-6">
+                    <summary>CFD reference analyst</summary>
+                    <p>
+                      Compare predictions with analytical channel flow, a numerical Darcy solution,
+                      or a resolved simulation. Repeat the comparison on finer grids to estimate
+                      discretization error.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-closure-analyst" data-map-label="Flow drift|monitor" data-map-slot="backend-7">
+                    <summary>Flow drift monitor</summary>
+                    <p>
+                      Track residuals by flow regime, mesh resolution, and sensor coverage. Identify
+                      where a change in forcing or geometry takes the accepted model beyond its
+                      evaluated range.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-run-registrar" data-map-label="Flow LPM|registrar" data-map-slot="backend-8">
+                    <summary>Flow LPM registrar</summary>
+                    <p>
+                      Maintain the Fluid LPM core registry. Link each version to its training runs,
+                      mesh assumptions, validation results, and approved regimes. Retain the
+                      previous accepted version for replay.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="agent-group" id="fluid-frontend-agents">
+                <h3>Investigator-facing agents</h3>
+                <p>
+                  Help investigators choose a flow case, inspect the forecast, compare conservation
+                  and reference results, and trace conclusions to the registered model version.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="fluid-flow-navigator" data-map-label="Flow case|guide" data-map-slot="frontend-1">
+                    <summary>Flow case guide</summary>
+                    <p>
+                      Take the investigator’s geometry, boundary conditions, and target quantity to
+                      the flow data steward and model selector. Explain which registered model
+                      covers the case and which inputs are missing.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-field-reviewer" data-map-label="Forecast|guide" data-map-slot="frontend-2">
+                    <summary>Flow forecast guide</summary>
+                    <p>
+                      Help researchers inspect a velocity or pressure forecast. Ask the trainer and
+                      stream updater which cases informed the fit and whether a newly arrived run
+                      belongs to a candidate update.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-flux-reviewer" data-map-label="Validation|guide" data-map-slot="frontend-3">
+                    <summary>Flow validation guide</summary>
+                    <p>
+                      Show the conservation auditor’s balance errors beside the CFD reference
+                      analyst’s solution. Help the investigator trace a wall-shear discrepancy to
+                      its location, phase, and grid resolution.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="fluid-study-reporter" data-map-label="Flow study|reporter" data-map-slot="frontend-4">
+                    <summary>Flow study reporter</summary>
+                    <p>
+                      Assemble the registrar’s model version and the drift monitor’s regime flags
+                      into a reproducible study record. Give the investigator the tested range
+                      alongside the conclusion.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <figure
+            class="agentome-architecture"
+            id="fluid-architecture"
+            data-map-domain="Fluid"
+            data-map-context="Grids · Phases · Circulation · Flux"
+            hidden
+            aria-label="Interactive map of the proposed Fluid architecture"
+          >
+            <div
+              class="agentome-diagram-controls"
+              role="group"
+              aria-label="Explore Fluid architecture layers"
+            >
+              <button type="button" data-agentome-layer="all" aria-pressed="true">
+                Whole stack
+              </button>
+              <button type="button" data-agentome-layer="core" aria-pressed="false">
+                Fluid LPMs core
+              </button>
+              <button type="button" data-agentome-layer="backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" data-agentome-layer="frontend" aria-pressed="false">
+                Frontend
+              </button>
+              <button type="button" data-agentome-expand aria-pressed="false">
+                Enlarge diagram +
+              </button>
+            </div>
+            <div
+              class="agentome-architecture-visual"
+              data-agentome-viewport
+              tabindex="0"
+              role="region"
+              aria-label="Interactive Fluid diagram. Select a node or use the role selector."
+            >
+              <svg
+                class="agentome-stack-map"
+                data-agentome-canvas
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-110 -130 1120 1050"
+                role="group"
+                aria-labelledby="fluid-stack-title fluid-stack-description"
+              >
+                <title id="fluid-stack-title">
+                  Fluid LPMs core, backend agents, and investigator-facing agents
+                </title>
+                <desc id="fluid-stack-description">
+                  Follow a reference flow from its mesh and boundary conditions through the model
+                  comparison to the researcher reviewing the energy budget.
+                </desc>
+              </svg>
+            </div>
+            <figcaption id="fluid-architecture-caption" class="agentome-diagram-inspector">
+              <label class="agentome-role-label" for="fluid-role-selector">Explore a role</label>
+              <select id="fluid-role-selector" data-agentome-selector>
+                <option value="">Choose the model core, an agent, or the investigators</option>
+              </select>
+              <div class="agentome-diagram-selection" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" data-agentome-badge>The integrated stack</p>
+                <h3 data-agentome-title>Fluid architecture</h3>
+                <p data-agentome-description>
+                  Follow a reference flow from its mesh and boundary conditions through the model
+                  comparison to the researcher reviewing the energy budget.
+                </p>
+              </div>
+              <p class="agentome-map-help">
+                Select the core to send a signal outward, or select Research investigators to trace it
+                back to the core. Select any agent to read its role.
+              </p>
+              <p class="agentome-expand-help">
+                The enlarged diagram can be scrolled horizontally on smaller screens.
+              </p>
+              <p class="agentome-map-status">Conceptual architecture / in development</p>
+            </figcaption>
+          </figure>
+          <div class="agentome-core-copy" id="fluid-core">
+            <h3>Fluid LPMs core</h3>
+            <p>
+              FluidPhasor uses closed loops of spinor phase to measure circulation and Fourier phases
+              to follow transport. Fluid PINNs estimate wall shear in pulsatile pipe flow or infer
+              viscosity from sparse vortex measurements. A Darcy neural operator predicts pressure
+              across permeability fields. Each comparison has an analytical or numerical reference.
+              The proposed core registry would link each flow model to its mesh assumptions,
+              accepted boundary conditions, and held-out validation cases.
+            </p>
+            <a class="text-link" href="services.html#fluid-models">Compare the fluid models <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="agentome-study" aria-labelledby="fluid-study-title">
+            <h3 id="fluid-study-title">Estimating wall shear over a flow cycle</h3>
+            <ol>
+              <li>
+                <strong>Set up the pulse.</strong> Drive flow through a straight circular pipe with
+                an oscillating pressure gradient. The flow data steward records the pipe radius, fluid
+                viscosity, forcing frequency, and no-slip wall condition.
+              </li>
+              <li>
+                <strong>Follow the flow to the wall.</strong> Use the physics-informed model to
+                predict velocity across the pipe over one cycle. Its velocity gradient at the wall
+                gives the shear stress.
+              </li>
+              <li>
+                <strong>Check magnitude and timing.</strong> The CFD reference analyst compares peak shear
+                and phase against the analytical Womersley solution at a held-out frequency. The flow
+                validation guide shows the investigator where the magnitude or timing differs.
+              </li>
+            </ol>
+          </div>
+          <a class="text-link" href="platform.html#fluid-dynamics">Explore Fluid Dynamics <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="section section-border" id="agentic-plasma" aria-labelledby="agentic-plasma-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Physics AI / Plasma Dynamics</p>
+              <h2 id="agentic-plasma-title">Plasma Agentome</h2>
+            </div>
+            <p>
+              The proposed Plasma Agentome would help researchers test models of plasma waves,
+              fields, and energy exchange. Its agents would connect each prediction to the
+              diagnostics and reference simulations used to evaluate it.
+            </p>
+          </div>
+          <details class="agentome-fallback" id="plasma-agents">
+            <summary>Explore Plasma Agentome roles</summary>
+            <div class="agentome-role-groups">
+              <div class="agent-group" id="plasma-backend-agents">
+                <h3>Backend agents</h3>
+                <p>
+                  Align diagnostics and reference pulses, train candidate plasma models, and update
+                  them from new pulse records. Select a registered model by regime, diagnostic
+                  coverage, and target quantity.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="plasma-signal-registrar" data-map-label="Diagnostic|steward" data-map-slot="backend-1">
+                    <summary>Plasma diagnostic steward</summary>
+                    <p>
+                      Align field traces, distribution snapshots, and port-power measurements to a
+                      common time base. Preserve units, diagnostic coverage, sampling windows, and
+                      run provenance.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-flux-analyst" data-map-label="Model|selector" data-map-slot="backend-2">
+                    <summary>Plasma model selector</summary>
+                    <p>
+                      Match the investigator’s regime and observable to a validated registry entry.
+                      Distinguish a kinetic wave study, an energy-balance trajectory, an
+                      electrostatic profile, and a magnetic flux reconstruction.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-model-builder" data-map-label="Surrogate|trainer" data-map-slot="backend-3">
+                    <summary>Plasma surrogate trainer</summary>
+                    <p>
+                      Train the chosen kinetic, port-Hamiltonian, or field surrogate on designated
+                      reference runs. Record normalization and hold out complete runs for
+                      evaluation.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-run-curator" data-map-label="Pulse|updater" data-map-slot="backend-4">
+                    <summary>Plasma stream updater</summary>
+                    <p>
+                      Assemble newly completed pulse records into time-ordered batches. Fit
+                      candidate updates only after diagnostic alignment and keep separate pulses
+                      available for an independent test.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-energy-auditor" data-map-label="Balance|auditor" data-map-slot="backend-5">
+                    <summary>Plasma balance auditor</summary>
+                    <p>
+                      Compare the change in stored energy with supplied power and dissipation. For
+                      flux reconstructions, check the field topology and discrete magnetic
+                      divergence against the reference.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-kinetic-analyst" data-map-label="Kinetic|analyst" data-map-slot="backend-6">
+                    <summary>Kinetic reference analyst</summary>
+                    <p>
+                      Compare measured wave envelopes with reference damping or growth rates. Refine
+                      the velocity grid and check whether numerical recurrence enters the fitting
+                      window.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-grid-reviewer" data-map-label="Regime|monitor" data-map-slot="backend-7">
+                    <summary>Plasma regime monitor</summary>
+                    <p>
+                      Track errors by distribution, pulse type, and diagnostic coverage. Flag
+                      observations outside the regime on which the registered model was evaluated.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-baseline-tester" data-map-label="Plasma LPM|registrar" data-map-slot="backend-8">
+                    <summary>Plasma LPM registrar</summary>
+                    <p>
+                      Version the plasma models in the core registry with their normalization,
+                      training pulses, solver settings, and evaluated regimes. Record review
+                      decisions and retain earlier releases.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="agent-group" id="plasma-frontend-agents">
+                <h3>Investigator-facing agents</h3>
+                <p>
+                  Help investigators select a plasma case, inspect a pulse, interpret wave or energy
+                  checks, and recover the version and regime behind each result.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="plasma-case-navigator" data-map-label="Plasma case|guide" data-map-slot="frontend-1">
+                    <summary>Plasma case guide</summary>
+                    <p>
+                      Ask the diagnostic steward and model selector which field measurements
+                      distinguish the investigator’s cases. Show the selected model and why its
+                      recorded scope fits the question.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-wave-reviewer" data-map-label="Pulse|guide" data-map-slot="frontend-2">
+                    <summary>Pulse analysis guide</summary>
+                    <p>
+                      Help the investigator inspect where predicted and recorded pulse traces
+                      diverge. Ask the trainer and updater whether that pulse was used for fitting,
+                      updating, or independent evaluation.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-port-reviewer" data-map-label="Physics|reviewer" data-map-slot="frontend-3">
+                    <summary>Plasma physics reviewer</summary>
+                    <p>
+                      Present the balance auditor’s energy accounting or the kinetic analyst’s
+                      reference rate for the selected experiment. Let the investigator inspect the
+                      diagnostic window behind the comparison.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="plasma-study-reporter" data-map-label="Plasma study|reporter" data-map-slot="frontend-4">
+                    <summary>Plasma study reporter</summary>
+                    <p>
+                      Bring the regime monitor’s coverage flags and the registrar’s version history
+                      into the study summary. Identify which claims were tested on an independent
+                      pulse.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <figure
+            class="agentome-architecture"
+            id="plasma-architecture"
+            data-map-domain="Plasma"
+            data-map-context="Distributions · Fields · Ports · Rates"
+            hidden
+            aria-label="Interactive map of the proposed Plasma architecture"
+          >
+            <div
+              class="agentome-diagram-controls"
+              role="group"
+              aria-label="Explore Plasma architecture layers"
+            >
+              <button type="button" data-agentome-layer="all" aria-pressed="true">
+                Whole stack
+              </button>
+              <button type="button" data-agentome-layer="core" aria-pressed="false">
+                Plasma LPMs Core
+              </button>
+              <button type="button" data-agentome-layer="backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" data-agentome-layer="frontend" aria-pressed="false">
+                Frontend
+              </button>
+              <button type="button" data-agentome-expand aria-pressed="false">
+                Enlarge diagram +
+              </button>
+            </div>
+            <div
+              class="agentome-architecture-visual"
+              data-agentome-viewport
+              tabindex="0"
+              role="region"
+              aria-label="Interactive Plasma diagram. Select a node or use the role selector."
+            >
+              <svg
+                class="agentome-stack-map"
+                data-agentome-canvas
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-110 -130 1120 1050"
+                role="group"
+                aria-labelledby="plasma-stack-title plasma-stack-description"
+              >
+                <title id="plasma-stack-title">
+                  Plasma LPMs Core, backend agents, and investigator-facing agents
+                </title>
+                <desc id="plasma-stack-description">
+                  Follow a plasma study from its distribution or field measurements through a
+                  physical consistency check to a researcher reviewing the prediction.
+                </desc>
+              </svg>
+            </div>
+            <figcaption id="plasma-architecture-caption" class="agentome-diagram-inspector">
+              <label class="agentome-role-label" for="plasma-role-selector">Explore a role</label>
+              <select id="plasma-role-selector" data-agentome-selector>
+                <option value="">Choose the model core, an agent, or the investigators</option>
+              </select>
+              <div class="agentome-diagram-selection" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" data-agentome-badge>The integrated stack</p>
+                <h3 data-agentome-title>Plasma architecture</h3>
+                <p data-agentome-description>
+                  Follow a plasma study from its distribution or field measurements through a
+                  physical consistency check to a researcher reviewing the prediction.
+                </p>
+              </div>
+              <p class="agentome-map-help">
+                Select the core to send a signal outward, or select Research investigators to trace it
+                back to the core. Select any agent to read its role.
+              </p>
+              <p class="agentome-expand-help">
+                The enlarged diagram can be scrolled horizontally on smaller screens.
+              </p>
+              <p class="agentome-map-status">Conceptual architecture / in development</p>
+            </figcaption>
+          </figure>
+          <div class="agentome-core-copy" id="plasma-core">
+            <h3>Plasma LPMs Core</h3>
+            <p>
+              PlasmaPhasor represents density and gauge-invariant current with a charged spinor and
+              studies kinetic phase mixing with velocity-resolved Fourier modes. A port-Hamiltonian
+              surrogate models energy exchange. A Poisson–Boltzmann PINN models electrostatic
+              screening, while a Fourier neural operator predicts a magnetic flux field.
+              The proposed core registry would record the diagnostic inputs, evaluated regimes, and
+              reference runs for every accepted plasma model.
+            </p>
+            <a class="text-link" href="services.html#plasma-models">Compare the plasma models <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="agentome-study" aria-labelledby="plasma-study-title">
+            <h3 id="plasma-study-title">Following the energy in a plasma compression pulse</h3>
+            <ol>
+              <li>
+                <strong>Choose a reference pulse.</strong> Start with a simulated compression of a
+                field-reversed configuration. Record the initial plasma state and the power entering
+                through the modeled boundary, using the same time base.
+              </li>
+              <li>
+                <strong>Track the energy budget.</strong> Drive the port-Hamiltonian surrogate with
+                the recorded input. The plasma balance auditor compares the change in stored energy with the
+                work supplied through the port minus modeled losses.
+              </li>
+              <li>
+                <strong>Test a second pulse.</strong> Freeze the model and replay a pulse held out
+                from training. Compare the timing and magnitude of peak stored energy with the
+                reference simulation, and identify where the trajectories diverge.
+              </li>
+            </ol>
+          </div>
+          <a class="text-link" href="platform.html#plasma-dynamics">Explore Plasma Dynamics <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="section architecture-section" id="quantum-architecture">
+        <div class="container architecture-grid">
+          <div class="architecture-intro">
+            <p class="eyebrow">Three connected layers</p>
+            <h2>Representation.<br />Construction.<br />Orchestration.</h2>
+            <p>
+              A shared computational foundation supports three distinct modeling programs. A quantum
+              representation is a modeling choice; its usefulness must be demonstrated for the task.
+            </p>
+            <span class="tag">
+              <span class="dot" aria-hidden="true"> </span>Research blueprint</span
+            >
+          </div>
+          <div class="architecture-stack">
+            <details class="architecture-layer" name="quantum-method-layers" open>
+              <summary>
+                <span class="layer-index">01</span>
+                <span class="layer-title">QDT Engine</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>How is a system represented?</h3>
+                <p>
+                  Investigate state reconstruction from classical data, Hamiltonian formulations,
+                  tensor networks, and hybrid state evolution. Noise-aware simulation and error
+                  mitigation are part of the experimental workflow.
+                </p>
+                <div class="layer-tags">
+                  <span>State encoding</span>
+                  <span>Tensor networks</span>
+                  <span>Variational methods</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A domain-specific state model with documented
+                  assumptions.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="quantum-method-layers">
+              <summary>
+                <span class="layer-index">02</span>
+                <span class="layer-title">Digital Twin Builder</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>How does the model become a workflow?</h3>
+                <p>
+                  Organize data ingestion, preprocessing, encoding, twin construction, validation,
+                  and updating. Proposed API and SDK integrations connect the stages while keeping
+                  data lineage and model versions traceable.
+                </p>
+                <div class="layer-tags">
+                  <span>Data preparation</span>
+                  <span>Twin lifecycle</span>
+                  <span>Validation</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A reproducible research pipeline and reference
+                  dataset.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="quantum-method-layers">
+              <summary>
+                <span class="layer-index">03</span>
+                <span class="layer-title">AI Orchestration Layer</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>Which steps can be assisted or automated?</h3>
+                <p>
+                  Explore AI agents, adaptive parameter search, resource scheduling, anomaly
+                  detection, and natural-language research interfaces. Researcher review defines the
+                  objective and checks the resulting choices.
+                </p>
+                <div class="layer-tags">
+                  <span>AI agents</span>
+                  <span>Adaptive search</span>
+                  <span>Researcher review</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A reviewed experiment configuration and execution
+                  record.
+                </p>
+                <div class="agentome-related">
+                  <a class="text-link" href="#agentic-matter">Agentome for Quantum Matter</a>
+                  <a class="text-link" href="#agentic-omics">Agentome for Omics</a>
+                  <a class="text-link" href="#agentic-bci">Agentome for EEG</a>
+                  <a class="text-link" href="#agentic-finance">Agentome for Quantum Finance</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section section-border" id="agentic-matter" aria-labelledby="agentic-matter-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Quantum AI / Quantum Matter</p>
+              <h2 id="agentic-matter-title">Agentome for Quantum Matter research</h2>
+            </div>
+            <p>
+              The proposed Quantum Matter Agentome would connect a physical question to a measurable
+              quantity. A researcher could follow the bond energy of hydrogen, the motion of an
+              electron pair in a solid, or the electric flux between charges in a lattice field
+              theory.
+            </p>
+          </div>
+          <details class="agentome-fallback" id="matter-agents">
+            <summary>Explore Quantum Matter Agentome roles</summary>
+            <div class="agentome-role-groups">
+              <div class="agent-group" id="matter-backend-agents">
+                <h3>Backend agents</h3>
+                <p>
+                  Prepare Hamiltonians and circuit data, fit variational parameters, and update
+                  candidates or estimates as measurement batches arrive. Maintain the core registry
+                  of matter models and solver configurations.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="matter-model-curator" data-map-label="Hamiltonian|steward" data-map-slot="backend-1">
+                    <summary>Hamiltonian data steward</summary>
+                    <p>
+                      Encode the molecule or lattice, basis, symmetry sector, and boundary
+                      conditions. Supply the same Hamiltonian and observable definitions to the
+                      circuit and classical reference calculation.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-observable-planner" data-map-label="Solver|selector" data-map-slot="backend-2">
+                    <summary>Quantum solver selector</summary>
+                    <p>
+                      Query the registry by system size, observable, accuracy target, and compute
+                      budget. Select a validated workflow for ground-state estimation or time
+                      evolution and identify its classical reference.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-circuit-builder" data-map-label="Circuit|trainer" data-map-slot="backend-3">
+                    <summary>Quantum circuit trainer</summary>
+                    <p>
+                      Optimize variational circuit parameters for the molecular ground state. For
+                      lattice dynamics, prepare and evolve the specified state with the recorded
+                      time step and circuit depth.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-quantum-estimator" data-map-label="Batch|updater" data-map-slot="backend-4">
+                    <summary>Quantum batch updater</summary>
+                    <p>
+                      Incorporate incoming circuit measurement batches and simulator results into
+                      candidate fits or updated estimates. Keep later geometries or trajectories
+                      separate for validation.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-symmetry-checker" data-map-label="Symmetry|auditor" data-map-slot="backend-5">
+                    <summary>Quantum symmetry auditor</summary>
+                    <p>
+                      Check particle number or charge in the chosen sector and verify boundary flux
+                      where applicable. Record symmetry violations alongside sampling uncertainty.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-reference-solver" data-map-label="Reference|solver" data-map-slot="backend-6">
+                    <summary>Exact reference solver</summary>
+                    <p>
+                      Diagonalize a small molecular Hamiltonian or evolve a finite lattice
+                      classically. Compare energy, double occupancy, or electric flux in the
+                      identical basis and sector.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-error-analyst" data-map-label="Error|monitor" data-map-slot="backend-7">
+                    <summary>Quantum error monitor</summary>
+                    <p>
+                      Track sampling variance, depth sensitivity, and time-step error across runs.
+                      Flag apparent improvements that fall within the uncertainty of the comparison.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-run-registrar" data-map-label="Matter LPM|registrar" data-map-slot="backend-8">
+                    <summary>Matter LPM registrar</summary>
+                    <p>
+                      Maintain core registry entries for matter models and solver configurations.
+                      Record the Hamiltonian, ansatz or evolution circuit, parameters, reference
+                      result, and approved range for each version.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="agent-group" id="matter-frontend-agents">
+                <h3>Investigator-facing agents</h3>
+                <p>
+                  Help investigators choose a system and observable, set up a circuit experiment,
+                  interpret reference comparisons, and reproduce a result from its versioned
+                  evidence.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="matter-study-designer" data-map-label="Quantum study|guide" data-map-slot="frontend-1">
+                    <summary>Quantum study guide</summary>
+                    <p>
+                      Help the investigator specify a bond scan or lattice trajectory. Ask the
+                      Hamiltonian steward and solver selector which model, observable, and reference
+                      fit the proposed study.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-circuit-reviewer" data-map-label="Circuit|guide" data-map-slot="frontend-2">
+                    <summary>Circuit experiment guide</summary>
+                    <p>
+                      Translate the investigator’s request into a circuit run with the trainer and
+                      batch updater. Explain which parameters are fitted and how additional
+                      measurement shots change the estimate.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-result-reviewer" data-map-label="Observable|guide" data-map-slot="frontend-3">
+                    <summary>Quantum observable guide</summary>
+                    <p>
+                      Place circuit estimates beside the exact solver’s result and the symmetry
+                      auditor’s checks. Help the investigator locate discrepancies in the
+                      bond-energy curve or lattice trajectory.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="matter-evidence-reporter" data-map-label="Evidence|reporter" data-map-slot="frontend-4">
+                    <summary>Quantum evidence reporter</summary>
+                    <p>
+                      Combine the error monitor’s uncertainty estimates with the registrar’s circuit
+                      and model versions. Return a record from which a researcher can reproduce the
+                      comparison.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <figure
+            class="agentome-architecture"
+            id="matter-architecture"
+            data-map-domain="Matter"
+            data-map-context="Hamiltonians · Circuits · Observables · Reference calculations"
+            hidden
+            aria-label="Interactive map of the proposed Quantum Matter architecture"
+          >
+            <div
+              class="agentome-diagram-controls"
+              role="group"
+              aria-label="Explore Quantum Matter architecture layers"
+            >
+              <button type="button" data-agentome-layer="all" aria-pressed="true">
+                Whole stack
+              </button>
+              <button type="button" data-agentome-layer="core" aria-pressed="false">
+                Matter hybrid core
+              </button>
+              <button type="button" data-agentome-layer="backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" data-agentome-layer="frontend" aria-pressed="false">
+                Frontend
+              </button>
+              <button type="button" data-agentome-expand aria-pressed="false">
+                Enlarge diagram +
+              </button>
+            </div>
+            <div
+              class="agentome-architecture-visual"
+              data-agentome-viewport
+              tabindex="0"
+              role="region"
+              aria-label="Interactive Quantum Matter diagram. Select a node or use the role selector."
+            >
+              <svg
+                class="agentome-stack-map"
+                data-agentome-canvas
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-110 -130 1120 1050"
+                role="group"
+                aria-labelledby="matter-stack-title matter-stack-description"
+              >
+                <title id="matter-stack-title">
+                  Matter hybrid core, backend agents, and investigator-facing agents
+                </title>
+                <desc id="matter-stack-description">
+                  Select a role to follow a study from its Hamiltonian to a measured observable and
+                  the matching classical result.
+                </desc>
+              </svg>
+            </div>
+            <figcaption id="matter-architecture-caption" class="agentome-diagram-inspector">
+              <label class="agentome-role-label" for="matter-role-selector">Explore a role</label>
+              <select id="matter-role-selector" data-agentome-selector>
+                <option value="">Choose the model core, an agent, or the investigators</option>
+              </select>
+              <div class="agentome-diagram-selection" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" data-agentome-badge>The integrated stack</p>
+                <h3 data-agentome-title>Quantum Matter architecture</h3>
+                <p data-agentome-description>
+                  Select a role to follow a study from its Hamiltonian to a measured observable and
+                  the matching classical result.
+                </p>
+              </div>
+              <p class="agentome-map-help">
+                Select the core to send a signal outward, or select Research investigators to trace it
+                back to the core. Select any agent to read its role.
+              </p>
+              <p class="agentome-expand-help">
+                The enlarged diagram can be scrolled horizontally on smaller screens.
+              </p>
+              <p class="agentome-map-status">Conceptual architecture / in development</p>
+            </figcaption>
+          </figure>
+          <div class="agentome-core-copy" id="matter-core">
+            <h3>Matter hybrid core</h3>
+            <p>
+              A classical solver builds the Hamiltonian and supplies a reference for a small system.
+              For the hydrogen molecule, a classical optimizer steers a quantum circuit toward the
+              ground state. For a Hubbard dimer or a lattice Schwinger model, the circuit evolves a
+              prepared state in time. The two calculations are compared at the same geometry or time
+              point.
+              The proposed core registry would identify each matter model by Hamiltonian, basis,
+              observable, and evaluated solver configuration.
+            </p>
+          </div>
+          <div class="agentome-study" aria-labelledby="matter-study-title">
+            <h3 id="matter-study-title">Following a hydrogen molecule from equilibrium to dissociation</h3>
+            <ol>
+              <li>
+                <strong>Fix the molecular model.</strong> Choose a sequence of H₂ bond lengths and
+                keep the orbital basis fixed. At each separation, the Hamiltonian data steward prepares the same
+                electronic Hamiltonian for the circuit and the classical solver.
+              </li>
+              <li>
+                <strong>Estimate the energy.</strong> A classical optimizer varies the quantum
+                circuit parameters to lower the measured electronic energy. Add nuclear repulsion to
+                obtain the total energy at each separation.
+              </li>
+              <li>
+                <strong>Locate the largest discrepancy.</strong> The exact reference solver diagonalizes
+                each Hamiltonian in the same basis. Compare the two curves and use repeated
+                measurements to estimate how much of the difference could arise from sampling.
+              </li>
+            </ol>
+          </div>
+          <a class="text-link" href="services.html#quantum-matter">Explore the three Quantum Matter studies <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="section section-border" id="agentic-omics" aria-labelledby="agentic-omics-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Quantum AI / Cellular omics</p>
+              <h2 id="agentic-omics-title">Agentome for Omics research</h2>
+            </div>
+            <p>
+              A tissue sample can show a different molecular profile simply because it contains
+              a different mix of cells. In this proposed architecture, backend agents keep track
+              of the cells, donors, assays, and atlas versions behind a comparison. Frontend
+              agents help investigators examine which interpretation the data support.
+            </p>
+          </div>
+          <details class="agentome-fallback" id="omics-agents">
+            <summary>Explore Omics Agentome roles</summary>
+            <div class="agentome-role-groups">
+              <div class="agent-group" id="omics-backend-agents">
+                <h3>Backend agents</h3>
+                <p>
+                  Harmonize recorded assays and atlas metadata, fit donor-separated models, and
+                  update candidates as new cohorts arrive. Maintain the Omics LPM core registry and
+                  select a version appropriate to the assay and population.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="omics-assay-harmonizer" data-map-label="Assay data|steward" data-map-slot="backend-1">
+                    <summary>Assay data steward</summary>
+                    <p>
+                      Harmonize feature identifiers, assay units, donor metadata, and atlas labels
+                      in recorded datasets. Preserve batch, tissue, missing modalities, and
+                      annotation uncertainty.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-atlas-curator" data-map-label="Omics model|selector" data-map-slot="backend-2">
+                    <summary>Omics model selector</summary>
+                    <p>
+                      Query the registry by assay, tissue, reference population, and study question.
+                      Select a validated BioPhasor representation, CVO or QVO model, or abundance
+                      baseline within its tested coverage.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-model-comparator" data-map-label="Omics model|trainer" data-map-slot="backend-3">
+                    <summary>Omics model trainer</summary>
+                    <p>
+                      Fit candidate molecular-profile models on predefined training donors. Keep
+                      repeated samples from one donor together and use identical feature sets for
+                      model comparisons.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-study-registrar" data-map-label="Cohort|updater" data-map-slot="backend-4">
+                    <summary>Cohort batch updater</summary>
+                    <p>
+                      Process incoming assay batches after harmonization and fit a new candidate
+                      when coverage permits. Reserve independent donors and retain the original data
+                      and atlas versions.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-cohort-auditor" data-map-label="Cohort|auditor" data-map-slot="backend-5">
+                    <summary>Cohort bias auditor</summary>
+                    <p>
+                      Check tissue, donor, assay batch, and cell-type composition across comparison
+                      groups. Flag situations where sampling differences could explain an apparent
+                      response.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-replication-checker" data-map-label="Replication|analyst" data-map-slot="backend-6">
+                    <summary>Replication analyst</summary>
+                    <p>
+                      Compare model results with abundance baselines on held-out donors. Test
+                      whether effect direction and uncertainty persist in an independent cohort or
+                      atlas release.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-atlas-mapper" data-map-label="Atlas drift|monitor" data-map-slot="backend-7">
+                    <summary>Atlas drift monitor</summary>
+                    <p>
+                      Track shifts in feature coverage, batch composition, and uncertain cell
+                      assignments as releases arrive. Flag groups whose observed profiles fall
+                      outside the reference population.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-version-keeper" data-map-label="Omics LPM|registrar" data-map-slot="backend-8">
+                    <summary>Omics LPM registrar</summary>
+                    <p>
+                      Maintain the core registry for omics models. Link each version to its assay
+                      mapping, atlas release, donor split, evaluation record, and approved cohorts.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="agent-group" id="omics-frontend-agents">
+                <h3>Investigator-facing agents</h3>
+                <p>
+                  Help investigators choose an atlas comparison, inspect observed and modeled
+                  responses, interpret cohort evidence, and trace findings to a versioned study
+                  record.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="omics-atlas-navigator" data-map-label="Atlas study|guide" data-map-slot="frontend-1">
+                    <summary>Atlas study guide</summary>
+                    <p>
+                      Take the investigator’s tissue, cell population, and assay question to the
+                      assay steward and model selector. Show the eligible reference releases and
+                      where labels remain uncertain.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-response-reviewer" data-map-label="Response|guide" data-map-slot="frontend-2">
+                    <summary>Response analysis guide</summary>
+                    <p>
+                      Show observed and modeled profiles by donor and time point. Ask the trainer
+                      and batch updater which donors informed each version and how a new assay batch
+                      affected the candidate.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-cohort-reviewer" data-map-label="Cohort evidence|guide" data-map-slot="frontend-3">
+                    <summary>Cohort evidence guide</summary>
+                    <p>
+                      Bring the bias auditor’s sampling checks together with the replication
+                      analyst’s held-out results. Help the investigator judge whether a group
+                      difference persists across cohorts.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="omics-evidence-curator" data-map-label="Omics study|reporter" data-map-slot="frontend-4">
+                    <summary>Omics study reporter</summary>
+                    <p>
+                      Combine atlas drift flags with the registrar’s version history for a
+                      reproducible study record. Document the evidence for an association and the
+                      populations in which it was observed.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <figure
+            class="agentome-architecture"
+            id="omics-architecture"
+            data-map-domain="Omics"
+            data-map-context="Donors · Atlases · Cohorts · Evidence"
+            hidden
+            aria-label="Interactive map of the proposed Omics architecture"
+          >
+            <div
+              class="agentome-diagram-controls"
+              role="group"
+              aria-label="Explore Omics architecture layers"
+            >
+              <button type="button" data-agentome-layer="all" aria-pressed="true">
+                Whole stack
+              </button>
+              <button type="button" data-agentome-layer="core" aria-pressed="false">
+                Omics LPM core
+              </button>
+              <button type="button" data-agentome-layer="backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" data-agentome-layer="frontend" aria-pressed="false">
+                Frontend
+              </button>
+              <button type="button" data-agentome-expand aria-pressed="false">
+                Enlarge diagram +
+              </button>
+            </div>
+            <div
+              class="agentome-architecture-visual"
+              data-agentome-viewport
+              tabindex="0"
+              role="region"
+              aria-label="Interactive Omics diagram. Select a node or use the role selector."
+            >
+              <svg
+                class="agentome-stack-map"
+                data-agentome-canvas
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-110 -130 1120 1050"
+                role="group"
+                aria-labelledby="omics-stack-title omics-stack-description"
+              >
+                <title id="omics-stack-title">
+                  Omics LPM core, backend agents, and investigator-facing agents
+                </title>
+                <desc id="omics-stack-description">
+                  BioPhasor, CVO, and QVO sit at the center. Backend agents organize the atlas and
+                  model comparisons. Frontend agents help investigators inspect the evidence.
+                </desc>
+              </svg>
+            </div>
+            <figcaption id="omics-architecture-caption" class="agentome-diagram-inspector">
+              <label class="agentome-role-label" for="omics-role-selector">Explore a role</label>
+              <select id="omics-role-selector" data-agentome-selector>
+                <option value="">Choose the model core, an agent, or the investigators</option>
+              </select>
+              <div class="agentome-diagram-selection" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" data-agentome-badge>The integrated stack</p>
+                <h3 data-agentome-title>Omics architecture</h3>
+                <p data-agentome-description>
+                  Follow a recorded comparison from the reference atlas through the model core to the investigator reviewing the result.
+                </p>
+              </div>
+              <p class="agentome-map-help">
+                Select the core to send a signal outward, or select Research investigators to trace it
+                back to the core. Select any agent to read its role.
+              </p>
+              <p class="agentome-expand-help">
+                The enlarged diagram can be scrolled horizontally on smaller screens.
+              </p>
+              <p class="agentome-map-status">Conceptual architecture / in development</p>
+            </figcaption>
+          </figure>
+          <div class="agentome-core-copy" id="omics-core">
+            <h3>Omics LPM core</h3>
+            <p>
+              BioPhasor encodes the measured molecular profile as a set of amplitudes and phases.
+              Classical Virtual Omics (CVO) models changes in that state with port-Hamiltonian
+              dynamics. Quantum Virtual Omics (QVO) maps the model structure onto a parameterized
+              circuit. Comparing all three starts with a common assay, reference population, and
+              held-out group of donors.
+              The proposed core registry would link each omics model to its atlas release, assay
+              mapping, donor split, and evaluated population.
+            </p>
+            <a class="text-link" href="services.html#omics-models">Explore BioPhasor, CVO, and QVO</a>
+          </div>
+          <div class="agentome-study">
+            <h3>Following a recorded perturbation through a cell atlas</h3>
+            <ol>
+              <li>
+                <strong>Establish the comparison.</strong> Take an existing annotated dataset and
+                identify donors with comparable tissue and assay coverage across the two recorded
+                conditions. Document missing pairs and freeze the reference atlas version.
+              </li>
+              <li>
+                <strong>Separate composition from response.</strong> The assay data steward retrieves the atlas
+                labels and assignment uncertainty for the recorded cells. The cohort bias auditor reports both the fraction of cells of
+                each type and the change in molecular profile within that type, donor by donor.
+              </li>
+              <li>
+                <strong>Test what travels across cohorts.</strong> Fit encodings and models on
+                the training donors, then score a held-out donor group. When a second atlas is
+                available, repeat the comparison and flag conclusions that depend on its labels.
+              </li>
+              <li>
+                <strong>Return an evidence record.</strong> The investigator receives effect
+                estimates, uncertainty, and the exact data, atlas, and model versions. An
+                association that replicates can support a biomarker hypothesis. A causal disease
+                mechanism requires separate evidence.
+              </li>
+            </ol>
+          </div>
+          <div class="agentome-related">
+            <a class="text-link" href="platform.html#omics">Quantum Virtual Omics overview</a>
+            <a class="text-link" href="services.html#omics-case-2">Cellular perturbation and atlas studies</a>
+          </div>
+        </div>
+      </section>
+      <section class="section section-border" id="agentic-bci" aria-labelledby="agentic-bci-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Quantum AI / Brain–computer interfaces</p>
+              <h2 id="agentic-bci-title">Agentome for BCI research</h2>
+            </div>
+            <p>
+              Agentome is our proposed architecture for personal EEG models. Backend agents would
+              prepare recordings, test model updates, and keep their history. Frontend agents
+              would use the accepted model to explain a result or propose a session. Participants
+              choose whether to take part, and investigators review the scientific interpretation.
+            </p>
+          </div>
+          <details class="agentome-fallback" id="agents">
+            <summary>Explore BCI Agentome roles</summary>
+            <div class="agentome-role-groups">
+              <div class="agent-group" id="backend-agents">
+                <h3>Backend agents</h3>
+                <p>
+                  Prepare eligible EEG recordings, train personal dynamics models, and update
+                  candidates from session streams. Select an evaluated version from the personal LPM
+                  core registry for the task, montage, and forecast horizon.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="agent-data-steward" data-map-label="EEG data|steward" data-map-slot="backend-1">
+                    <summary>EEG data steward</summary>
+                    <p>
+                      Check recording permissions, align task events, and harmonize channel layout
+                      and sampling rate. Produce artifact flags and phase–frequency windows linked
+                      to the original session.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-signal-engineer" data-map-label="Session|updater" data-map-slot="backend-4">
+                    <summary>Session stream updater</summary>
+                    <p>
+                      Accumulate eligible EEG windows as a session progresses. Update a candidate
+                      checkpoint from new data and log the training cutoff so later windows can test
+                      the update.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-model-builder" data-map-label="Dynamics|trainer" data-map-slot="backend-3">
+                    <summary>EEG dynamics trainer</summary>
+                    <p>
+                      Fit candidate personal dynamics models on eligible training sessions. Keep
+                      phase and frequency extraction consistent and evaluate the candidate on a
+                      later recording.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-monitoring-agent" data-map-label="EEG drift|monitor" data-map-slot="backend-7">
+                    <summary>EEG drift monitor</summary>
+                    <p>
+                      Track changes in equipment, task context, signal quality, and forecast error
+                      across sessions. Flag when a personal model needs investigator review.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-record-keeper" data-map-label="BCI LPM|registrar" data-map-slot="backend-8">
+                    <summary>BCI LPM registrar</summary>
+                    <p>
+                      Maintain the personal core registry with model versions, permitted uses,
+                      preprocessing, and evaluation evidence. Record acceptance or rollback
+                      decisions and the sessions each version covers.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-deployment-coordinator" data-map-label="EEG model|selector" data-map-slot="backend-2">
+                    <summary>EEG model selector</summary>
+                    <p>
+                      Match session goals, montage, signal quality, and forecast horizon to the
+                      personal core registry. Select an evaluated NeuroPhasor representation, CVM or
+                      QVM forecast, or conventional baseline.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-perturbation-analyst" data-map-label="Forecast|evaluator" data-map-slot="backend-6">
+                    <summary>EEG forecast evaluator</summary>
+                    <p>
+                      Compare CVM and QVM forecasts with the last accepted model and a conventional
+                      baseline at the same horizon. Score held-out sessions and report uncertainty
+                      across windows.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-consistency-checker" data-map-label="Signal|auditor" data-map-slot="backend-5">
+                    <summary>EEG signal auditor</summary>
+                    <p>
+                      Check artifacts, missing channels, montage changes, and window quality. Mark
+                      the segments that can support an interpretation of a phase or frequency
+                      change.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="agent-group" id="frontend-agents">
+                <h3>Frontend agents</h3>
+                <p>
+                  Help participants set session goals, explore learning or creative activities, and
+                  interpret feedback. Investigators can request the backend evidence for a forecast,
+                  an update, or a follow-up study.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="agent-user-support-guide" data-map-label="EEG session|guide" data-map-slot="frontend-1">
+                    <summary>EEG session guide</summary>
+                    <p>
+                      Collect the participant’s goals and recording preferences. Ask the EEG steward
+                      which windows are usable and the selector which registered model supports the
+                      session.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-track-designer" data-map-label="Learning|guide" data-map-slot="frontend-2">
+                    <summary>Learning session guide</summary>
+                    <p>
+                      Help participants explore learning and focus sessions. Use the trainer’s
+                      forecast horizon and updater’s session history to explain which results come
+                      from the accepted model and which are under review.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-creative-restoration-guide" data-map-label="Session feedback|guide" data-map-slot="frontend-3">
+                    <summary>Session feedback guide</summary>
+                    <p>
+                      Support guided meditation, music, and creative sessions using participant
+                      feedback. Consult the signal auditor and forecast evaluator before
+                      interpreting a displayed change for the participant.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="agent-intervention-planner" data-map-label="BCI study|liaison" data-map-slot="frontend-4">
+                    <summary>BCI study liaison</summary>
+                    <p>
+                      Help investigators compare personal-model versions and design follow-up
+                      sessions. Bring the drift monitor’s flags and the registrar’s consent scope
+                      and evaluation record into study review.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <figure
+            class="agentome-architecture"
+            id="agentome-architecture"
+            hidden
+            aria-label="Interactive map of the proposed Agentome architecture"
+          >
+            <div
+              class="agentome-diagram-controls"
+              role="group"
+              aria-label="Explore Agentome layers"
+            >
+              <button type="button" data-agentome-layer="all" aria-pressed="true">
+                Whole stack
+              </button>
+              <button type="button" data-agentome-layer="core" aria-pressed="false">
+                BCI LPMs core
+              </button>
+              <button type="button" data-agentome-layer="backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" data-agentome-layer="frontend" aria-pressed="false">
+                Frontend
+              </button>
+              <button type="button" data-agentome-expand aria-pressed="false">
+                Enlarge diagram +
+              </button>
+            </div>
+            <div
+              class="agentome-architecture-visual"
+              data-agentome-viewport
+              tabindex="0"
+              role="region"
+              aria-label="Interactive Agentome diagram; select dots or use the role selector"
+            >
+              <svg
+                class="agentome-stack-map"
+                data-agentome-canvas
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-110 -130 1120 1050"
+                role="group"
+                aria-labelledby="agentome-stack-title agentome-stack-description"
+              >
+                <title id="agentome-stack-title">
+                  BCI LPMs core, backend agents, and frontend agents
+                </title>
+                <desc id="agentome-stack-description">
+                  The personal model core connects to backend agents. Frontend agents connect those
+                  operations to participants and investigators. Select a node to inspect its role.
+                </desc>
+              </svg>
+            </div>
+            <figcaption id="agentome-architecture-caption" class="agentome-diagram-inspector">
+              <label class="agentome-role-label" for="agentome-role-selector">Explore a role</label>
+              <select id="agentome-role-selector" data-agentome-selector>
+                <option value="">Choose a model, agent, or participant role</option>
+              </select>
+              <div class="agentome-diagram-selection" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" data-agentome-badge>The integrated stack</p>
+                <h3 data-agentome-title>Agentome</h3>
+                <p data-agentome-description>
+                  A personal LPM core, autonomous backend operations, and frontend agents supporting
+                  users. Select a dot or name to explore its role.
+                </p>
+              </div>
+              <p class="agentome-map-help">
+                Select the core to send a signal outward, or select Users &amp; investigators to trace it
+                back to the core. Select any agent to read its role.
+              </p>
+              <p class="agentome-expand-help">
+                The enlarged diagram can be scrolled horizontally on smaller screens.
+              </p>
+              <p class="agentome-map-status">Conceptual architecture / in development</p>
+            </figcaption>
+          </figure>
+          <div class="agentome-core-copy" id="core">
+            <h3>BCI LPMs core</h3>
+            <p>
+              The Large Physics Model (LPM) core works with a person’s electroencephalography
+              (EEG) recordings. NeuroPhasor tracks phase and frequency across channels. Classical
+              Virtual Mind (CVM) and Quantum Virtual Mind (QVM) forecast how that state evolves.
+              A model registry would link each forecast to the recording, preprocessing steps,
+              model version, and evaluation that produced it.
+            </p>
+            <a class="text-link" href="services.html#bci-models">Compare the three models</a>
+          </div>
+          <div class="agentome-study" aria-labelledby="agentome-study-heading">
+            <h3 id="agentome-study-heading">How a learning session would move through Agentome</h3>
+            <ol>
+              <li>
+                <strong>Prepare the recording.</strong> Align EEG windows with reading, practice,
+                and recall. Keep channel layout, sampling rate, permissions, and artifact flags
+                with the session so a change in equipment can be distinguished from a change in
+                the signal.
+              </li>
+              <li>
+                <strong>Test a personal update.</strong> Fit a candidate on earlier sessions and
+                freeze it. Score forecasts on an untouched later recording at the same horizon as
+                the last accepted model and a conventional EEG baseline. Keep the earlier version
+                if the candidate misses the study’s acceptance criteria. Monitor accepted versions
+                for drift and retain a rollback path.
+              </li>
+              <li>
+                <strong>Explore an alternative.</strong> The EEG forecast evaluator could vary a model
+                coupling and compare the simulated trajectory with the reference. Sensitivity to a
+                coupling gives the investigator a hypothesis to test in a separate experiment.
+              </li>
+              <li>
+                <strong>Offer a choice and measure the outcome.</strong> The learning session guide could
+                suggest a practice break using the accepted model and task history. Record the
+                suggestion, the learner’s choice, and their later recall score. Compare recall with
+                a schedule based on task history alone to test whether EEG adds useful information.
+              </li>
+            </ol>
+          </div>
+          <div class="agentome-evidence">
+            <h3>What evidence would support the architecture?</h3>
+            <p>
+              Mindverse has reported an internal prototype comparison on public EEG. The public project
+              description gives a qualitative account of that comparison. Tracking reliability, forecast
+              accuracy on later recordings, and the benefit of a session suggestion are three
+              separate questions. Each needs its own reference measure.
+            </p>
+            <p>
+              For guided meditation, a study could compare model-informed timing with a fixed
+              schedule and collect participant ratings. For a longitudinal study, investigators
+              could compare repeatability across visits while accounting for equipment changes.
+            </p>
+            <div class="agentome-related">
+              <a class="text-link" href="platform.html#mind">Quantum Virtual Mind overview</a>
+              <a class="text-link" href="services.html#mind-applications">Explore the BCI studies</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section-border" id="agentic-finance" aria-labelledby="agentic-finance-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Quantum Finance / Quantum Virtual Finance</p>
+              <h2 id="agentic-finance-title">Agentome for Quantum Finance research</h2>
+            </div>
+            <p>
+              The proposed Quantum Finance Agentome would let researchers study a change in market
+              regime, compare constrained portfolios, or replay a strategy on a later period. Each
+              study begins with the information available on the date of the decision.
+            </p>
+          </div>
+          <details class="agentome-fallback" id="finance-agents">
+            <summary>Explore Quantum Finance Agentome roles</summary>
+            <div class="agentome-role-groups">
+              <div class="agent-group" id="finance-backend-agents">
+                <h3>Backend agents</h3>
+                <p>
+                  Prepare point-in-time data, train models, and update candidates on rolling
+                  windows. Maintain the Finance LPM core registry and select a validated model or
+                  solver for the market scenario and constraints.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="finance-market-data-curator" data-map-label="Market data|steward" data-map-slot="backend-1">
+                    <summary>Market data steward</summary>
+                    <p>
+                      Build point-in-time market windows with dated observations, asset membership,
+                      and data revisions. Record missing inputs, corporate actions, and the
+                      timestamp at which each value became available.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-portfolio-encoder" data-map-label="Model|selector" data-map-slot="backend-2">
+                    <summary>Finance model selector</summary>
+                    <p>
+                      Query the core registry by horizon, asset universe, constraints, and research
+                      question. Match a regime model, a portfolio solver, or a strategy replay
+                      configuration to its evaluated use case.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-hybrid-solver" data-map-label="Finance|trainer" data-map-slot="backend-3">
+                    <summary>Finance model trainer</summary>
+                    <p>
+                      Fit regime models on earlier market windows or tune a hybrid solver on
+                      training portfolio instances. Record the objective, constraints, benchmark,
+                      and fitting cutoff.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-regime-modeler" data-map-label="Market|updater" data-map-slot="backend-4">
+                    <summary>Market stream updater</summary>
+                    <p>
+                      Ingest new observations in timestamp order. Refit candidates on rolling
+                      training windows and freeze each candidate before the next evaluation period
+                      begins.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-cost-modeler" data-map-label="Timing|auditor" data-map-slot="backend-5">
+                    <summary>Backtest timing auditor</summary>
+                    <p>
+                      Check every feature, label, and model choice against the historical decision
+                      time. Audit transaction fees, slippage, and rebalancing assumptions before
+                      scoring returns.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-baseline-solver" data-map-label="Benchmark|analyst" data-map-slot="backend-6">
+                    <summary>Portfolio benchmark analyst</summary>
+                    <p>
+                      Compare feasible allocations with a classical solver under identical budgets
+                      and holding limits. For strategy replay, return net performance and drawdown
+                      against the dated benchmark.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-timing-auditor" data-map-label="Market drift|monitor" data-map-slot="backend-7">
+                    <summary>Market drift monitor</summary>
+                    <p>
+                      Track changes in volatility, cross-asset dependence, and out-of-sample error.
+                      Flag market windows outside a model’s evaluated regimes.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-backtest-runner" data-map-label="LPM|registrar" data-map-slot="backend-8">
+                    <summary>Finance LPM registrar</summary>
+                    <p>
+                      Maintain core registry entries for market models, portfolio solvers, and
+                      replay rules. Link each version to its data cutoff, cost assumptions,
+                      validation periods, and accepted scope.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="agent-group" id="finance-frontend-agents">
+                <h3>Investigator-facing agents</h3>
+                <p>
+                  Help investigators choose a historical scenario, replay dated model versions,
+                  compare feasible portfolios, and interpret the evidence after costs.
+                </p>
+                <div class="agent-grid">
+                  <details class="agent-card" id="finance-regime-reviewer" data-map-label="Market case|guide" data-map-slot="frontend-1">
+                    <summary>Market scenario guide</summary>
+                    <p>
+                      Ask the market data steward what was observable on the selected date and the
+                      selector which model covers the scenario. Explain the horizon and benchmark to
+                      the investigator.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-strategy-reviewer" data-map-label="Replay|guide" data-map-slot="frontend-2">
+                    <summary>Strategy replay guide</summary>
+                    <p>
+                      Help researchers replay successive windows using the trainer’s fitted rules
+                      and the updater’s dated checkpoints. Show which model version was available at
+                      each decision.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-allocation-reviewer" data-map-label="Portfolio|guide" data-map-slot="frontend-3">
+                    <summary>Portfolio comparison guide</summary>
+                    <p>
+                      Combine the timing auditor’s cost assumptions with the benchmark analyst’s
+                      feasible allocations. Help investigators compare constraint violations,
+                      turnover, and results after costs.
+                    </p>
+                  </details>
+                  <details class="agent-card" id="finance-evidence-reviewer" data-map-label="Finance study|reporter" data-map-slot="frontend-4">
+                    <summary>Finance study reporter</summary>
+                    <p>
+                      Present the drift monitor’s regime changes beside the registrar’s model
+                      history. Give researchers the dates, versions, benchmarks, and limitations
+                      behind the historical result.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <figure
+            class="agentome-architecture"
+            id="finance-architecture"
+            data-map-domain="Finance"
+            data-map-context="Market windows · Constraints · Risk · Held-out periods"
+            hidden
+            aria-label="Interactive map of the proposed Quantum Finance architecture"
+          >
+            <div
+              class="agentome-diagram-controls"
+              role="group"
+              aria-label="Explore Quantum Finance architecture layers"
+            >
+              <button type="button" data-agentome-layer="all" aria-pressed="true">
+                Whole stack
+              </button>
+              <button type="button" data-agentome-layer="core" aria-pressed="false">
+                Finance hybrid core
+              </button>
+              <button type="button" data-agentome-layer="backend" aria-pressed="false">
+                Backend
+              </button>
+              <button type="button" data-agentome-layer="frontend" aria-pressed="false">
+                Frontend
+              </button>
+              <button type="button" data-agentome-expand aria-pressed="false">
+                Enlarge diagram +
+              </button>
+            </div>
+            <div
+              class="agentome-architecture-visual"
+              data-agentome-viewport
+              tabindex="0"
+              role="region"
+              aria-label="Interactive Quantum Finance diagram. Select a node or use the role selector."
+            >
+              <svg
+                class="agentome-stack-map"
+                data-agentome-canvas
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-110 -130 1120 1050"
+                role="group"
+                aria-labelledby="finance-stack-title finance-stack-description"
+              >
+                <title id="finance-stack-title">
+                  Finance hybrid core, backend agents, and investigator-facing agents
+                </title>
+                <desc id="finance-stack-description">
+                  Select a role to trace a historical study from dated observations through a model
+                  comparison to its out-of-sample evaluation.
+                </desc>
+              </svg>
+            </div>
+            <figcaption id="finance-architecture-caption" class="agentome-diagram-inspector">
+              <label class="agentome-role-label" for="finance-role-selector">Explore a role</label>
+              <select id="finance-role-selector" data-agentome-selector>
+                <option value="">Choose the model core, an agent, or the investigators</option>
+              </select>
+              <div class="agentome-diagram-selection" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" data-agentome-badge>The integrated stack</p>
+                <h3 data-agentome-title>Quantum Finance architecture</h3>
+                <p data-agentome-description>
+                  Select a role to trace a historical study from dated observations through a model
+                  comparison to its out-of-sample evaluation.
+                </p>
+              </div>
+              <p class="agentome-map-help">
+                Select the core to send a signal outward, or select Research investigators to trace it
+                back to the core. Select any agent to read its role.
+              </p>
+              <p class="agentome-expand-help">
+                The enlarged diagram can be scrolled horizontally on smaller screens.
+              </p>
+              <p class="agentome-map-status">Conceptual architecture / in development</p>
+            </figcaption>
+          </figure>
+          <div class="agentome-core-copy" id="finance-core">
+            <h3>Finance hybrid core</h3>
+            <p>
+              Quantum Virtual Finance represents a market window through returns and cross-asset
+              relationships. In a portfolio study, the core can encode asset selection as a binary
+              optimization problem and compare a quantum solver with a classical solver under the
+              same constraints. Regime and strategy studies use time-ordered data to test how a model
+              behaves on later observations.
+              The proposed core registry would link market models, portfolio solvers, and replay
+              configurations to their data cutoffs, benchmarks, costs, and evaluated regimes.
+            </p>
+          </div>
+          <div class="agentome-study" aria-labelledby="finance-study-title">
+            <h3 id="finance-study-title">Comparing portfolio solvers on a historical rebalance</h3>
+            <ol>
+              <li>
+                <strong>Freeze the information set.</strong> Choose a past rebalance date. The market data steward records which assets were eligible and estimates returns and covariance
+                using only observations available by that date.
+              </li>
+              <li>
+                <strong>Solve the same allocation problem.</strong> Fix the budget, number of
+                holdings, and risk objective. For a small asset universe, compare allocations sampled
+                by the hybrid solver with the best feasible allocation found by enumeration.
+              </li>
+              <li>
+                <strong>Replay the next period.</strong> The portfolio benchmark analyst evaluates both
+                allocations over the same held-out window. The strategy replay guide shows the
+                investigator the original objective gap and the later drawdown, turnover, and net returns.
+              </li>
+            </ol>
+          </div>
+          <a class="text-link" href="services.html#finance-applications">Explore the three Quantum Finance studies <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="section architecture-section section-border" id="physics-architecture">
+        <div class="container architecture-grid">
+          <div class="architecture-intro">
+            <p class="eyebrow">Physical modeling architecture</p>
+            <h2>A clear role<br />for every layer.</h2>
+            <p>
+              Physical data, modeling, AI workflows, and evaluation each answer a different
+              question. Explore how we organize the research around them.
+            </p>
+            <span class="tag">Research blueprint</span>
+            <div class="architecture-link">
+              <a class="text-link" href="research.html#evaluation"
+                >How we evaluate <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="architecture-stack">
+            <details class="architecture-layer" name="research-architecture" open>
+              <summary>
+                <span class="layer-index">01</span>
+                <span class="layer-title">Data &amp; provenance</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>What does the model start from?</h3>
+                <p>
+                  Geometry, material configurations, operating conditions, and observations
+                  establish the physical context. Track the source, units, and preparation of each
+                  input.
+                </p>
+                <div class="layer-tags">
+                  <span>Geometry</span>
+                  <span>Conditions</span>
+                  <span>Observations</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A defined system and a traceable reference
+                  dataset.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="research-architecture">
+              <summary>
+                <span class="layer-index">02</span>
+                <span class="layer-title">Physical models</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>Which description fits the system?</h3>
+                <p>
+                  Choose a physical description suited to the domain and regime. Make assumptions,
+                  parameters, and boundary conditions explicit before introducing a learned
+                  approximation.
+                </p>
+                <div class="layer-tags">
+                  <span>Physical regime</span>
+                  <span>Model assumptions</span>
+                  <span>Reference methods</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A model specification with its assumptions and
+                  reference methods.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="research-architecture">
+              <summary>
+                <span class="layer-index">03</span>
+                <span class="layer-title">AI workflows</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>What should the model help explore?</h3>
+                <p>
+                  Investigate learned approximations, parameter studies, and AI-assisted research
+                  workflows. A researcher defines the objective and reviews the choices made along
+                  the way.
+                </p>
+                <div class="layer-tags">
+                  <span>Model development</span>
+                  <span>Parameter studies</span>
+                  <span>Researcher review</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A bounded modeling or exploration task with a
+                  clear objective.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="research-architecture">
+              <summary>
+                <span class="layer-index">04</span>
+                <span class="layer-title">Evaluation &amp; insight</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>When is a prediction useful?</h3>
+                <p>
+                  Compare quantities against a reference, examine behavior on held-out cases, and
+                  document where the approach is applicable. Connect the result to the original
+                  scientific question.
+                </p>
+                <div class="layer-tags">
+                  <span>Reference comparison</span>
+                  <span>Applicability</span>
+                  <span>Interpretation</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A comparison report with conditions, metrics, and
+                  limitations.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section workflow" id="methods">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">The method toolkit</p>
+              <h2>Hybrid by design.<br />Evaluated by experiment.</h2>
+            </div>
+            <p>
+              The appropriate method depends on data, model size, hardware constraints, and the
+              research objective.
+            </p>
+          </div>
+          <div class="research-grid">
+            <article class="research-card">
+              <span class="tag">01 / Represent</span>
+              <h3>State models & tensors</h3>
+              <p>
+                Quantum embeddings, domain-specific Hamiltonians, Matrix Product States, PEPS,
+                tensor compression, and multiscale representations.
+              </p>
+            </article>
+            <article class="research-card">
+              <span class="tag">02 / Optimize</span>
+              <h3>Variational workflows</h3>
+              <p>
+                VQE, QAOA, quantum annealing, gradient estimation, classical parameter updates, and
+                inverse modeling studies.
+              </p>
+            </article>
+            <article class="research-card">
+              <span class="tag">03 / Execute</span>
+              <h3>Simulation & hardware</h3>
+              <p>
+                Classical tensor simulation, circuit synthesis, circuit cutting, noise-aware
+                execution, error mitigation, and hardware abstraction.
+              </p>
+            </article>
+          </div>
+          <p class="note">
+            Hardware and framework exploration includes IBM Quantum, IonQ, Cirq, AWS Braket, D-Wave,
+            and NVIDIA CUDA-Q. These are research ecosystem references, not partnership or
+            compatibility certifications.
+          </p>
+        </div>
+      </section>
+      <section class="section" id="evaluation">
+        <div class="container split-section">
+          <div>
+            <p class="eyebrow">Shared evaluation practice</p>
+            <h2>Every result needs<br />a domain-specific reference.</h2>
+            <p>
+              Research claims should be supported by a defined task, documented methods, and a
+              reproducible comparison.
+            </p>
+          </div>
+          <div class="editorial-list">
+            <article class="editorial-item">
+              <span class="index">01</span>
+              <div>
+                <h3>Define the question</h3>
+                <p>
+                  Specify data, task, encoding, assumptions, and what a useful result would mean.
+                </p>
+              </div>
+            </article>
+            <article class="editorial-item">
+              <span class="index">02</span>
+              <div>
+                <h3>Compare with classical methods</h3>
+                <p>
+                  Match training data, constraints, and evaluation splits. Account for
+                  preprocessing, simulation, and hardware overhead.
+                </p>
+              </div>
+            </article>
+            <article class="editorial-item">
+              <span class="index">03</span>
+              <div>
+                <h3>Measure what matters</h3>
+                <p>
+                  Record accuracy, uncertainty, robustness, latency, and resource use. Distinguish
+                  simulator results from hardware experiments.
+                </p>
+              </div>
+            </article>
+            <article class="editorial-item">
+              <span class="index">04</span>
+              <div>
+                <h3>Document applicability</h3>
+                <p>
+                  Report failure cases, noise sensitivity, data limitations, and the conditions
+                  under which conclusions hold.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section workflow" id="roadmap">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Research roadmap</p>
+              <h2>Milestones defined<br />by what we can show.</h2>
+            </div>
+            <p>
+              Our planned progression connects reference studies to evaluated applications. Each
+              milestone has a concrete outcome.
+            </p>
+          </div>
+          <ol class="milestone-grid">
+            <li class="milestone">
+              <div class="milestone-marker">
+                <span>01</span>
+                <span class="milestone-line" aria-hidden="true"> </span>
+              </div>
+              <h3>Reference problems</h3>
+              <p class="milestone-subtitle">Define the question.</p>
+              <p>
+                Choose a bounded physical system, a quantity of interest, and a meaningful
+                reference.
+              </p>
+              <div class="milestone-outcome">
+                <span>Milestone outcome</span>
+                <p>Documented conditions and a comparison target.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <div class="milestone-marker">
+                <span>02</span>
+                <span class="milestone-line" aria-hidden="true"> </span>
+              </div>
+              <h3>Reproducible workflows</h3>
+              <p class="milestone-subtitle">Make the study repeatable.</p>
+              <p>
+                Connect the data, physical assumptions, model configuration, and analysis in a
+                traceable study.
+              </p>
+              <div class="milestone-outcome">
+                <span>Milestone outcome</span>
+                <p>Inputs and methods that another researcher can follow.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <div class="milestone-marker">
+                <span>03</span>
+                <span class="milestone-line" aria-hidden="true"> </span>
+              </div>
+              <h3>Evaluated models</h3>
+              <p class="milestone-subtitle">Understand the limits.</p>
+              <p>
+                Compare predictions on held-out cases and report the conditions under which the
+                model was evaluated.
+              </p>
+              <div class="milestone-outcome">
+                <span>Milestone outcome</span>
+                <p>A result with defined metrics and applicability.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <div class="milestone-marker">
+                <span>04</span>
+                <span class="milestone-line" aria-hidden="true"> </span>
+              </div>
+              <h3>Focused pilots</h3>
+              <p class="milestone-subtitle">Test a useful application.</p>
+              <p>
+                Scope a collaboration around a specific research or engineering objective and agreed
+                deliverables.
+              </p>
+              <div class="milestone-outcome">
+                <span>Milestone outcome</span>
+                <p>An application study with criteria for success.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="note">
+            These are development milestones. Availability is described beside each research domain.
+          </p>
+        </div>
+      </section>
+      <section class="section workflow">
+        <div class="container split-section">
+          <div>
+            <p class="eyebrow">Research context</p>
+            <h2>Clear assumptions.<br />Useful conversations.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>What does “quantum” mean in these models?</summary>
+              <p>
+                It refers to the computational representation and methods being investigated. A
+                quantum encoding of market, cellular, or neural data does not establish that those
+                systems exhibit exploitable quantum coherence.
+              </p>
+            </details>
+            <details>
+              <summary>Is a quantum advantage established?</summary>
+              <p>
+                No quantum speedup or predictive advantage is claimed here. Each proposed workflow
+                needs comparison with suitable classical methods and an accounting of total
+                computational cost.
+              </p>
+            </details>
+            <details>
+              <summary>What is available to explore?</summary>
+              <p>
+                The website describes research directions, proposed components, and educational
+                topics. Contact us to discuss a prototype, dataset comparison, or collaboration
+                question.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="cta-section">
+        <div class="container cta-inner">
+          <div>
+            <p class="eyebrow">Work with Mindverse</p>
+            <h2>A complex system.<br />A focused research question.</h2>
+            <p>
+              Tell us what you want to model, which inputs you have, and what a useful comparison
+              would look like.
+            </p>
+          </div>
+          <a class="button" href="contact.html"
+            >Start a conversation<span class="arrow" aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <section class="newsletter" aria-labelledby="newsletter-title">
+          <div>
+            <p class="eyebrow">Research updates</p>
+            <h2 id="newsletter-title">Follow the research.</h2>
+            <p>Occasional updates on research, publications, and workshops.</p>
+          </div>
+          <form id="footer-subscribe-form" aria-label="Research newsletter signup">
+            <fieldset disabled>
+              <legend class="visually-hidden">Research newsletter signup</legend>
+              <label for="subscribe-email">Email address</label>
+              <div class="newsletter-input">
+                <input
+                  id="subscribe-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="180"
+                  placeholder="you@example.com"
+                  required
+                /><button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
+              </div>
+            </fieldset>
+            <p id="subscribe-message" class="form-help" role="status" aria-live="polite"></p>
+            <noscript><p class="form-help">Please enable JavaScript to subscribe.</p></noscript>
+          </form>
+        </section>
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Mindverse Computing home"
+              ><img src="images/brand-mark.png?v=42b4e7ed02aa" alt="" width="39" height="39" /><span
+                class="brand-name"
+                >Mindverse Computing</span
+              ></a
+            >
+            <p>
+              Physics AI for complex systems. Hybrid models, scientific insight, and new
+              computational possibilities.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h2>Physics AI</h2>
+            <a href="platform.html#fluid-dynamics">Fluid Dynamics</a
+            ><a href="platform.html#plasma-dynamics">Plasma Dynamics</a>
+          </div>
+          <div class="footer-column">
+            <h2>Quantum AI</h2>
+            <a href="platform.html#quantum-matter">Quantum Matter</a
+            ><a href="platform.html#omics">Quantum Virtual Omics</a
+            ><a href="platform.html#mind">Quantum Virtual Mind (BCI)</a>
+          </div>
+          <div class="footer-column">
+            <h2>Quantum Finance</h2>
+            <a href="platform.html#finance">Quantum Virtual Finance</a>
+          </div>
+          <div class="footer-column">
+            <h2>Explore</h2>
+            <a href="platform.html">Platform</a><a href="services.html">Applications</a
+            ><a href="research.html">Research & methods</a
+            ><a href="planning.html">Research roadmap</a
+            ><a href="workshops.html">Workshops & learning</a
+            ><a href="invest.html">Company & vision</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> Mindverse Computing. All rights reserved.</p>
+          <p>Lynnwood, Washington, USA</p>
+          <nav class="footer-social" aria-label="Social media">
+            <a
+              href="https://x.com/MindverseX"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+                <path
+                  d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.2-8.3L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"
+                /></svg
+              ><span>X</span></a
+            ><a
+              href="https://www.linkedin.com/company/mindverse-computing"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+                <path
+                  d="M20.5 2h-17C2.7 2 2 2.7 2 3.5v17c0 .8.7 1.5 1.5 1.5h17c.8 0 1.5-.7 1.5-1.5v-17c0-.8-.7-1.5-1.5-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3v-5.1c0-1.2-.2-2.7-1.7-2.7s-2 1.3-2 2.6V19h-3V9h2.9v1.4h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.8 2 3.8 4.6V19Z"
+                /></svg
+              ><span>LinkedIn</span></a
+            ><a
+              href="https://www.youtube.com/@mindversecomputing"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+                <path
+                  d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7a31.3 31.3 0 0 0-.5 5 31.3 31.3 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31.3 31.3 0 0 0 .5-5 31.3 31.3 0 0 0-.5-5ZM9.7 15.3V8.7l6 3.3-6 3.3Z"
+                /></svg
+              ><span>YouTube</span></a
+            ><a
+              href="https://www.facebook.com/MindverseComputing"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+                <path
+                  d="M24 12A12 12 0 1 0 10.1 23.9v-8.4h-3V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-1.9.9-1.9 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"
+                /></svg
+              ><span>Facebook</span></a
+            >
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

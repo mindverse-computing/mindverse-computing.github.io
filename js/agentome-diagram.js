@@ -1,185 +1,145 @@
-(() => {
-  'use strict';
-  const root = document.getElementById('agentome-architecture');
-  if (!root) return;
+'use strict';
+
+document.querySelectorAll('.agentome-architecture').forEach((root) => {
+  const diagramId = root.id;
   const svg = root.querySelector('[data-agentome-canvas]');
   const selector = root.querySelector('[data-agentome-selector]');
   const title = root.querySelector('[data-agentome-title]');
   const description = root.querySelector('[data-agentome-description]');
   const badge = root.querySelector('[data-agentome-badge]');
-  const detailLink = root.querySelector('[data-agentome-detail]');
   const expandButton = root.querySelector('[data-agentome-expand]');
   const viewport = root.querySelector('[data-agentome-viewport]');
   const layerButtons = [...root.querySelectorAll('[data-agentome-layer]')];
+  const domain = root.dataset.mapDomain;
   const NS = 'http://www.w3.org/2000/svg';
-  const C = { core: '#82d9ed', backend: '#94baff', frontend: '#a2e1c5', users: '#a2e1c5' };
+  const coreButton = layerButtons.find((button) => button.dataset.agentomeLayer === 'core');
   const nodes = [
     {
       id: 'core',
-      title: 'Large Physics Model core',
-      lines: ['LPMs'],
+      title: coreButton.textContent.trim(),
       layer: 'core',
       x: 450,
       y: 355,
-      target: 'core',
-      description:
-        'Structure-preserving models track neural states, forecast neural-field dynamics, and continually personalize from incoming recordings.',
     },
     {
       id: 'data-steward',
-      title: 'Data steward',
-      lines: ['Data', 'steward'],
+      slot: 'backend-1',
       layer: 'backend',
       x: 515,
       y: 198,
       tx: 487,
       ty: 240,
       anchor: 'start',
-      description:
-        'Keep recording provenance, permitted uses, and subject/session identity attached to the data.',
     },
     {
       id: 'record-keeper',
-      title: 'Record keeper',
-      lines: ['Record', 'keeper'],
+      slot: 'backend-2',
       layer: 'backend',
       x: 607,
       y: 290,
       tx: 628,
       ty: 289,
       anchor: 'start',
-      description:
-        'Organize datasets, experiments, model versions, evaluation reports, and review decisions.',
     },
     {
       id: 'model-builder',
-      title: 'Model builder',
-      lines: ['Model', 'builder'],
+      slot: 'backend-3',
       layer: 'backend',
       x: 607,
       y: 420,
       tx: 628,
       ty: 408,
       anchor: 'start',
-      description:
-        'Train and continually adapt candidate personal models from eligible recordings.',
     },
     {
       id: 'signal-engineer',
-      title: 'Signal engineer',
-      lines: ['Signal', 'engineer'],
+      slot: 'backend-4',
       layer: 'backend',
       x: 515,
       y: 512,
       tx: 487,
       ty: 464,
       anchor: 'start',
-      description:
-        'Prepare recordings, harmonize acquisition metadata, and flag artifacts or missing data.',
     },
     {
       id: 'monitoring-agent',
-      title: 'Monitoring agent',
-      lines: ['Monitoring', 'agent'],
+      slot: 'backend-5',
       layer: 'backend',
       x: 385,
       y: 512,
       tx: 413,
       ty: 464,
       anchor: 'end',
-      description:
-        'Watch recording quality, acquisition drift, model performance, and deployment health.',
     },
     {
       id: 'deployment-coordinator',
-      title: 'Deployment coordinator',
-      lines: ['Deployment', 'coordinator'],
+      slot: 'backend-6',
       layer: 'backend',
       x: 293,
       y: 420,
       tx: 272,
       ty: 408,
       anchor: 'end',
-      description:
-        'Promote accepted versions, organize serving configurations, and retain rollback paths.',
     },
     {
       id: 'perturbation-analyst',
-      title: 'Perturbation analyst',
-      lines: ['Perturbation', 'analyst'],
+      slot: 'backend-7',
       layer: 'backend',
       x: 293,
       y: 290,
       tx: 272,
       ty: 289,
       anchor: 'end',
-      description:
-        'Compare trajectories, personal references, and parameter sensitivity with assumptions retained.',
     },
     {
       id: 'consistency-checker',
-      title: 'Consistency checker',
-      lines: ['Consistency', 'checker'],
+      slot: 'backend-8',
       layer: 'backend',
       x: 385,
       y: 198,
       tx: 413,
       ty: 240,
       anchor: 'end',
-      description:
-        'Check evaluation criteria, regressions, competing interpretations, and unsupported conclusions.',
     },
     {
       id: 'user-support-guide',
-      title: 'User support guide',
-      lines: ['User support', 'guide'],
+      slot: 'frontend-1',
       layer: 'frontend',
       x: 669,
       y: 136,
       tx: 692,
       ty: 95,
       anchor: 'start',
-      description:
-        'Help users get started, explain outputs, answer questions, and collect goals and preferences.',
     },
     {
       id: 'track-designer',
-      title: 'Track designer',
-      lines: ['Track', 'designer'],
+      slot: 'frontend-2',
       layer: 'frontend',
       x: 669,
       y: 574,
       tx: 702,
       ty: 601,
       anchor: 'start',
-      description:
-        'Guide learning and focus sessions, explaining pacing and break choices using task history and evaluated outputs.',
     },
     {
       id: 'creative-restoration-guide',
-      title: 'Creative & restoration guide',
-      lines: ['Creative &', 'restoration guide'],
+      slot: 'frontend-3',
       layer: 'frontend',
       x: 231,
       y: 574,
       tx: 198,
       ty: 601,
       anchor: 'end',
-      description:
-        'Support meditation, personalized music, art, and restorative sessions with user preferences and feedback.',
     },
     {
       id: 'intervention-planner',
-      title: 'Intervention planner',
-      lines: ['Intervention', 'planner'],
+      slot: 'frontend-4',
       layer: 'frontend',
       x: 231,
       y: 136,
       tx: 208,
       ty: 95,
       anchor: 'end',
-      description:
-        'Help investigators organize mental-health and neurological research comparisons and evidence-linked proposals.',
     },
   ];
   nodes.push({
@@ -192,14 +152,7 @@
     tx: 450,
     ty: 773,
     anchor: 'middle',
-    target: 'frontend-agents',
-    description:
-      'Users and investigators share goals, preferences, recordings, and feedback with all four frontend agents. Those agents explain outputs, guide experiences, and support investigator-led research.',
   });
-  nodes.forEach((node) => {
-    if (!node.target) node.target = 'agent-' + node.id;
-  });
-  const byId = new Map(nodes.map((node) => [node.id, node]));
   const coreRoutes = {
     'data-steward': [
       [515, 198],
@@ -390,26 +343,48 @@
       ],
     }
   );
+  // The map and its HTML fallback share role names and full descriptions.
+  const prefix = domain ? domain.toLowerCase() + '-' : '';
+  const domainElement = (suffix) => document.getElementById(prefix + suffix);
+  const fallback = domainElement('agents');
+  const readText = (element) => element.textContent.trim().replace(/\s+/g, ' ');
+  const roleCards = new Map(
+    [...fallback.querySelectorAll('[data-map-slot]')].map((card) => [card.dataset.mapSlot, card])
+  );
+  const mappedIds = new Map();
+  for (const node of nodes) {
+    if (node.slot) {
+      const card = roleCards.get(node.slot);
+      const roleId = card.id.slice((prefix || 'agent-').length);
+      mappedIds.set(node.id, roleId);
+      node.id = roleId;
+      node.target = card.id;
+      node.title = readText(card.querySelector('summary'));
+      node.lines = card.dataset.mapLabel.split('|');
+      node.description = readText(card.querySelector('p'));
+    } else if (node.id === 'core') {
+      node.description = readText(domainElement('core').querySelector('p'));
+    } else if (node.id === 'users') {
+      if (domain) {
+        node.title = 'Research investigators';
+        node.lines = [node.title];
+      }
+      node.description = readText(domainElement('frontend-agents').querySelector('p'));
+    }
+  }
+  for (const edge of edges) {
+    edge.from = mappedIds.get(edge.from) || edge.from;
+    edge.to = mappedIds.get(edge.to) || edge.to;
+  }
+  const byId = new Map(nodes.map((node) => [node.id, node]));
   const layerCopy = {
-    all: [
-      'Agentome',
-      'A personal LPM core, autonomous backend operations, and frontend agents supporting users. Select a dot or name to explore its role.',
-      'The integrated stack',
-      'agents',
-    ],
-    core: ['Large Physics Model core', nodes[0].description, 'Model core', 'core'],
-    backend: [
-      'Backend agents',
-      'Manage data, signals, model training, evaluation, records, deployment, and monitoring behind the scenes.',
-      'Autonomous operations',
-      'backend-agents',
-    ],
-    frontend: [
-      'Frontend agents',
-      'Support users and guide learning, focus, creative restoration, and investigator-led research.',
-      'Supportive experiences',
-      'frontend-agents',
-    ],
+    all: [readText(title), readText(description), 'Proposed research architecture', fallback.id],
+    core: [nodes[0].title, nodes[0].description, 'Model core', domainElement('core').id],
+    backend: ['Backend agents', readText(domainElement('backend-agents').querySelector('p')),
+      'Data and model operations', domainElement('backend-agents').id],
+    frontend: [readText(domainElement('frontend-agents').querySelector('h3')),
+      readText(domainElement('frontend-agents').querySelector('p')),
+      domain ? 'Research review' : 'Participant and investigator support', domainElement('frontend-agents').id],
   };
   let selected = null;
   let hovered = null;
@@ -547,9 +522,6 @@
     title.textContent = copy[0];
     description.textContent = copy[1];
     badge.textContent = copy[2];
-    detailLink.setAttribute('href', '#' + copy[3]);
-    detailLink.removeAttribute('data-agent-target');
-    detailLink.textContent = next === 'all' ? 'Explore the roles below ↘' : 'Read more below ↘';
     redrawState();
   }
   function selectNode(id) {
@@ -565,7 +537,7 @@
     );
     title.textContent = node.title;
     description.textContent = node.description;
-    if (node.layer === 'backend' || node.layer === 'frontend') {
+    if (node.slot) {
       // Cross-layer wires are stored from the frontend agent to its backend partner.
       const frontend = node.layer === 'frontend';
       const partners = edges
@@ -589,16 +561,6 @@
           : node.layer === 'users'
             ? 'People & feedback'
             : 'Frontend agent';
-    detailLink.setAttribute('href', '#' + node.target);
-    if (node.layer === 'core' || node.layer === 'users')
-      detailLink.removeAttribute('data-agent-target');
-    else detailLink.setAttribute('data-agent-target', node.target);
-    detailLink.textContent =
-      node.layer === 'core'
-        ? 'Explore the LPM core ↘'
-        : node.layer === 'users'
-          ? 'Explore frontend support ↘'
-          : 'Open full role ↘';
     redrawState();
     if (id === 'core' || id === 'users') {
       description.textContent += id === 'core'
@@ -695,16 +657,15 @@
     const ring = element('circle', { cx: 450, cy: 355, r: radius, class: 'agentome-ring ' + name });
     if (name === 'backend') {
       // Keep the layer tint continuous and leave a gap in its outline beside each side label.
-      const maskId = root.id + '-backend-label-clearance';
+      const maskId = diagramId + '-backend-label-clearance';
       const bounds = { x: 230, y: 135, width: 440, height: 440 };
       const mask = element('mask', { id: maskId, maskUnits: 'userSpaceOnUse', ...bounds });
       mask.appendChild(element('rect', { ...bounds, fill: 'white' }));
-      const sideRoles = ['record-keeper', 'model-builder', 'deployment-coordinator', 'perturbation-analyst'];
-      for (const id of sideRoles) {
-        const node = byId.get(id);
-        const left = node.anchor === 'start' ? node.tx - 5 : node.tx - 125;
+      const sideSlots = ['backend-2', 'backend-3', 'backend-6', 'backend-7'];
+      for (const node of nodes.filter((node) => sideSlots.includes(node.slot))) {
+        const left = node.anchor === 'start' ? node.tx - 5 : node.tx - 65;
         mask.appendChild(element('rect', {
-          x: left, y: node.ty - 22, width: 130, height: 55, fill: 'black',
+          x: left, y: node.ty - 22, width: 70, height: 55, fill: 'black',
         }));
       }
       const defs = element('defs');
@@ -763,7 +724,8 @@
   svg.append(wiring, signals);
   const captions = element('g', { class: 'agentome-circuit-labels', 'aria-hidden': 'true' });
   const labelPaths = element('defs');
-  function circularLayerLabel(radius, name, id, color) {
+  function circularLayerLabel(radius, name, layer) {
+    const id = diagramId + '-agentome-' + layer + '-label-arc';
     const diagonal = radius * Math.SQRT1_2;
     labelPaths.appendChild(
       element('path', {
@@ -772,15 +734,14 @@
       })
     );
     const text = element('text', {
-      fill: color,
-      class: 'agentome-ring-label',
+      class: 'agentome-ring-label ' + layer,
       'text-anchor': 'middle',
     });
     text.appendChild(element('textPath', { href: '#' + id, startOffset: '50%' }, name));
     captions.appendChild(text);
   }
-  circularLayerLabel(310, 'FRONTEND AGENTS', 'agentome-frontend-label-arc', C.frontend);
-  circularLayerLabel(195, 'BACKEND AGENTS', 'agentome-backend-label-arc', C.backend);
+  circularLayerLabel(310, 'FRONTEND AGENTS', 'frontend');
+  circularLayerLabel(195, 'BACKEND AGENTS', 'backend');
   svg.appendChild(labelPaths);
   svg.appendChild(captions);
   nodes.forEach((node) => {
@@ -799,8 +760,9 @@
     }));
     if (node.layer === 'core') {
       group.appendChild(element('circle', { cx: 450, cy: 355, r: 85, class: 'agentome-core-hit' }));
-      label(group, 450, 350, ['LPMs'], { class: 'agentome-core-name' });
-      label(group, 450, 379, ['Personal model core'], { class: 'agentome-core-subtitle' });
+      const [domainName, ...modelName] = node.title.split(' ');
+      label(group, 450, 350, [domainName], { class: 'agentome-core-name' });
+      label(group, 450, 379, [modelName.join(' ')], { class: 'agentome-core-subtitle' });
     } else {
       group.appendChild(
         element('circle', { cx: node.x, cy: node.y, r: 13, class: 'agentome-node-hit' })
@@ -811,7 +773,6 @@
           cy: node.y,
           r: 4.6,
           class: 'agentome-agent-dot',
-          fill: C[node.layer],
         })
       );
       label(group, node.tx, node.ty, node.lines, {
@@ -822,7 +783,7 @@
         'text-anchor': node.anchor,
       });
       if (node.layer === 'users')
-        label(group, 450, 804, ['Goals · Preferences · Recordings · Feedback'], {
+        label(group, 450, 804, [root.dataset.mapContext || 'Goals · Preferences · Recordings · Feedback'], {
           class: 'agentome-user-context',
         });
     }
@@ -830,7 +791,7 @@
     group.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
-      selectNode(node.id);
+      if (!event.repeat) selectNode(node.id);
     });
     group.addEventListener('pointerenter', () => {
       hovered = node.id;
@@ -864,6 +825,21 @@
         (svg.getBoundingClientRect().width - viewport.clientWidth) / 2
       );
   });
+  // Existing links to a role or its former directory now open the matching map view.
+  function showLinkedRole() {
+    const fragment = window.location.hash.slice(1);
+    if (!fragment) return;
+    const role = nodes.find((node) => node.slot && node.target === fragment);
+    if (role) {
+      selectNode(role.id);
+    } else {
+      const entry = Object.entries(layerCopy).find(([key, copy]) => key !== 'core' && copy[3] === fragment);
+      if (!entry) return;
+      showLayer(entry[0]);
+    }
+    root.scrollIntoView({ block: 'start' });
+  }
+
   // Touch uses :active during contact. Only a hovering pointer should keep the boundary lit.
   root.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'touch') root.classList.add('has-hover-pointer');
@@ -881,4 +857,8 @@
     if (document.hidden) clearFlow();
   });
   showLayer('all');
-})();
+  root.hidden = false;
+  fallback.remove();
+  showLinkedRole();
+  window.addEventListener('hashchange', showLinkedRole);
+});

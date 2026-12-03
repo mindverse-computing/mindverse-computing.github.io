@@ -2,97 +2,108 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Archived Google measurement: consent defaults precede both tag loaders. -->
-    <script id="google-tag-consent">
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-      });
-      gtag('js', new Date());
-      gtag('config', 'GT-K8DQBD5J');
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-K8DQBD5J"></script>
-    <script id="google-tag-manager">
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0];
-        var j = d.createElement(s);
-        var dl = l !== 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-5FLHSQXH');
+    <!-- Shared measurement: consent defaults must precede both Google loaders. -->
+    <script id="site-tag-bootstrap" data-google-tag="GT-K8DQBD5J" data-tag-manager="GTM-5FLHSQXH">
+      (() => {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag =
+          window.gtag ||
+          function () {
+            window.dataLayer.push(arguments);
+          };
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+        });
+
+        // Local files and development hosts must not create production analytics.
+        if (!['mindversecomputing.com', 'www.mindversecomputing.com'].includes(location.hostname))
+          return;
+        const { googleTag, tagManager } = document.currentScript.dataset;
+        // Contact-page query strings can contain free-text topics; omit them.
+        let referrer = '';
+        try {
+          const previous = new URL(document.referrer);
+          referrer = previous.origin + previous.pathname;
+        } catch {}
+        gtag('set', {
+          page_location: location.origin + location.pathname,
+          page_referrer: referrer,
+        });
+        gtag('js', new Date());
+        gtag('config', googleTag);
+
+        const google = document.createElement('script');
+        google.async = true;
+        google.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleTag;
+        document.head.appendChild(google);
+
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const manager = document.createElement('script');
+        manager.async = true;
+        manager.src = 'https://www.googletagmanager.com/gtm.js?id=' + tagManager;
+        document.head.appendChild(manager);
+      })();
     </script>
 
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#090c10" />
     <meta name="author" content="Mindverse Computing" />
-    <title>Contact · Agentome — Mindverse Computing</title>
-    <link rel="canonical" href="https://www.mindversecomputing.com/contact.html" />
-    <meta property="og:url" content="https://www.mindversecomputing.com/contact.html" />
     <meta
       name="robots"
       content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta property="og:image:width" content="1536" />
-    <meta property="og:image:height" content="1024" />
-    <meta name="twitter:image:alt" content="Representative BCI research illustration" />
-
+    <title>Contact — Mindverse Computing</title>
     <meta
       name="description"
-      content="Discuss Agentome, continual Large Physics Models, BCI recordings, learning, focus, music, art, restoration or mental-health research with Mindverse."
+      content="Discuss a scientific application, research collaboration, workshop, or partnership with Mindverse Computing."
     />
+    <link rel="canonical" href="https://www.mindversecomputing.com/contact.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mindverse Computing" />
-    <meta property="og:title" content="Contact Mindverse Computing" />
+    <meta property="og:title" content="Contact" />
     <meta
       property="og:description"
-      content="Discuss Agentome, continual Large Physics Models, BCI recordings, learning, focus, music, art, restoration or mental-health research with Mindverse."
+      content="Discuss a scientific application, research collaboration, workshop, or partnership with Mindverse Computing."
     />
+    <meta property="og:url" content="https://www.mindversecomputing.com/contact.html" />
     <meta
       property="og:image"
-      content="https://www.mindversecomputing.com/images/bci-network-brain-v3.jpg"
+      content="https://www.mindversecomputing.com/images/physics/fluid-dynamics.jpg"
     />
-    <meta property="og:image:alt" content="Representative BCI research illustration" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Representative fluid-dynamics research illustration" />
     <meta name="twitter:site" content="@MindverseX" />
     <meta name="twitter:creator" content="@MindverseX" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact Mindverse Computing" />
+    <meta name="twitter:title" content="Contact" />
     <meta
       name="twitter:description"
-      content="Discuss Agentome, continual Large Physics Models, BCI recordings, learning, focus, music, art, restoration or mental-health research with Mindverse."
+      content="Discuss a scientific application, research collaboration, workshop, or partnership with Mindverse Computing."
     />
     <meta
       name="twitter:image"
-      content="https://www.mindversecomputing.com/images/bci-network-brain-v3.jpg"
+      content="https://www.mindversecomputing.com/images/physics/fluid-dynamics.jpg"
     />
-    <link rel="shortcut icon" type="image/png" href="images/favicon-32.png?v=22af50e72d9c" />
-    <link rel="icon" type="image/png" href="images/favicon-32.png?v=22af50e72d9c" />
+    <meta name="twitter:image:alt" content="Representative fluid-dynamics research illustration" />
+    <link rel="icon" href="images/favicon-32.png?v=22af50e72d9c" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="css/bci.css?v=e929326fc24c" />
-    <script defer src="js/contact-service.js?v=7ca840839b7f"></script>
-    <script defer src="js/subscription-service.js?v=e72dae06c1a8"></script>
-    <script defer src="js/bci.js?v=897f381e2ff5"></script>
+    <link rel="stylesheet" href="css/integrated-ai.css?v=60ae9b35d72b" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "@id": "https://www.mindversecomputing.com/#organization",
         "name": "Mindverse Computing",
-        "legalName": "Mindverse Computing LLC",
         "url": "https://www.mindversecomputing.com/",
         "logo": "https://www.mindversecomputing.com/images/brand-mark.png",
-        "description": "Mindverse Computing is developing Agentome: physics-based neural models with continual personalization, backend orchestration and frontend guidance for BCI applications.",
+        "description": "Physics AI for complex systems through hybrid modeling, physics-informed surrogates, and quantum state research.",
+        "legalName": "Mindverse Computing LLC",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Lynnwood",
@@ -112,9 +123,13 @@
         }
       }
     </script>
+    <script defer src="js/contact-service.js?v=ccd3914915b8"></script>
+    <script defer src="js/site-analytics.js?v=25318efff672"></script>
+    <script defer src="js/subscription-service.js?v=9a629299a9fb"></script>
+    <script defer src="js/integrated-ai.js?v=73c100cfbab2"></script>
   </head>
   <body>
-    <!-- Google Tag Manager noscript fallback, restored from the archived site. -->
+    <!-- Google Tag Manager fallback retained from the previous website. -->
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-5FLHSQXH"
@@ -128,63 +143,54 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="Mindverse Computing home">
-          <img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" />
-          <span class="brand-name">Mindverse Computing</span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <a class="brand" href="index.html" aria-label="Mindverse Computing home"
+          ><img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" /><span
+            class="brand-name"
+            >Mindverse Computing</span
+          ></a
+        ><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
           Menu +
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <a href="platform.html">Platform</a>
           <details class="domain-menu">
-            <summary>Applications</summary>
+            <summary>Domains</summary>
             <div class="domain-dropdown">
-              <a href="services.html#superlearning">
-                <span class="dot" style="--accent: var(--learning)" aria-hidden="true"> </span
-                >Superlearning</a
+              <span class="domain-category">Physics AI</span
+              ><a href="platform.html#fluid-dynamics"
+                ><span class="dot" style="--accent: var(--fluid)" aria-hidden="true"></span>Fluid
+                Dynamics</a
+              ><a href="platform.html#plasma-dynamics"
+                ><span class="dot" style="--accent: var(--plasma)" aria-hidden="true"></span>Plasma
+                Dynamics</a
+              ><span class="domain-category">Quantum AI</span
+              ><a href="platform.html#quantum-matter"
+                ><span class="dot" style="--accent: var(--matter)" aria-hidden="true"></span>Quantum
+                Matter</a
+              ><a href="platform.html#omics"
+                ><span class="dot" style="--accent: var(--omics)" aria-hidden="true"></span>Quantum
+                Virtual Omics</a
+              ><a href="platform.html#mind"
+                ><span class="dot" style="--accent: var(--mind)" aria-hidden="true"></span>Quantum
+                Virtual Mind (BCI)</a
+              ><span class="domain-category">Quantum Finance</span
+              ><a href="platform.html#finance"
+                ><span class="dot" style="--accent: var(--finance)" aria-hidden="true"></span
+                >Quantum Virtual Finance</a
               >
-              <a href="services.html#restoration">
-                <span class="dot" style="--accent: var(--restoration)" aria-hidden="true"> </span
-                >Restoration & Creative Wellbeing</a
-              >
-              <a href="services.html#clinical">
-                <span class="dot" style="--accent: var(--clinical)" aria-hidden="true"> </span
-                >Mental Health & Neurological Research</a
-              >
-              <a href="services.html">All research use cases <span aria-hidden="true">↗</span> </a>
             </div>
           </details>
-          <a href="market.html">Market</a>
+          <a href="services.html">Applications</a><a href="research.html">Research</a>
           <details class="domain-menu resources-menu">
-            <summary>Research</summary>
+            <summary>Resources</summary>
             <div class="domain-dropdown">
-              <a href="platform.html#stack">The four layers<span aria-hidden="true">↗</span> </a>
-              <a href="platform.html#core">The LPM family<span aria-hidden="true">↗</span></a>
-              <a href="platform.html#continual"
-                >Continual personalization<span aria-hidden="true">↗</span></a
-              >
-              <a href="platform.html#agents"
-                >Backend & frontend agents<span aria-hidden="true">↗</span>
-              </a>
-              <a href="services.html#evidence"
-                >Research evidence<span aria-hidden="true">↗</span>
-              </a>
-              <a href="index.html#roadmap"
-                >Development roadmap<span aria-hidden="true">↗</span>
-              </a>
-              <a href="investors.html">Investors<span aria-hidden="true">↗</span> </a>
-              <a href="services.html#manuscripts"
-                >Manuscripts & methods<span aria-hidden="true">↗</span></a
-              >
-              <a href="contact.html?subject=Ask+for+the+drafts#contact-form"
-                >Request manuscript drafts<span aria-hidden="true">↗</span>
-              </a>
+              <a href="demo.html">Demo</a>
+              <a href="planning.html">Research roadmap</a
+              ><a href="workshops.html">Workshops & learning</a
+              ><a href="market.html">Application focus</a><a href="invest.html">Company & vision</a>
             </div>
           </details>
-          <a class="nav-contact" href="contact.html" aria-current="page"
-            >Let’s talk <span aria-hidden="true">↗</span>
-          </a>
+          <a href="contact.html" class="nav-contact" aria-current="page">Contact ↗</a>
         </nav>
       </div>
     </header>
@@ -192,113 +198,59 @@
       <section class="page-hero">
         <div class="container">
           <p class="eyebrow">Connect with Mindverse</p>
-          <h1>Tell us what<br />you’re working on.</h1>
+          <h1>Start with<br />your research question.</h1>
           <p class="lead">
-            Discuss Agentome, structure-preserving Large Physics Models (LPMs), continual
-            personalization, backend integration, or frontend guidance for an application. Bring a
-            recording dataset, a study question, or a request to examine the research.
+            Discuss a scientific application, research collaboration, learning track, or partnership
+            with our team.
           </p>
         </div>
       </section>
       <section class="section">
         <div class="container contact-grid">
           <div class="contact-intro">
-            <p class="eyebrow">A focused conversation</p>
-            <h2>Start with the context.</h2>
+            <p class="eyebrow">A focused first conversation</p>
+            <h2>From an idea<br />to a useful next step.</h2>
             <p>
-              If you work with recordings, tell us what kind, roughly how many sessions you have,
-              and which comparison would be useful.
+              Tell us about the system you want to explore, the reference data available, and the
+              result you would like to evaluate.
             </p>
-            <a class="contact-email" href="contact.html#contact-form">Send an inquiry ↗</a>
             <div class="contact-facts">
-              <span>Lynnwood, Washington, USA</span>
-              <span>Research collaboration inquiries welcome</span>
+              <span>Lynnwood, Washington, USA</span
+              ><span>Research collaboration · Applications · Workshops</span>
             </div>
-            <div class="contact-routes">
-              <a href="contact.html?subject=Research+collaboration#contact-form">
-                <strong>Research collaboration</strong>
-                <span
-                  >Academic groups with recordings and a question about interpretable neural
-                  dynamics.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html?subject=Education+pilot#contact-form">
-                <strong>Education pilot</strong>
-                <span
-                  >Partners for model-informed learning, focus, pacing, and guided-session
-                  comparisons.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html?subject=Wellbeing+product#contact-form">
-                <strong>Wellbeing product</strong>
-                <span
-                  >Meditation, music, art, sleep, or restoration partners interested in a controlled
-                  guidance study.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html?subject=Clinical+research#contact-form">
-                <strong>Clinical research</strong>
-                <span
-                  >Longitudinal recording collaborators exploring model-based change across
-                  visits.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html?subject=Investment#contact-form">
-                <strong>Investment</strong>
-                <span
-                  >A discussion of the research-to-product plan, assumptions, and development
-                  milestones.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html?subject=Ask+for+the+drafts#contact-form">
-                <strong>Ask for the drafts</strong>
-                <span
-                  >Researchers and reviewers asking about methods, benchmark documentation, or
-                  current draft availability.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html?subject=Agentome+integration#contact-form"
-                ><strong>Agentome integration</strong
-                ><span
-                  >Backend orchestration, frontend support agents, model serving, or a partner
-                  application.</span
-                ><span aria-hidden="true">↗</span></a
+            <div class="inquiry-routes" aria-label="Choose an inquiry type">
+              <a href="contact.html?intent=Application#application-form"
+                ><strong>Application discussions</strong><span>Explore a modeling problem.</span></a
+              ><a href="contact.html?intent=Research#application-form"
+                ><strong>Research collaboration</strong
+                ><span>Define a reference comparison.</span></a
+              ><a href="contact.html?intent=Workshop#application-form"
+                ><strong>Workshops & learning</strong><span>Shape a learning track.</span></a
+              ><a href="contact.html?intent=Company#application-form"
+                ><strong>Company & partnerships</strong><span>Discuss a shared direction.</span></a
               >
-              <a href="contact.html?subject=Continual+LPM+research#contact-form"
-                ><strong>Continual LPM research</strong
-                ><span
-                  >State tracking, neural-field forecasting, or personalization from incoming BCI
-                  recordings.</span
-                ><span aria-hidden="true">↗</span></a
-              >
-              <a href="contact.html?subject=Something+else#contact-form">
-                <strong>Something else</strong>
-                <span
-                  >Hardware teams, funders, potential collaborators, and critical questions about
-                  the approach.</span
-                >
-                <span aria-hidden="true">↗</span>
-              </a>
+            </div>
+            <div class="discussion-checklist">
+              <h3>Helpful context</h3>
+              <ul>
+                <li>The domain and scientific question</li>
+                <li>Available data or reference calculations</li>
+                <li>The quantities and comparisons that matter</li>
+              </ul>
             </div>
           </div>
-          <form class="contact-form" id="contact-form">
+          <form class="contact-form" id="application-form">
             <fieldset class="draft-fields" disabled>
               <legend class="form-title">Send an inquiry</legend>
               <div class="form-grid">
                 <div class="form-field">
-                  <label for="cf-name">Full name</label>
-                  <input id="cf-name" name="name" autocomplete="name" required maxlength="120" />
+                  <label for="name">Full name</label
+                  ><input id="name" name="name" autocomplete="name" required maxlength="120" />
                 </div>
                 <div class="form-field">
-                  <label for="cf-email">Email address</label>
-                  <input
-                    id="cf-email"
+                  <label for="email">Email address</label
+                  ><input
+                    id="email"
                     name="email"
                     type="email"
                     autocomplete="email"
@@ -307,58 +259,63 @@
                   />
                 </div>
                 <div class="form-field full">
-                  <label for="cf-organization">Organization <span>Optional</span> </label>
-                  <input
-                    id="cf-organization"
+                  <label for="organization">Organization <span>Optional</span></label
+                  ><input
+                    id="organization"
                     name="organization"
                     autocomplete="organization"
                     maxlength="160"
                   />
                 </div>
-                <div class="form-field full">
-                  <label for="cf-subject">What is this about?</label>
-                  <select id="cf-subject" name="subject" required>
-                    <option>Research collaboration</option>
-                    <option>Education pilot</option>
-                    <option>Wellbeing product</option>
-                    <option>Clinical research</option>
-                    <option>Investment</option>
-                    <option>Ask for the drafts</option>
-                    <option>Research updates</option>
-                    <option>Agentome integration</option>
-                    <option>Continual LPM research</option>
-                    <option>Something else</option>
+                <div class="form-field">
+                  <label for="intent">Inquiry type</label
+                  ><select id="intent" name="intent" required>
+                    <option value="Application">Application discussion</option>
+                    <option value="Research">Research collaboration</option>
+                    <option value="Workshop">Workshop inquiry</option>
+                    <option value="Company">Company & partnerships</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="domain">Research domain</label
+                  ><select id="domain" name="domain" required>
+                    <option value="">Select a domain</option>
+                    <option>Fluid Dynamics</option>
+                    <option>Plasma Dynamics</option>
+                    <option>Quantum Matter</option>
+                    <option>Quantum Virtual Omics</option>
+                    <option value="Quantum Virtual Mind">Quantum Virtual Mind (BCI)</option>
+                    <option>Quantum Virtual Finance</option>
+                    <option>Shared modeling methods</option>
                   </select>
                 </div>
                 <div class="form-field full">
-                  <label for="cf-message">Message</label>
-                  <textarea
-                    id="cf-message"
+                  <label for="message">Your question and desired outcome</label
+                  ><textarea
+                    id="message"
                     name="message"
                     required
-                    maxlength="3500"
-                    placeholder="Your research question, data context, or collaboration idea"
+                    maxlength="6000"
+                    placeholder="What system would you like to model, and how would you evaluate a useful result?"
                   ></textarea>
                 </div>
               </div>
               <button class="button" type="submit">
-                Send message <span class="arrow" aria-hidden="true">↗</span>
+                Send inquiry <span class="arrow" aria-hidden="true">↗</span>
               </button>
             </fieldset>
-            <p class="form-help">
-              We’ll use the details you provide to respond to your BCI inquiry.
-            </p>
-            <p
-              id="form-message"
-              class="form-help contact-status"
+            <p class="form-help">We’ll use the details you provide to respond to your inquiry.</p>
+            <noscript
+              ><p class="form-help">Please enable JavaScript to use the contact form.</p></noscript
+            >
+            <div
+              class="contact-status"
+              id="contact-status"
               role="status"
               aria-live="polite"
               tabindex="-1"
-            ></p>
-            <noscript>
-              <p class="form-help">Enable JavaScript to use the contact form.</p>
-            </noscript>
-            <button id="copy-inquiry" class="copy-button" type="button" hidden>
+            ></div>
+            <button class="copy-button" id="copy-inquiry" type="button" hidden>
               Copy your message
             </button>
           </form>
@@ -370,71 +327,66 @@
         <section class="newsletter" aria-labelledby="newsletter-title">
           <div>
             <p class="eyebrow">Research updates</p>
-            <h2 id="newsletter-title">Follow the work.</h2>
-            <p>Occasional updates on research and publications.</p>
+            <h2 id="newsletter-title">Follow the research.</h2>
+            <p>Occasional updates on research, publications, and workshops.</p>
           </div>
-          <form id="footer-subscribe-form">
+          <form id="footer-subscribe-form" aria-label="Research newsletter signup">
             <fieldset disabled>
-              <legend class="sr-only">Research newsletter signup</legend>
-              <label for="newsletter-email">Email address</label>
-              <div class="newsletter-fields">
+              <legend class="visually-hidden">Research newsletter signup</legend>
+              <label for="subscribe-email">Email address</label>
+              <div class="newsletter-input">
                 <input
-                  id="newsletter-email"
+                  id="subscribe-email"
                   name="email"
                   type="email"
                   autocomplete="email"
+                  maxlength="180"
                   placeholder="you@example.com"
                   required
-                  maxlength="180"
-                />
-                <button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
+                /><button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
               </div>
             </fieldset>
             <p id="subscribe-message" class="form-help" role="status" aria-live="polite"></p>
-            <noscript>
-              <p class="form-help">Enable JavaScript to subscribe.</p>
-            </noscript>
+            <noscript><p class="form-help">Please enable JavaScript to subscribe.</p></noscript>
           </form>
         </section>
         <div class="footer-main">
           <div class="footer-brand">
-            <a class="brand" href="index.html" aria-label="Mindverse Computing home">
-              <img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" />
-              <span class="brand-name">Mindverse Computing</span>
-            </a>
+            <a class="brand" href="index.html" aria-label="Mindverse Computing home"
+              ><img src="images/brand-mark.png?v=42b4e7ed02aa" alt="" width="39" height="39" /><span
+                class="brand-name"
+                >Mindverse Computing</span
+              ></a
+            >
             <p>
-              Agentome combines structure-preserving Large Physics Models with continual
-              personalization, backend orchestration, and frontend guidance for learning,
-              restoration, and research.
+              Physics AI for complex systems. Hybrid models, scientific insight, and new
+              computational possibilities.
             </p>
           </div>
           <div class="footer-column">
-            <h2>The platform</h2>
-            <a href="platform.html">How it works</a>
-            <a href="platform.html#stack">The four layers</a>
-            <a href="platform.html#agents">Backend & frontend agents</a>
-            <a href="services.html#evidence">Research evidence</a>
+            <h2>Physics AI</h2>
+            <a href="platform.html#fluid-dynamics">Fluid Dynamics</a
+            ><a href="platform.html#plasma-dynamics">Plasma Dynamics</a>
           </div>
           <div class="footer-column">
-            <h2>Research directions</h2>
-            <a href="services.html#superlearning">Superlearning</a>
-            <a href="services.html#restoration">Restoration & Creative Wellbeing</a>
-            <a href="services.html#clinical">Mental Health & Neurological Research</a>
+            <h2>Quantum AI</h2>
+            <a href="platform.html#quantum-matter">Quantum Matter</a
+            ><a href="platform.html#omics">Quantum Virtual Omics</a
+            ><a href="platform.html#mind">Quantum Virtual Mind (BCI)</a>
           </div>
           <div class="footer-column">
-            <h2>Company</h2>
-            <a href="market.html">Market</a>
-            <a href="investors.html">Investors</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html?subject=Ask+for+the+drafts#contact-form">Request drafts</a>
-            <a class="contact-inquiry-link" href="contact.html#contact-form">Send an inquiry ↗</a>
+            <h2>Quantum Finance</h2>
+            <a href="platform.html#finance">Quantum Virtual Finance</a>
+          </div>
+          <div class="footer-column">
+            <h2>Explore</h2>
+            <a href="platform.html">Platform</a><a href="services.html">Applications</a
+            ><a href="research.html">Research & methods</a
+            ><a href="planning.html">Research roadmap</a
+            ><a href="workshops.html">Workshops & learning</a
+            ><a href="invest.html">Company & vision</a><a href="contact.html">Contact</a>
           </div>
         </div>
-        <p class="footer-notice">
-          Model research is ongoing. Continual personalization and integrated Agentome workflows are
-          in development; application programmes are proposals. Illustrations are synthetic. This
-          site does not offer diagnosis or treatment.
-        </p>
         <div class="footer-bottom">
           <p>© <span data-year>2026</span> Mindverse Computing. All rights reserved.</p>
           <p>Lynnwood, Washington, USA</p>

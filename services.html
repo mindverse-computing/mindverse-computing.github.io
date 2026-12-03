@@ -2,102 +2,108 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Archived Google measurement: consent defaults precede both tag loaders. -->
-    <script id="google-tag-consent">
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-      });
-      gtag('js', new Date());
-      gtag('config', 'GT-K8DQBD5J');
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-K8DQBD5J"></script>
-    <script id="google-tag-manager">
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0];
-        var j = d.createElement(s);
-        var dl = l !== 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-5FLHSQXH');
+    <!-- Shared measurement: consent defaults must precede both Google loaders. -->
+    <script id="site-tag-bootstrap" data-google-tag="GT-K8DQBD5J" data-tag-manager="GTM-5FLHSQXH">
+      (() => {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag =
+          window.gtag ||
+          function () {
+            window.dataLayer.push(arguments);
+          };
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+        });
+
+        // Local files and development hosts must not create production analytics.
+        if (!['mindversecomputing.com', 'www.mindversecomputing.com'].includes(location.hostname))
+          return;
+        const { googleTag, tagManager } = document.currentScript.dataset;
+        // Contact-page query strings can contain free-text topics; omit them.
+        let referrer = '';
+        try {
+          const previous = new URL(document.referrer);
+          referrer = previous.origin + previous.pathname;
+        } catch {}
+        gtag('set', {
+          page_location: location.origin + location.pathname,
+          page_referrer: referrer,
+        });
+        gtag('js', new Date());
+        gtag('config', googleTag);
+
+        const google = document.createElement('script');
+        google.async = true;
+        google.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleTag;
+        document.head.appendChild(google);
+
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const manager = document.createElement('script');
+        manager.async = true;
+        manager.src = 'https://www.googletagmanager.com/gtm.js?id=' + tagManager;
+        document.head.appendChild(manager);
+      })();
     </script>
 
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#090c10" />
     <meta name="author" content="Mindverse Computing" />
-    <title>Agentome applications · Learning, restoration and research — Mindverse Computing</title>
-    <link rel="canonical" href="https://www.mindversecomputing.com/services.html" />
-    <meta property="og:url" content="https://www.mindversecomputing.com/services.html" />
     <meta
       name="robots"
       content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta property="og:image:width" content="1536" />
-    <meta property="og:image:height" content="1024" />
-    <meta name="twitter:image:alt" content="Representative BCI research illustration" />
-
+    <title>Research Applications — Mindverse Computing</title>
     <meta
       name="description"
-      content="Explore nine proposed Agentome use cases spanning superlearning, focus, meditation, music, art, restoration, mental health and neurological research."
+      content="Explore eighteen illustrated research scenarios across Fluid Dynamics, Plasma Dynamics, Quantum Matter, Quantum Virtual Omics, Quantum Virtual Mind, and Quantum Virtual Finance."
     />
+    <link rel="canonical" href="https://www.mindversecomputing.com/services.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mindverse Computing" />
-    <meta
-      property="og:title"
-      content="Agentome applications · Learning, restoration and research"
-    />
+    <meta property="og:title" content="Research Applications" />
     <meta
       property="og:description"
-      content="Explore nine proposed Agentome use cases spanning superlearning, focus, meditation, music, art, restoration, mental health and neurological research."
+      content="Explore eighteen illustrated research scenarios across Fluid Dynamics, Plasma Dynamics, Quantum Matter, Quantum Virtual Omics, Quantum Virtual Mind, and Quantum Virtual Finance."
     />
+    <meta property="og:url" content="https://www.mindversecomputing.com/services.html" />
     <meta
       property="og:image"
-      content="https://www.mindversecomputing.com/images/bci-network-brain-v3.jpg"
+      content="https://www.mindversecomputing.com/images/physics/fluid-dynamics.jpg"
     />
-    <meta property="og:image:alt" content="Representative BCI research illustration" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Representative fluid-dynamics research illustration" />
     <meta name="twitter:site" content="@MindverseX" />
     <meta name="twitter:creator" content="@MindverseX" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Agentome applications · Learning, restoration and research"
-    />
+    <meta name="twitter:title" content="Research Applications" />
     <meta
       name="twitter:description"
-      content="Explore nine proposed Agentome use cases spanning superlearning, focus, meditation, music, art, restoration, mental health and neurological research."
+      content="Explore eighteen illustrated research scenarios across Fluid Dynamics, Plasma Dynamics, Quantum Matter, Quantum Virtual Omics, Quantum Virtual Mind, and Quantum Virtual Finance."
     />
     <meta
       name="twitter:image"
-      content="https://www.mindversecomputing.com/images/bci-network-brain-v3.jpg"
+      content="https://www.mindversecomputing.com/images/physics/fluid-dynamics.jpg"
     />
-    <link rel="shortcut icon" type="image/png" href="images/favicon-32.png?v=22af50e72d9c" />
-    <link rel="icon" type="image/png" href="images/favicon-32.png?v=22af50e72d9c" />
+    <meta name="twitter:image:alt" content="Representative fluid-dynamics research illustration" />
+    <link rel="icon" href="images/favicon-32.png?v=22af50e72d9c" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="css/bci.css?v=e929326fc24c" />
-    <script defer src="js/subscription-service.js?v=e72dae06c1a8"></script>
-    <script defer src="js/bci.js?v=897f381e2ff5"></script>
+    <link rel="stylesheet" href="css/integrated-ai.css?v=60ae9b35d72b" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "@id": "https://www.mindversecomputing.com/#organization",
         "name": "Mindverse Computing",
-        "legalName": "Mindverse Computing LLC",
         "url": "https://www.mindversecomputing.com/",
         "logo": "https://www.mindversecomputing.com/images/brand-mark.png",
-        "description": "Mindverse Computing is developing Agentome: physics-based neural models with continual personalization, backend orchestration and frontend guidance for BCI applications.",
+        "description": "Physics AI for complex systems through hybrid modeling, physics-informed surrogates, and quantum state research.",
+        "legalName": "Mindverse Computing LLC",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Lynnwood",
@@ -117,9 +123,12 @@
         }
       }
     </script>
+    <script defer src="js/site-analytics.js?v=25318efff672"></script>
+    <script defer src="js/subscription-service.js?v=9a629299a9fb"></script>
+    <script defer src="js/integrated-ai.js?v=73c100cfbab2"></script>
   </head>
   <body>
-    <!-- Google Tag Manager noscript fallback, restored from the archived site. -->
+    <!-- Google Tag Manager fallback retained from the previous website. -->
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-5FLHSQXH"
@@ -133,1103 +142,1654 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="Mindverse Computing home">
-          <img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" />
-          <span class="brand-name">Mindverse Computing</span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <a class="brand" href="index.html" aria-label="Mindverse Computing home"
+          ><img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" /><span
+            class="brand-name"
+            >Mindverse Computing</span
+          ></a
+        ><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
           Menu +
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <a href="platform.html">Platform</a>
           <details class="domain-menu">
-            <summary>Applications</summary>
+            <summary>Domains</summary>
             <div class="domain-dropdown">
-              <a href="services.html#superlearning">
-                <span class="dot" style="--accent: var(--learning)" aria-hidden="true"> </span
-                >Superlearning</a
+              <span class="domain-category">Physics AI</span
+              ><a href="platform.html#fluid-dynamics"
+                ><span class="dot" style="--accent: var(--fluid)" aria-hidden="true"></span>Fluid
+                Dynamics</a
+              ><a href="platform.html#plasma-dynamics"
+                ><span class="dot" style="--accent: var(--plasma)" aria-hidden="true"></span>Plasma
+                Dynamics</a
+              ><span class="domain-category">Quantum AI</span
+              ><a href="platform.html#quantum-matter"
+                ><span class="dot" style="--accent: var(--matter)" aria-hidden="true"></span>Quantum
+                Matter</a
+              ><a href="platform.html#omics"
+                ><span class="dot" style="--accent: var(--omics)" aria-hidden="true"></span>Quantum
+                Virtual Omics</a
+              ><a href="platform.html#mind"
+                ><span class="dot" style="--accent: var(--mind)" aria-hidden="true"></span>Quantum
+                Virtual Mind (BCI)</a
+              ><span class="domain-category">Quantum Finance</span
+              ><a href="platform.html#finance"
+                ><span class="dot" style="--accent: var(--finance)" aria-hidden="true"></span
+                >Quantum Virtual Finance</a
               >
-              <a href="services.html#restoration">
-                <span class="dot" style="--accent: var(--restoration)" aria-hidden="true"> </span
-                >Restoration & Creative Wellbeing</a
-              >
-              <a href="services.html#clinical">
-                <span class="dot" style="--accent: var(--clinical)" aria-hidden="true"> </span
-                >Mental Health & Neurological Research</a
-              >
-              <a href="services.html">All research use cases <span aria-hidden="true">↗</span> </a>
             </div>
           </details>
-          <a href="market.html">Market</a>
+          <a href="services.html" aria-current="page">Applications</a
+          ><a href="research.html">Research</a>
           <details class="domain-menu resources-menu">
-            <summary>Research</summary>
+            <summary>Resources</summary>
             <div class="domain-dropdown">
-              <a href="platform.html#stack">The four layers<span aria-hidden="true">↗</span> </a>
-              <a href="platform.html#core">The LPM family<span aria-hidden="true">↗</span></a>
-              <a href="platform.html#continual"
-                >Continual personalization<span aria-hidden="true">↗</span></a
-              >
-              <a href="platform.html#agents"
-                >Backend & frontend agents<span aria-hidden="true">↗</span>
-              </a>
-              <a href="services.html#evidence"
-                >Research evidence<span aria-hidden="true">↗</span>
-              </a>
-              <a href="index.html#roadmap"
-                >Development roadmap<span aria-hidden="true">↗</span>
-              </a>
-              <a href="investors.html">Investors<span aria-hidden="true">↗</span> </a>
-              <a href="services.html#manuscripts"
-                >Manuscripts & methods<span aria-hidden="true">↗</span></a
-              >
-              <a href="contact.html?subject=Ask+for+the+drafts#contact-form"
-                >Request manuscript drafts<span aria-hidden="true">↗</span>
-              </a>
+              <a href="demo.html">Demo</a>
+              <a href="planning.html">Research roadmap</a
+              ><a href="workshops.html">Workshops & learning</a
+              ><a href="market.html">Application focus</a><a href="invest.html">Company & vision</a>
             </div>
           </details>
-          <a class="nav-contact" href="contact.html"
-            >Let’s talk <span aria-hidden="true">↗</span>
-          </a>
+          <a href="contact.html" class="nav-contact">Contact ↗</a>
         </nav>
       </div>
     </header>
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">Agentome / Proposed applications</p>
-          <h1>One Agentome platform.<br />Three application programmes.</h1>
+          <p class="eyebrow">18 research use cases</p>
+          <h1>Concrete scenarios.<br />Domain-specific evidence.</h1>
           <p class="lead">
-            Explore three use cases in each programme. Structure-preserving Large Physics Models
-            (LPMs) provide the personal model foundation; backend agents manage the workflow and
-            frontend agents guide users and researchers.
+            Explore practical modeling questions across Physics AI, Quantum AI, and Quantum Finance,
+            with illustrative scenarios and domain-specific research details.
           </p>
-          <div class="subnav">
-            <a href="#superlearning">Superlearning ↓</a>
-            <a href="#restoration">Restoration & Creative Wellbeing ↓</a>
-            <a href="#clinical">Mental Health & Neurological Research ↓</a>
-            <a href="#evidence">Evidence ↓</a>
-          </div>
         </div>
       </section>
+      <div class="category-navigation-section section-border">
+        <div class="container">
+          <nav class="category-navigation" aria-label="Explore applications by category">
+            <div class="category-nav-group" data-nav-category="Physics AI">
+              <p class="category-nav-label" id="applications-nav-physics-ai">Physics AI</p>
+              <div
+                class="category-nav-links category-nav-physics-ai"
+                role="group"
+                aria-labelledby="applications-nav-physics-ai"
+              >
+                <a href="#fluid-dynamics"
+                  ><span class="category-nav-number">01</span><span>Fluid Dynamics</span
+                  ><span aria-hidden="true">↘</span></a
+                ><a href="#plasma-dynamics"
+                  ><span class="category-nav-number">02</span><span>Plasma Dynamics</span
+                  ><span aria-hidden="true">↘</span></a
+                >
+              </div>
+            </div>
+            <div class="category-nav-group" data-nav-category="Quantum AI">
+              <p class="category-nav-label" id="applications-nav-quantum-ai">Quantum AI</p>
+              <div
+                class="category-nav-links category-nav-quantum-ai"
+                role="group"
+                aria-labelledby="applications-nav-quantum-ai"
+              >
+                <a href="#quantum-matter"
+                  ><span class="category-nav-number">03</span><span>Quantum Matter</span
+                  ><span aria-hidden="true">↘</span></a
+                ><a href="#omics-applications"
+                  ><span class="category-nav-number">04</span><span>Quantum Virtual Omics</span
+                  ><span aria-hidden="true">↘</span></a
+                ><a href="#mind-applications"
+                  ><span class="category-nav-number">05</span><span>Quantum Virtual Mind (BCI)</span
+                  ><span aria-hidden="true">↘</span></a
+                >
+              </div>
+            </div>
+            <div class="category-nav-group" data-nav-category="Quantum Finance">
+              <p class="category-nav-label" id="applications-nav-quantum-finance">
+                Quantum Finance
+              </p>
+              <div
+                class="category-nav-links category-nav-quantum-finance"
+                role="group"
+                aria-labelledby="applications-nav-quantum-finance"
+              >
+                <a href="#finance-applications"
+                  ><span class="category-nav-number">06</span><span>Quantum Virtual Finance</span
+                  ><span aria-hidden="true">↘</span></a
+                >
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
       <div class="container application-notice">
         <p>
-          Scientific illustrations use synthetic signals and model states. They show proposed
-          analyses, not participant recordings or validated classifications.
+          These proposed studies use conceptual illustrations and synthetic data to show how
+          collaborators could frame and evaluate a research question.
         </p>
       </div>
-      <section class="section section-border usecase-section learning" id="superlearning">
-        <div class="container">
-          <div class="programme-header">
-            <div>
-              <p class="eyebrow">01 / Learning & readiness</p>
-              <h2>Superlearning & Focus</h2>
-              <p>
-                Explore model-informed learning and focus. Frontend agents would guide pacing,
-                practice, and breaks using personal goals and task history.
-              </p>
-              <span class="tag">
-                <span class="dot" aria-hidden="true"> </span>Application programme / proposal</span
-              >
-            </div>
-            <div class="programme-question">
-              <h3>The research question</h3>
-              <p>
-                Do model-informed suggestions improve learning or task performance compared with
-                task history alone?
-              </p>
-            </div>
-          </div>
-          <div class="usecase-grid">
-            <article class="usecase-card" id="mind-atlas">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-mind-atlas-v6.svg?v=6c71a80b82ed"
-                  data-preview-title="Superlearning Mind Atlas"
-                  aria-label="Enlarge representative illustration: Superlearning Mind Atlas"
-                >
-                  <img
-                    src="images/usecase-mind-atlas-v6.svg?v=6c71a80b82ed"
-                    alt="Synthetic time-frequency power map aligned to Read, Practice, and Recall periods."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Time–frequency learning profile</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>01 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Superlearning Mind Atlas</h3>
-              <p>
-                Compare personal neural-state patterns across learning sessions, with task context
-                and independently measured performance.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Use the Model Builder and Perturbation Analyst to compare twins across sessions,
-                  then ask the Consistency Checker to flag unstable patterns and alternative
-                  explanations. Backend agents would manage data quality and the relevant accepted
-                  LPM version; continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The User Support Guide would explain the atlas and its limits, and collect the
-                  learner’s goals and session feedback.
-                </p>
-                <h4>Research inputs</h4>
-                <p>
-                  Repeated recordings, learning-session context, and each participant’s reference
-                  state.
-                </p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A session map with recording context, fit-quality flags, and a report of
-                  repeatability. Cognitive interpretations remain hypotheses until tested
-                  independently.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Repeatability across comparable sessions and prediction of independently measured
-                  task outcomes beyond conventional EEG features.
-                </p>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Education+pilot&amp;case=mind-atlas#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="usecase-card" id="learning-track">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-learning-track-v6.svg?v=7b8f95367078"
-                  data-preview-title="Learning Track Designer"
-                  aria-label="Enlarge representative illustration: Learning Track Designer"
-                >
-                  <img
-                    src="images/usecase-learning-track-v6.svg?v=7b8f95367078"
-                    alt="Synthetic model-feature time course aligned to proposed Practice, Rest, Focus, and Recall periods."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Practice, focus & break timing</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>02 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Learning Track Designer</h3>
-              <p>
-                Explore guided lessons, focus sessions, and breaks informed by personal model
-                outputs, goals, and task history.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Have the Track Designer combine the twin’s state estimate with task history to
-                  propose a learning sequence, with its rationale and uncertainty available for
-                  review. Backend agents would manage data quality and the relevant accepted LPM
-                  version; continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The Track Designer would guide the learner through the proposed sequence, explain
-                  pacing choices, and offer alternatives using the learner’s preferences.
-                </p>
-                <h4>Research inputs</h4>
-                <p>A learner’s estimated state, task history, and available learning activities.</p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A candidate lesson sequence with difficulty and break choices, linked to task
-                  history, model estimates, and the policy used to generate it.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  A prospective comparison with a task-history-only policy using a predefined
-                  measure such as retention or task accuracy, with an ablation to test whether EEG
-                  adds value.
-                </p>
-                <div class="related-experience">
-                  <h4 id="focus-guide">Focus Guide</h4>
-                  <p>
-                    For focused work, the same frontend guide would propose work periods and breaks
-                    using goals, task history, preferences, and evaluated personal model outputs.
-                    Compare with a task-history-only planner on task completion, errors, and
-                    user-rated burden.
-                  </p>
-                  <a
-                    class="text-link"
-                    href="contact.html?subject=Education+pilot&amp;case=focus-guide#contact-form"
-                    >Discuss focus guidance <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Education+pilot&amp;case=learning-track#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="usecase-card" id="state-library">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-state-library-v6.svg?v=1d33b12cf958"
-                  data-preview-title="Cortical State Library"
-                  aria-label="Enlarge representative illustration: Cortical State Library"
-                >
-                  <img
-                    src="images/usecase-state-library-v6.svg?v=1d33b12cf958"
-                    alt="Six distinct synthetic signal fingerprints shown on matched time scales."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Recording fingerprints / matched windows</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>03 / SPECIFIED</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Cortical State Library</h3>
-              <p>
-                Organize reproducible recording features into a searchable library, with task
-                annotations and cross-session checks.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Use the Signal Engineer and Model Builder to connect annotated recordings with
-                  twin states, then check whether those descriptions remain stable across sessions.
-                  Backend agents would manage data quality and the relevant accepted LPM version;
-                  continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The User Support Guide would help users explore the catalogue while distinguishing
-                  recording annotations from validated mental-state labels.
-                </p>
-                <h4>Research inputs</h4>
-                <p>Consented recordings with task and session annotations.</p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A feature catalog with annotation definitions, channel and session context, and a
-                  report of cross-session stability.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Agreement with independent task labels or measures, with held-out sessions or
-                  participants and controls for recording quality.
-                </p>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Education+pilot&amp;case=state-library#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-          </div>
+      <div
+        class="page-category-group"
+        role="group"
+        aria-labelledby="applications-physics-ai"
+        data-page-category="Physics AI"
+      >
+        <div class="container page-category-heading">
+          <p class="page-category-title" id="applications-physics-ai">Physics AI</p>
+          <p class="page-category-scope">Fluid Dynamics · Plasma Dynamics</p>
         </div>
-      </section>
-      <section class="section section-border usecase-section restoration" id="restoration">
-        <div class="container">
-          <div class="programme-header">
-            <div>
-              <p class="eyebrow">02 / Recovery & wellbeing</p>
-              <h2>Restoration & Creative Wellbeing</h2>
-              <p>
-                Explore meditation, music, creative art, sleep, and stress regulation with user-led
-                session choices and personal model context.
-              </p>
-              <span class="tag">
-                <span class="dot" aria-hidden="true"> </span>Application programme / proposal</span
-              >
-            </div>
-            <div class="programme-question">
-              <h3>The research question</h3>
-              <p>
-                Does model-informed guidance add value beyond fixed sessions and user preferences
-                alone?
-              </p>
-            </div>
-          </div>
-          <div class="usecase-grid">
-            <article class="usecase-card" id="adaptive-session">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-adaptive-session-v6.svg?v=3b346ebe52a1"
-                  data-preview-title="Adaptive Session Engine"
-                  aria-label="Enlarge representative illustration: Adaptive Session Engine"
-                >
-                  <img
-                    src="images/usecase-adaptive-session-v6.svg?v=3b346ebe52a1"
-                    alt="Synthetic neural-model feature over time aligned to Meditation, Music, and Creative Art session events."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Session events & model-state profile</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>01 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
+        <section id="fluid-dynamics" class="section section-border usecase-section fluid">
+          <div class="container">
+            <div class="usecase-feature">
+              <div class="usecase-intro">
+                <p class="eyebrow">01 / Physics AI</p>
+                <h2>Fluid Dynamics</h2>
+                <p>
+                  A pore wall can govern how water crosses a membrane. A moving disc sheds a wake
+                  in open air. At high speeds, compression changes the flow again. Each study
+                  starts with a simple geometry and a question that pressure, flow rate, or force
+                  measurements can answer.
+                </p>
+                <span class="tag">Illustrative research applications</span>
               </div>
-              <h3>Adaptive Session Engine</h3>
-              <p>
-                Explore guided meditation, music, and creative sessions using preferences, feedback,
-                and evaluated personal model outputs.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Have the Perturbation Analyst compare state trajectories and the Creative &
-                  Restoration Guide organize candidate meditation and audio choices for a controlled
-                  wellbeing study. Backend agents would manage data quality and the relevant
-                  accepted LPM version; continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The Creative & Restoration Guide would help users choose a meditation session,
-                  explain timing suggestions, and gather their feedback.
-                </p>
-                <h4>Research inputs</h4>
-                <p>
-                  Short research recordings, audio-session events, and a participant’s reference
-                  state.
-                </p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A timestamped decision log containing available audio choices, the timing rule,
-                  model estimates, and the proposal selected for evaluation.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Comparison with fixed guidance on a predefined independent session measure,
-                  including analysis of missing or poor-quality signals.
-                </p>
-                <div class="related-experience">
-                  <h4 id="personalized-music">Personalized Music Guide</h4>
-                  <p>
-                    Propose playlists and pacing from available music, user preferences, feedback,
-                    and evaluated model context. Compare enjoyment, usability, and session outcomes
-                    with preference-only playlists.
-                  </p>
+              <figure class="usecase-image">
+                <img
+                  src="images/physics/fluid-dynamics.jpg?v=13573cdd884f"
+                  alt="Cyan flow lines curling into a vortex downstream of a smooth curved surface"
+                  loading="lazy"
+                  width="1536"
+                  height="1024"
+                />
+                <figcaption>FLOW SEPARATION AND WAKE / CONCEPTUAL ILLUSTRATION</figcaption>
+              </figure>
+            </div>
+            <div class="usecase-grid">
+              <article class="usecase-card" id="nanopore-fluid-dynamics">
+                <span class="case-bookmark" id="aircraft-aerodynamics" aria-hidden="true"></span>
+                <figure class="usecase-card-art">
                   <a
-                    class="text-link"
-                    href="contact.html?subject=Wellbeing+product&amp;case=personalized-music#contact-form"
-                    >Discuss personalized music <span aria-hidden="true">↗</span></a
+                    class="usecase-art-link"
+                    href="images/physics/usecase-nanopore.jpg?v=99315e285244"
+                    data-preview-title="Nanopore fluid dynamics"
+                    data-preview-caption="Water transport through a single pore. Conceptual illustration."
+                    aria-label="Enlarge illustration of nanopore fluid dynamics"
                   >
+                    <img
+                      src="images/physics/usecase-nanopore.jpg?v=99315e285244"
+                      alt="Cutaway of a nanoscale channel showing water molecules inside a pore in a solid membrane"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="960"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Water transport through a single pore</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>01 / APPLICATION</span>
+                  <span class="dot"> </span>
                 </div>
-                <div class="related-experience">
-                  <h4 id="creative-art">Creative Art Companion</h4>
-                  <p>
-                    Offer creative prompts, pacing, and reflection based on artistic goals,
-                    preferred media, and optional model context. Compare with preference-only
-                    prompts on engagement and usability; the user chooses what to create.
-                  </p>
+                <h3>Nanopore fluid dynamics</h3>
+                <p>
+                  How much water passes through a single nanopore for a given pressure drop? At
+                  this scale, friction between water and the pore wall can change the measured flow
+                  rate.
+                </p>
+                <p class="usecase-focus">Wall slip · Entrance resistance · Hydraulic conductance</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Reference model</h4>
+                    <p>
+                      For a long cylindrical pore carrying a Newtonian liquid, the no-slip
+                      Poiseuille solution gives Q = πR⁴Δp/(8μL). Here R is pore radius, L is
+                      length, μ is viscosity, and Δp is the pressure drop along the pore.
+                    </p>
+                    <h4>What the model can test</h4>
+                    <p>
+                      Compare the no-slip prediction with a finite-slip model for the same
+                      geometry. For a short pore, include the pressure loss as water enters and
+                      leaves the pore.
+                    </p>
+                    <h4>What to measure</h4>
+                    <p>
+                      Plot volume flow rate against reservoir pressure difference. Compare the
+                      slope across pore lengths at fixed radius and wall material to distinguish
+                      entrance resistance from friction along the wall.
+                    </p>
+                    <a class="text-link" href="https://doi.org/10.1038/nature19315"
+                      target="_blank" rel="noopener noreferrer">Single-nanotube flow measurements · Secchi et al. ↗</a>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Fluid%20Dynamics&amp;case=nanopore-fluid-dynamics"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="flying-saucer-dynamics">
+                <span class="case-bookmark" id="automotive-aerodynamics" aria-hidden="true"></span>
+                <figure class="usecase-card-art">
                   <a
-                    class="text-link"
-                    href="contact.html?subject=Wellbeing+product&amp;case=creative-art#contact-form"
-                    >Discuss creative art <span aria-hidden="true">↗</span></a
+                    class="usecase-art-link"
+                    href="images/physics/usecase-flying-saucer.jpg?v=dab413bbfb6f"
+                    data-preview-title="Flying saucer dynamics"
+                    data-preview-caption="Flow around a saucer-shaped flying car. Conceptual illustration."
+                    aria-label="Enlarge illustration of flying saucer dynamics"
                   >
+                    <img
+                      src="images/physics/usecase-flying-saucer.jpg?v=dab413bbfb6f"
+                      alt="A disc-shaped passenger vehicle with a low canopy in a conceptual airflow visualization"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="960"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Flow around a saucer-shaped flying car</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>02 / APPLICATION</span>
+                  <span class="dot"> </span>
                 </div>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Wellbeing+product&amp;case=adaptive-session#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="usecase-card" id="sleep-guidance">
-              <figure class="usecase-card-art">
+                <h3>Flying saucer dynamics</h3>
+                <p>
+                  Treat a futuristic flying car as a smooth, disc-shaped body moving through still
+                  air. If the body tilts while travelling at the same speed, how do the pressure on
+                  its surface and the rhythm of its wake change?
+                </p>
+                <p class="usecase-focus">Disc inclination · Surface pressure · Vortex shedding</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Reference model</h4>
+                    <p>
+                      Prescribe the speed and tilt of a rigid disc. In its frame, air flows past a
+                      stationary body. An inclined circular disc in a wind tunnel provides a
+                      reference before introducing the curvature of a passenger cabin.
+                    </p>
+                    <h4>What the model can test</h4>
+                    <p>
+                      At fixed speed and diameter, vary the tilt and compare pressure on the two
+                      faces. Track where the flow separates at the rim and whether vortices pass a
+                      downstream probe at regular intervals.
+                    </p>
+                    <h4>What to measure</h4>
+                    <p>
+                      Compare mean drag and lift with a reference simulation for the same shape.
+                      When the wake is periodic, compare its Strouhal number, St = fD/U, where f is
+                      the shedding frequency, D the disc diameter, and U the relative air speed.
+                    </p>
+                    <a class="text-link" href="https://doi.org/10.1016/j.jfluidstructs.2017.04.002"
+                      target="_blank" rel="noopener noreferrer">Inclined-disc simulations · Tian et al. ↗</a>
+                  </div>
+                </details>
                 <a
-                  class="usecase-art-link"
-                  href="images/usecase-sleep-stages-v4.svg?v=86149600e275"
-                  data-preview-title="Sleep-Onset Guidance"
-                  aria-label="Enlarge representative illustration: Sleep-Onset Guidance"
-                >
-                  <img
-                    src="images/usecase-sleep-stages-v4.svg?v=86149600e275"
-                    alt="Synthetic sleep-stage temporal profile with Awake, REM, Core, and Deep lanes across an illustrative night."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
+                  class="text-link"
+                  href="contact.html?domain=Fluid%20Dynamics&amp;case=flying-saucer-dynamics"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <figcaption>Awake / REM / Core / Deep temporal profile</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>02 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Sleep-Onset Guidance</h3>
-              <p>
-                Study whether estimated sleep-onset transitions can improve audio-fade timing
-                compared with a fixed timer.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
+              </article>
+              <article class="usecase-card" id="high-speed-aerospace">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/physics/usecase-aerospace.jpg?v=d19d8687e71d"
+                    data-preview-title="High-speed aerospace flows"
+                    aria-label="Enlarge representative illustration: High-speed aerospace flows"
+                  >
+                    <img
+                      src="images/physics/usecase-aerospace.jpg?v=d19d8687e71d"
+                      alt="Conceptual wind-tunnel research body with a detached bow shock and visible flow-density gradients"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual high-speed flow</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>03 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>High-speed & missile flows</h3>
                 <p>
-                  Use the Signal Engineer to check recording quality and the twin to estimate
-                  transitions, then propose audio-fade timings for evaluation against a fixed timer.
-                  Backend agents would manage data quality and the relevant accepted LPM version;
-                  continual updates would be evaluated before use.
+                  Explore high-level research scenarios in compressible flow around aerospace and
+                  missile configurations, using reference-based field prediction.
                 </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The Creative & Restoration Guide would explain audio options and collect
-                  preferences for the proposed wind-down session.
+                <p class="usecase-focus">
+                  Compressible flow · Pressure patterns · Thermal-flow fields
                 </p>
-                <h4>Research inputs</h4>
-                <p>
-                  Research recordings around sleep onset, playback timing, and independent sleep
-                  annotations.
-                </p>
-                <h4>Proposed research output</h4>
-                <p>
-                  Estimated transition times and proposed fade timings aligned to independent sleep
-                  annotations. Sleep-state interpretation requires evaluation against independent
-                  annotations.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Transition-timing error on held-out annotated recordings before evaluating an
-                  audio-timing policy against a fixed timer.
-                </p>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Wellbeing+product&amp;case=sleep-guidance#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="usecase-card" id="stress-tracking">
-              <figure class="usecase-card-art">
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Reference inputs</h4>
+                    <p>
+                      Generic reference configurations, physical assumptions, and compressible-flow
+                      reference data.
+                    </p>
+                    <h4>Surrogate research target</h4>
+                    <p>
+                      Selected flow-field quantities within a clearly specified research regime.
+                    </p>
+                    <h4>Scenario question</h4>
+                    <p>
+                      How do predicted pressure and thermal-flow patterns compare with the reference
+                      solutions?
+                    </p>
+                  </div>
+                </details>
                 <a
-                  class="usecase-art-link"
-                  href="images/usecase-stress-tracking-v6.svg?v=88dc3d63c846"
-                  data-preview-title="Stress Regulation Tracking"
-                  aria-label="Enlarge representative illustration: Stress Regulation Tracking"
-                >
-                  <img
-                    src="images/usecase-stress-tracking-v6.svg?v=88dc3d63c846"
-                    alt="Before, During, and After synthetic recordings compared on the same time and amplitude scales."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
+                  class="text-link"
+                  href="contact.html?domain=Fluid%20Dynamics&amp;case=high-speed-aerospace"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <figcaption>Before / during / after profiles</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>03 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
+              </article>
+            </div>
+            <section class="physics-models" id="fluid-models" aria-labelledby="fluid-models-title">
+              <h3 id="fluid-models-title">Three ways to model a flow</h3>
+              <div class="model-comparison-grid">
+                <div>
+                  <h4>FluidPhasor · Circulation</h4>
+                  <p>
+                    In a manufactured shear flow, a closed loop of spinor phases estimates the
+                    circulation. Refine the loop and compare with the line integral of the known
+                    velocity. Fourier phase provides a separate test of how far a disturbance
+                    travels.
+                  </p>
+                </div>
+                <div>
+                  <h4>Pulsatile flow and inverse viscosity</h4>
+                  <p>
+                    For pulsatile pipe flow, a harmonic PINN uses analytical Womersley profiles to
+                    learn the velocity and wall shear over a cycle. In a separate inverse problem,
+                    sparse, noisy velocity measurements from a Taylor–Green vortex constrain
+                    viscosity. The known decay of the vortex provides an independent check.
+                  </p>
+                </div>
+                <div>
+                  <h4>Porous flow · Darcy operator</h4>
+                  <p>
+                    A Darcy physics-informed neural operator (PINO) maps a permeability field to
+                    pressure. The prototype was trained on smooth permeability fields. Comparisons
+                    with a finite-volume solver show larger errors at sharp layers, where flux across
+                    the interface becomes an important check.
+                  </p>
+                </div>
               </div>
-              <h3>Stress Regulation Tracking</h3>
+            </section>
+            <div class="usecase-section-footer">
               <p>
-                Compare neural-state features before and after a practice, alongside independent
-                stress-related measures.
+                The proposed Fluid Agentome would trace each flow prediction back to its mesh,
+                boundary conditions, and reference solution.
               </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Have the Perturbation Analyst compare twin states before and after a practice. Use
-                  the Consistency Checker and Record Keeper to retain uncertainties and supporting
-                  observations. Backend agents would manage data quality and the relevant accepted
-                  LPM version; continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The User Support Guide would help a user understand the comparison and record
-                  practice context and feedback without presenting a model feature as a stress
-                  diagnosis.
-                </p>
-                <h4>Research inputs</h4>
-                <p>
-                  Repeated before-and-after recordings, practice context, and session-quality
-                  information.
-                </p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A within-person comparison of fitted features, recording-quality controls, and
-                  their association with an independent stress-related study measure.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Repeatability, confounding effects, duration of any association, and agreement
-                  with independent measures before interpreting a change as stress regulation.
-                </p>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Wellbeing+product&amp;case=stress-tracking#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+              <a class="text-link" href="research.html#agentic-fluid">Explore the Fluid Agentome <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="platform.html#fluid-dynamics"
+                >Explore Fluid Dynamics <span class="arrow" aria-hidden="true">↗</span>
               </a>
-            </article>
+            </div>
           </div>
-        </div>
-      </section>
-      <section class="section section-border usecase-section clinical" id="clinical">
-        <div class="container">
-          <div class="programme-header">
-            <div>
-              <p class="eyebrow">03 / Longitudinal research</p>
-              <h2>Mental Health & Neurological Research</h2>
-              <p>
-                Support investigator-led mental-health and neurological research with longitudinal
-                model records, personal-reference comparisons, and reviewable hypotheses.
-              </p>
-              <span class="tag">
-                <span class="dot" aria-hidden="true"> </span>Application programme / proposal</span
+        </section>
+        <section id="plasma-dynamics" class="section section-border usecase-section plasma">
+          <div class="container">
+            <div class="usecase-feature">
+              <div class="usecase-intro">
+                <p class="eyebrow">02 / Physics AI</p>
+                <h2>Plasma Dynamics</h2>
+                <p>
+                  Kinetic waves, magnetic confinement, and industrial discharges expose different
+                  aspects of a plasma. Model choice depends on what the diagnostics measure and
+                  whether the target is a wave rate, an energy trajectory, or a spatial field.
+                </p>
+                <span class="tag">Illustrative research applications</span>
+              </div>
+              <figure class="usecase-image">
+                <img
+                  src="images/physics/plasma-dynamics.jpg?v=a26b5a8a0c38"
+                  alt="A luminous violet torus with fine field lines looping around the confined plasma"
+                  loading="lazy"
+                  decoding="async"
+                  width="1774"
+                  height="887"
+                />
+                <figcaption>TOROIDAL PLASMA / CONCEPTUAL ILLUSTRATION</figcaption>
+              </figure>
+            </div>
+            <div class="usecase-grid">
+              <article class="usecase-card" id="tokamak-plasma">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/physics/usecase-tokamak-cutaway.jpg?v=240e0ba6b89e"
+                    data-preview-title="Tokamak plasma"
+                    data-preview-caption="A cutaway reveals the confined plasma inside the tokamak vessel. The nested curves at right trace magnetic flux surfaces in cross section."
+                    aria-label="Enlarge representative illustration: Tokamak plasma"
+                  >
+                    <img
+                      src="images/physics/usecase-tokamak-cutaway.jpg?v=240e0ba6b89e"
+                      alt="Violet plasma encircles a tokamak’s central column, with nested D-shaped contours visible in cross section"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Magnetic flux surfaces inside a tokamak plasma</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>01 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>Tokamak plasma</h3>
+                <p>
+                  Study how boundary measurements constrain a magnetic equilibrium. An inverse
+                  Grad–Shafranov PINN estimates a flux surface from synthetic magnetic measurements
+                  in a controlled equilibrium example.
+                </p>
+                <p class="usecase-focus">Confinement · Transport · Plasma profiles</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Reference inputs</h4>
+                    <p>
+                      Synthetic boundary flux and magnetic-field measurements from a known
+                      axisymmetric equilibrium.
+                    </p>
+                    <h4>Surrogate research target</h4>
+                    <p>
+                      Reconstruct the magnetic flux and estimate the source terms that enter the
+                      equilibrium equation.
+                    </p>
+                    <h4>Scenario question</h4>
+                    <p>
+                      How much does adding boundary magnetic-field data improve recovery of the
+                      sources relative to observing boundary flux alone?
+                    </p>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Plasma%20Dynamics&amp;case=tokamak-plasma"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="frc-compression">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/physics/usecase-frc-chamber.jpg?v=15ec2c599078"
+                    data-preview-title="Pulsed FRC compression"
+                    data-preview-caption="The cutaway follows the chamber axis. Inside the compression coils, closed field contours trace the interior of the elongated field-reversed plasma."
+                    aria-label="Enlarge representative illustration: Pulsed FRC compression"
+                  >
+                    <img
+                      src="images/physics/usecase-frc-chamber.jpg?v=15ec2c599078"
+                      alt="A cutaway of a cylindrical chamber shows closed violet field contours above and below the axis of an elongated plasma"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Field contours inside the compression coils</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>02 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>Pulsed FRC compression</h3>
+                <p>
+                  Investigate the evolution of field-reversed-configuration plasmas through
+                  formation, merging, and magnetic compression.
+                </p>
+                <p class="usecase-focus">
+                  Field-reversed configurations · Pulsed dynamics · Compression
+                </p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Reference inputs</h4>
+                    <p>
+                      Reference FRC states, magnetic-field descriptions, and time-dependent
+                      simulation or diagnostic data.
+                    </p>
+                    <h4>Surrogate research target</h4>
+                    <p>
+                      Selected plasma-state and field-evolution quantities over a specified research
+                      scenario.
+                    </p>
+                    <h4>Scenario question</h4>
+                    <p>
+                      How does a surrogate represent the evolution of a pulsed plasma against a
+                      reference model?
+                    </p>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Plasma%20Dynamics&amp;case=frc-compression"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="plasma-processing">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/physics/usecase-processing.jpg?v=dc1d29796e71"
+                    data-preview-title="Plasma processing"
+                    data-preview-caption="A quartz nozzle directs a violet plasma jet onto a patterned silicon wafer. The bright spot marks the area of surface treatment."
+                    aria-label="Enlarge representative illustration: Plasma processing"
+                  >
+                    <img
+                      src="images/physics/usecase-processing.jpg?v=dc1d29796e71"
+                      alt="A violet plasma plume emerges from a quartz nozzle and meets a patterned silicon wafer at a bright spot"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>A plasma jet treating a silicon wafer</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>03 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>Plasma processing</h3>
+                <p>
+                  Connect plasma conditions to material interactions in deposition, etching, and
+                  surface treatment research.
+                </p>
+                <p class="usecase-focus">Deposition · Etching · Surface interactions</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Reference inputs</h4>
+                    <p>
+                      Chamber and process descriptions, plasma conditions, and reference process or
+                      diagnostic data.
+                    </p>
+                    <h4>Surrogate research target</h4>
+                    <p>
+                      Selected plasma or process-response quantities over a defined operating range.
+                    </p>
+                    <h4>Scenario question</h4>
+                    <p>
+                      How do process responses vary across the conditions represented in the
+                      reference data?
+                    </p>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Plasma%20Dynamics&amp;case=plasma-processing"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+            </div>
+            <p class="usecase-reference">
+              Physical background:
+              <a
+                href="https://www.iter.org/machine/what-tokamak"
+                target="_blank"
+                rel="noopener noreferrer"
+                >tokamak confinement — ITER ↗</a
               >
-            </div>
-            <div class="programme-question">
-              <h3>The research question</h3>
-              <p>
-                Do personal model changes add information beyond conventional EEG analysis and
-                independently assessed study outcomes?
-              </p>
-            </div>
-          </div>
-          <div class="usecase-grid">
-            <article class="usecase-card" id="longitudinal-record">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-longitudinal-record-v6.svg?v=cc94f53acf9f"
-                  data-preview-title="Longitudinal State Record"
-                  aria-label="Enlarge representative illustration: Longitudinal State Record"
-                >
-                  <img
-                    src="images/usecase-longitudinal-record-v6.svg?v=cc94f53acf9f"
-                    alt="Three visits with synthetic signals, coupling matrices, and versioned personal models linked across time."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Longitudinal signals & model versions</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>01 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Longitudinal State Record</h3>
-              <p>
-                Follow personal model changes across research visits, with versioned records and
-                acquisition context.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Use the Model Builder to update the twin across visits and the Record Keeper to
-                  preserve recording context, model versions, and the basis for each comparison.
-                  Backend agents would manage data quality and the relevant accepted LPM version;
-                  continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The User Support Guide and Intervention Planner would help investigators navigate
-                  the record and explain comparisons using the associated model versions.
-                </p>
-                <h4>Research inputs</h4>
-                <p>Longitudinal research recordings, visit context, and study annotations.</p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A visit-by-visit parameter and fit-quality record, with acquisition differences,
-                  model versions, and comparison assumptions attached.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Cross-visit reliability, missing-data sensitivity, and added information beyond
-                  conventional analysis on independently assessed study outcomes.
-                </p>
-              </details>
+              <span aria-hidden="true"> · </span>
               <a
-                class="text-link"
-                href="contact.html?subject=Clinical+research&amp;case=longitudinal-record#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="usecase-card" id="perturbation-atlas">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-perturbation-atlas-v6.svg?v=705ff5b11e55"
-                  data-preview-title="Perturbation Atlas"
-                  aria-label="Enlarge representative illustration: Perturbation Atlas"
-                >
-                  <img
-                    src="images/usecase-perturbation-atlas-v6.svg?v=705ff5b11e55"
-                    alt="Matched wireframe model surfaces compare a personal reference with coupling and delay perturbations."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Reference & perturbed model geometry</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>02 / PROPOSED</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Perturbation Atlas</h3>
-              <p>
-                Compare model changes against a personal reference to frame testable research
-                hypotheses.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Have the Perturbation Analyst locate departures in twin components, then ask the
-                  Consistency Checker to examine confounding factors before proposing hypotheses.
-                  Backend agents would manage data quality and the relevant accepted LPM version;
-                  continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The Intervention Planner would help an investigator explore the atlas, compare
-                  assumptions, and frame a testable follow-up question.
-                </p>
-                <h4>Research inputs</h4>
-                <p>
-                  Appropriately governed research cohorts with repeated recordings and relevant
-                  annotations.
-                </p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A parameter-sensitivity map showing stable and unstable model responses, with
-                  alternative explanations and follow-up study questions.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Robustness across fits, recording conditions, and held-out data. A simulated
-                  response does not establish a causal biological mechanism.
-                </p>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Clinical+research&amp;case=perturbation-atlas#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="usecase-card" id="neuromodulation-planning">
-              <figure class="usecase-card-art">
-                <a
-                  class="usecase-art-link"
-                  href="images/usecase-neuromodulation-planning-v6.svg?v=29642477a722"
-                  data-preview-title="Neuromodulation Planning"
-                  aria-label="Enlarge representative illustration: Neuromodulation Planning"
-                >
-                  <img
-                    src="images/usecase-neuromodulation-planning-v6.svg?v=29642477a722"
-                    alt="A synthetic network state feeds three counterfactual trajectories for model comparison and investigator review."
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                  />
-                  <span class="art-enlarge" aria-hidden="true">↗</span>
-                </a>
-                <figcaption>Counterfactual model trajectories</figcaption>
-              </figure>
-              <div class="usecase-index">
-                <span>03 / EARLY RESEARCH</span>
-                <span class="dot" aria-hidden="true"> </span>
-              </div>
-              <h3>Neuromodulation Planning</h3>
-              <p>
-                Explore candidate perturbations in the digital twin, with assumptions and
-                uncertainty available for investigator review.
-              </p>
-              <details class="scenario-details">
-                <summary>Explore the study</summary>
-                <h4>Proposed agent workflow</h4>
-                <p>
-                  Use the Intervention Planner and Perturbation Analyst to organize candidate
-                  perturbations in the twin, with sensitivity and uncertainty checks for
-                  investigator review. Backend agents would manage data quality and the relevant
-                  accepted LPM version; continual updates would be evaluated before use.
-                </p>
-                <h4>Frontend guidance</h4>
-                <p>
-                  The Intervention Planner would explain candidate model comparisons for
-                  investigator review; it would not select or deliver stimulation.
-                </p>
-                <h4>Research inputs</h4>
-                <p>
-                  A defined state model, a bounded research question, and explicit perturbation
-                  assumptions.
-                </p>
-                <h4>Proposed research output</h4>
-                <p>
-                  A comparison of candidate model perturbations with assumptions, uncertainty, and
-                  questions for investigator review. It does not select or deliver stimulation.
-                </p>
-                <h4>What needs evaluation</h4>
-                <p>
-                  Sensitivity to model fit and assumptions, and whether simulated responses warrant
-                  further research. They are not validated predictions of treatment response.
-                </p>
-              </details>
-              <a
-                class="text-link"
-                href="contact.html?subject=Clinical+research&amp;case=neuromodulation-planning#contact-form"
-                >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="section workflow" id="learning-workflow">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <p class="eyebrow">Agentome / Model-to-experience workflow</p>
-              <h2>Personalize. Evaluate.<br />Guide. Learn from feedback.</h2>
-            </div>
-            <p>
-              The LPM family provides personal state estimates and forecasting research. Backend
-              agents would keep models evaluated and versioned; frontend agents would turn accepted
-              outputs and user goals into guided sessions. Feedback supports later candidate
-              updates. Application value remains a question for prospective studies.
+                href="https://www.helionenergy.com/technology"
+                target="_blank"
+                rel="noopener noreferrer"
+                >pulsed FRC magnetic compression — Helion ↗</a
+              >. These links provide context for the physical concepts.
             </p>
-          </div>
-          <ol class="technology-path">
-            <li>
-              <span>01 / LPM CORE</span>
-              <h3>Personalize the model</h3>
+            <section class="physics-models" id="plasma-models" aria-labelledby="plasma-models-title">
+              <h3 id="plasma-models-title">From plasma measurements to testable predictions</h3>
+              <div class="model-comparison-grid">
+                <div>
+                  <h4>PlasmaPhasor · Kinetic waves</h4>
+                  <p>
+                    Compare two velocity distributions with the same density, mean velocity, and
+                    pressure. Resolve phase across velocity bins and follow the electric-field
+                    envelope. A kinetic reference supplies the damping or growth rate for each
+                    distribution.
+                  </p>
+                </div>
+                <div>
+                  <h4>Port-Hamiltonian dynamics</h4>
+                  <p>
+                    Physical ports account for power entering or leaving the model. The surrogate
+                    learns selected energy and dissipation terms. Numerical checks verify
+                    closed-system energy conservation and nonnegative entropy production. Forecast
+                    accuracy on held-out trajectories remains to be measured.
+                  </p>
+                </div>
+                <div>
+                  <h4>Field reconstruction and prediction</h4>
+                  <p>
+                    A Poisson–Boltzmann PINN models electrostatic screening. The weak-potential
+                    solution gives a reference Debye length. A separate Fourier neural operator
+                    predicts magnetic flux. Its discrete divergence constraint has been verified,
+                    while magnetic topology and prediction error await tests on held-out runs.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <div class="usecase-section-footer">
               <p>
-                Fit or adapt the relevant personal LPM using eligible recordings and evaluate it on
-                untouched data.
+                The proposed Plasma Agentome would connect field measurements with model predictions
+                and checks on energy balance.
               </p>
-            </li>
-            <li>
-              <span>02 / COMPARE</span>
-              <h3>Locate the session</h3>
-              <p>
-                Backend agents compare candidate versions and new sessions with the accepted
-                personal reference before promoting an update.
-              </p>
-            </li>
-            <li>
-              <span>03 / PROPOSED</span>
-              <h3>Guide a session</h3>
-              <p>
-                Frontend agents explain model-informed suggestions for learning, focus, meditation,
-                music, or art using the user’s goals and preferences.
-              </p>
-            </li>
-            <li>
-              <span>04 / PROPOSED</span>
-              <h3>Record choices and feedback</h3>
-              <p>
-                Collect user choices and feedback, retain the model version and evidence, and use
-                eligible later data in the next evaluated update.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section class="section" id="evidence">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <p class="eyebrow">Evidence & evaluation</p>
-              <h2>An internal prototype.<br />A reproducible test comes next.</h2>
-            </div>
-            <p>
-              The research account reports an internal comparison on public EEG. This site does not
-              publish dataset identifiers, sample counts, numerical metrics, or the full protocol,
-              so it does not establish comparative performance.
-            </p>
-          </div>
-          <div class="comparison">
-            <div
-              class="comparison-scroll"
-              role="region"
-              aria-label="Current evidence and evaluation requirements"
-              tabindex="0"
-            >
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Area</th>
-                    <th scope="col">Current record</th>
-                    <th scope="col">Evidence needed</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Neural-state tracking</th>
-                    <td>Core model research; no tracking benchmark published on this site.</td>
-                    <td>
-                      Recording protocol, state-feature definition, version, repeatability,
-                      signal-quality controls, and independent labels for any mental-state
-                      interpretation.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Neural-field forecasting</th>
-                    <td>
-                      Structure-preserving LPM research; an internal state-model prototype comparison
-                      is reported qualitatively.
-                    </td>
-                    <td>
-                      Model-specific datasets, versions, forecast horizons, untouched future sessions,
-                      conventional baselines, forecast error, and failure cases.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Continual adaptation / cLPMs</th>
-                    <td>Personalization lifecycle in development.</td>
-                    <td>
-                      Chronological evaluation without future-data leakage, frozen-model comparisons,
-                      forgetting and drift tests, update acceptance criteria, and rollback records.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Backend automation</th>
-                    <td>Planned operational roles; integrated orchestration in development.</td>
-                    <td>
-                      End-to-end task success, tool errors, exception handling, model lineage,
-                      deployment recovery, and the manual effort required.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Frontend guidance</th>
-                    <td>Proposed user support and guided application workflows.</td>
-                    <td>
-                      Explanation accuracy, usability, user control, unsupported suggestions, and
-                      value beyond goals, preferences, and task history alone.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Application benefit</th>
-                    <td>Proposed studies and synthetic illustrations.</td>
-                    <td>
-                      Prospective comparisons with independent learning, sleep, wellbeing, or
-                      study-specific outcomes.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Quantum computation</th>
-                    <td>
-                      A hybrid simulation research direction; no hardware benchmark or speedup result
-                      presented here.
-                    </td>
-                    <td>
-                      A defined computational task, execution backend, resource budget, and fair
-                      classical comparison before claiming an advantage.
-                    </td>
-                  </tr>
-                </tbody>
-                <caption>
-                  Model fit, physiological interpretation, and application benefit are separate
-                  questions. A benchmark on one does not validate the others.
-                </caption>
-              </table>
+              <a class="text-link" href="research.html#agentic-plasma">Explore the Plasma Agentome <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="platform.html#plasma-dynamics"
+                >Explore Plasma Dynamics <span class="arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
-          <p class="note">
-            Fitted coupling and delay terms are model quantities. This page does not claim recovery
-            of anatomical brain wiring, and constraint checks do not establish biological accuracy.
+        </section>
+      </div>
+      <div
+        class="page-category-group"
+        role="group"
+        aria-labelledby="applications-quantum-ai"
+        data-page-category="Quantum AI"
+      >
+        <div class="container page-category-heading">
+          <p class="page-category-title" id="applications-quantum-ai">Quantum AI</p>
+          <p class="page-category-scope">
+            Quantum Matter · Quantum Virtual Omics · Quantum Virtual Mind
           </p>
         </div>
-      </section>
-      <section class="section section-border" id="manuscripts">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <p class="eyebrow">Publications in preparation</p>
-              <h2>Read the methods.<br />Examine the assumptions.</h2>
+        <section id="quantum-matter" class="section section-border usecase-section matter">
+          <div class="container">
+            <div class="usecase-feature">
+              <div class="usecase-intro">
+                <p class="eyebrow">03 / Quantum AI</p>
+                <h2>Quantum Matter</h2>
+                <p>
+                  One proposed classical–quantum hybrid Agentome studies molecules, correlated
+                  electrons, and quantum fields. Its agents prepare each model on a classical
+                  computer, run a quantum circuit, and compare the measured observables with a
+                  classical reference.
+                </p>
+                <span class="tag">Illustrative research applications</span>
+              </div>
+              <figure class="usecase-image">
+                <img
+                  src="images/physics/quantum-matter.jpg?v=9afcb676ffa6"
+                  alt="Magenta and pale blue four-lobed orbitals cover a layered crystal. Rows of bonded atoms run along its polished front edge."
+                  loading="lazy"
+                  width="1536"
+                  height="1024"
+                />
+                <figcaption>Orbital patterns on a layered crystal</figcaption>
+              </figure>
             </div>
-            <p>
-              Manuscripts are in preparation. Ask about their scope and current draft availability;
-              they are not presented here as published or peer-reviewed results.
-            </p>
+            <div class="usecase-grid">
+              <article class="usecase-card" id="quantum-chemistry">
+                <span id="catalysts-synthesis" class="case-bookmark" aria-hidden="true"></span>
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-quantum-chemistry.jpg?v=f68d035a3a8f"
+                    data-preview-title="Quantum chemistry"
+                    data-preview-caption="Benzene’s delocalized π orbital. The two colors distinguish its opposite phases above and below the molecular plane."
+                    aria-label="Enlarge illustration of quantum chemistry"
+                  >
+                    <img
+                      src="images/quantum/usecase-quantum-chemistry.jpg?v=f68d035a3a8f"
+                      alt="Magenta and lilac orbital surfaces above and below the six-carbon ring of benzene"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>A delocalized π orbital in benzene</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>01 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>Quantum chemistry</h3>
+                <p>
+                  How does a hydrogen molecule’s energy change as its bond stretches? The Agentome
+                  traces the ground-state energy of H₂ from its equilibrium bond length toward
+                  dissociation.
+                </p>
+                <p class="usecase-focus">Hydrogen molecule · Bond length · Ground-state energy</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Classical preparation</h4>
+                    <p>
+                      Choose the bond lengths and orbital basis. At each geometry, a preparation
+                      agent builds the electronic Hamiltonian and maps it to qubits.
+                    </p>
+                    <h4>Quantum estimation</h4>
+                    <p>
+                      A quantum circuit prepares a trial state and measures its energy. A classical
+                      optimizer updates the circuit parameters to lower the energy at each bond
+                      length.
+                    </p>
+                    <h4>Reference check</h4>
+                    <p>
+                      A validation agent adds nuclear repulsion and compares the resulting energy
+                      curve with exact diagonalization in the same basis. It reports the error at
+                      each bond length, including the stretched bond.
+                    </p>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Quantum+Matter&amp;case=quantum-chemistry"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="condensed-matter">
+                <span id="semiconductor-materials" class="case-bookmark" aria-hidden="true"></span>
+                <span id="battery-materials" class="case-bookmark" aria-hidden="true"></span>
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-condensed-matter.jpg?v=39bd936e1d13"
+                    data-preview-title="Condensed matter"
+                    data-preview-caption="Alternating local moments illustrate antiferromagnetic order in a crystal. The study uses a two-site Hubbard model to examine electron hopping and repulsion."
+                    aria-label="Enlarge illustration of condensed matter"
+                  >
+                    <img
+                      src="images/quantum/usecase-condensed-matter.jpg?v=39bd936e1d13"
+                      alt="Opposing spin arrows form a repeating pattern across the surface of a layered crystal"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Antiferromagnetic order on a square lattice</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>02 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>Condensed matter</h3>
+                <p>
+                  When do two electrons on the same site stay together? The Agentome studies a
+                  two-site Fermi–Hubbard model, where electrons can hop between sites and repel each
+                  other when they share one.
+                </p>
+                <p class="usecase-focus">Fermi–Hubbard model · Electron hopping · Double occupancy</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Classical preparation</h4>
+                    <p>
+                      A preparation agent sets the hopping strength and on-site repulsion, then
+                      initializes the model with both electrons on one site.
+                    </p>
+                    <h4>Quantum evolution</h4>
+                    <p>
+                      A quantum circuit evolves the pair. Measurements at successive times estimate
+                      the probability that both electrons still occupy the original site.
+                    </p>
+                    <h4>Reference check</h4>
+                    <p>
+                      A validation agent compares that probability with exact evolution in the same
+                      two-electron sector. It varies the circuit time step to distinguish numerical
+                      error from the effect of repulsion.
+                    </p>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Quantum+Matter&amp;case=condensed-matter"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="quantum-fields">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-interacting-fields.jpg?v=3ef6039a1d4c"
+                    data-preview-title="Quantum fields"
+                    data-preview-caption="Magenta and pale-blue wave packets overlap above a faint spacetime grid in this conceptual illustration of interacting fields."
+                    aria-label="Enlarge illustration of quantum fields"
+                  >
+                    <img
+                      src="images/quantum/usecase-interacting-fields.jpg?v=3ef6039a1d4c"
+                      alt="Two luminous wave packets, one magenta and one pale blue, overlap above a faint dotted grid"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Interacting field wave packets</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>03 / APPLICATION</span>
+                  <span class="dot"> </span>
+                </div>
+                <h3>Quantum fields</h3>
+                <p>
+                  How do charge pairs and electric flux evolve in a quantum field? The Agentome
+                  studies the Schwinger model, a one-dimensional lattice model of charged matter
+                  coupled to an electric field.
+                </p>
+                <p class="usecase-focus">Lattice gauge theory · Charge pairs · Electric flux</p>
+                <details class="scenario-details">
+                  <summary>Explore the scenario</summary>
+                  <div>
+                    <h4>Classical preparation</h4>
+                    <p>
+                      A preparation agent fixes a four-site lattice, the mass, the coupling, and the
+                      electric flux at the boundary. It uses Gauss’s law to write the model in terms
+                      of matter qubits.
+                    </p>
+                    <h4>Quantum evolution</h4>
+                    <p>
+                      Starting from the bare vacuum, a quantum circuit evolves the matter state.
+                      Site-occupation measurements give the pair number and allow the electric flux
+                      on each link to be reconstructed.
+                    </p>
+                    <h4>Reference check</h4>
+                    <p>
+                      A validation agent compares the pair number and flux with exact time evolution
+                      on the same lattice. It checks total charge and repeats the calculation with a
+                      finer time step.
+                    </p>
+                  </div>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?domain=Quantum+Matter&amp;case=quantum-fields"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+            </div>
+            <div class="usecase-section-footer">
+              <p>
+                Across all three studies, the Agentome records the Hamiltonian, circuit settings,
+                and reference calculation so each comparison can be reproduced.
+              </p>
+              <a class="text-link" href="research.html#agentic-matter"
+                >Explore the Quantum Matter Agentome <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="platform.html#quantum-matter"
+                >Explore Quantum Matter <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
-          <div class="research-grid">
-            <article class="research-card">
-              <span class="tag">In preparation</span>
-              <h3>Foundation model</h3>
+        </section>
+        <section class="section usecase-section omics" id="omics-applications">
+          <span id="qvo-section" class="anchor-alias" aria-hidden="true"> </span>
+          <div class="container">
+            <div class="usecase-feature">
+              <div class="usecase-intro">
+                <p class="eyebrow">04 / Quantum AI</p>
+                <h2>Quantum Virtual Omics</h2>
+                <p>
+                  What can a molecular profile tell us about a cell’s response, its place in a
+                  tissue atlas, or its association with disease? These studies compare models on
+                  annotated cellular measurements from independent donors.
+                </p>
+                <span class="tag">
+                  <span class="dot" aria-hidden="true"> </span>Research in development</span
+                >
+              </div>
+              <figure class="usecase-image">
+                <img
+                  src="images/quantum/quantum-omics.jpg?v=425c18b72078"
+                  alt="Violet translucent cellular model with a luminous nucleus and molecular pathways"
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>CONCEPTUAL RESEARCH ARTWORK / NOT A MODEL RESULT</figcaption>
+              </figure>
+            </div>
+            <div class="usecase-grid">
+              <article class="usecase-card" id="omics-case-1">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-cellular-response.jpg?v=1b9ef55395e4"
+                    data-preview-title="Cellular response models"
+                    aria-label="Enlarge representative illustration: Cellular response models"
+                  >
+                    <img
+                      src="images/quantum/usecase-cellular-response.jpg?v=1b9ef55395e4"
+                      alt="Conceptual control and perturbed cellular states paired with a molecular-response heatmap"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual perturbation response</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>01 / RESEARCH APPLICATION</span>
+                  <span class="dot" aria-hidden="true"> </span>
+                </div>
+                <h3>Cellular response models</h3>
+                <p>
+                  How well does a model reproduce a measured response in a donor it has never seen?
+                  Compare the recorded shift within one annotated cell type across conditions.
+                </p>
+                <p class="usecase-focus">Response magnitude · Time points · Donor variation</p>
+                <details class="scenario-details">
+                  <summary>Explore the study</summary>
+                  <h4>Research inputs</h4>
+                  <p>Matched reference and response profiles, with donor and collection time recorded.</p>
+                  <h4>What we would evaluate</h4>
+                  <p>
+                    Compare CVO and QVO with a reference that predicts the average response from the
+                    training donors. Score the direction and size of the shift on held-out donors.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Omics&amp;case=omics-case-1"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="omics-case-2">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-perturbation-cell-atlas.jpg?v=18ae420cbe5d"
+                    data-preview-title="Cellular perturbation and atlas studies"
+                    aria-label="Enlarge representative illustration: Cellular perturbation and atlas studies"
+                  >
+                    <img
+                      src="images/quantum/usecase-perturbation-cell-atlas.jpg?v=18ae420cbe5d"
+                      alt="Illustrated cells beside two schematic cell-atlas maps with matching violet, cyan, and mint populations"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual cell atlas across two study conditions</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>02 / RESEARCH APPLICATION</span>
+                  <span class="dot" aria-hidden="true"> </span>
+                </div>
+                <h3>Cellular perturbation and atlas studies</h3>
+                <p>
+                  An apparent response in tissue can arise when the mix of sampled cell types
+                  changes. A reference cell atlas helps ask whether a shift also appears within
+                  the same cell population.
+                </p>
+                <p class="usecase-focus">Reference atlas · Cell composition · Within-type shifts</p>
+                <details class="scenario-details">
+                  <summary>Explore the study</summary>
+                  <h4>Research inputs</h4>
+                  <p>
+                    Previously collected single-cell profiles from reference and perturbed
+                    conditions, an annotated cell atlas, and donor, tissue, and assay metadata.
+                  </p>
+                  <h4>How the atlas is used</h4>
+                  <p>
+                    Map both conditions to the same atlas version. Summarize cell-type proportions
+                    for each donor, then compare molecular profiles within matched cell types.
+                    Keep cells with uncertain assignments visible in the report.
+                  </p>
+                  <h4>What we would evaluate</h4>
+                  <p>
+                    Check whether the shift recurs across held-out donors and survives a change
+                    of reference atlas. Report composition changes and within-type differences
+                    separately, along with uncertainty in each estimate.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Omics&amp;case=omics-case-2"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="omics-case-3">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-biomarkers.jpg?v=57274959debc"
+                    data-preview-title="Biomarkers &amp; disease mechanisms"
+                    aria-label="Enlarge representative illustration: Biomarkers &amp; disease mechanisms"
+                  >
+                    <img
+                      src="images/quantum/usecase-biomarkers.jpg?v=57274959debc"
+                      alt="Conceptual multi-omics feature heatmaps and overlapping distributions comparing candidate biomarker signatures"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual biomarker analysis</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>03 / RESEARCH APPLICATION</span>
+                  <span class="dot" aria-hidden="true"> </span>
+                </div>
+                <h3>Biomarkers &amp; disease mechanisms</h3>
+                <p>
+                  Does a candidate molecular signature recur in a second disease cohort after
+                  accounting for cell composition and differences between assays?
+                </p>
+                <p class="usecase-focus">Cohort replication · Cell-type context · Mechanism hypotheses</p>
+                <details class="scenario-details">
+                  <summary>Explore the study</summary>
+                  <h4>Research inputs</h4>
+                  <p>De-identified cohort profiles with reference groups and sample-level annotations.</p>
+                  <h4>What we would evaluate</h4>
+                  <p>
+                    Estimate the association in an independent cohort and examine which cell types
+                    carry it. A reproducible association can motivate a mechanism hypothesis.
+                    Establishing that mechanism requires separate evidence.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Omics&amp;case=omics-case-3"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+            </div>
+            <section class="omics-models" id="omics-models" aria-labelledby="omics-models-title">
+              <h3 id="omics-models-title">Three ways to study a cellular state</h3>
+              <div class="model-comparison-grid">
+                <div>
+                  <h4>BioPhasor</h4>
+                  <p>
+                    Each molecular feature receives an amplitude and a phase. For an abundance
+                    profile, the angle is an encoding of the measurement. Comparing angles across
+                    samples can reveal coordinated changes for comparison with raw abundance.
+                  </p>
+                </div>
+                <div>
+                  <h4>Classical Virtual Omics (CVO)</h4>
+                  <p>
+                    A classical port-Hamiltonian model describes coupling and dissipation in a
+                    measured state. When collection times are available, later observations can
+                    test whether a fitted trajectory follows the recorded response.
+                  </p>
+                </div>
+                <div>
+                  <h4>Quantum Virtual Omics (QVO)</h4>
+                  <p>
+                    A parameterized circuit represents interactions between molecular pools and
+                    uses quantum channels to model dissipation. A matched comparison with CVO
+                    would measure predictive error and computational cost on the same samples.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <div class="usecase-section-footer">
               <p>
-                The state-model formulation, initial benchmark, and comparisons with conventional
-                methods.
+                The illustrations are conceptual. The Omics research architecture explains how each
+                comparison would be traced to its donors, model version, and reference atlas.
               </p>
-              <a
-                class="text-link"
-                href="contact.html?subject=Ask+for+the+drafts&amp;topic=Foundation+model+manuscript#contact-form"
-                >Request the draft<span class="arrow" aria-hidden="true">↗</span>
+              <a class="text-link" href="research.html#agentic-omics"
+                >Explore the Omics research architecture<span class="arrow" aria-hidden="true">↗</span>
               </a>
-            </article>
-            <article class="research-card">
-              <span class="tag">In preparation</span>
-              <h3>Session-variation atlas</h3>
-              <p>
-                The proposed mapping of repeated EEG sessions, task context, and variation relevant
-                to learning research.
-              </p>
-              <a
-                class="text-link"
-                href="contact.html?subject=Ask+for+the+drafts&amp;topic=Session-variation+atlas+manuscript#contact-form"
-                >Request the draft<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="research-card">
-              <span class="tag">In preparation</span>
-              <h3>Longitudinal clinical record</h3>
-              <p>
-                The proposed framework for model-based state descriptions across research visits.
-              </p>
-              <a
-                class="text-link"
-                href="contact.html?subject=Ask+for+the+drafts&amp;topic=Longitudinal+clinical+record+manuscript#contact-form"
-                >Request the draft<span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </article>
+            </div>
           </div>
+        </section>
+        <section class="section usecase-section mind" id="mind-applications">
+          <span id="qvm-section" class="anchor-alias" aria-hidden="true"> </span>
+          <div class="container">
+            <div class="usecase-feature">
+              <div class="usecase-intro">
+                <p class="eyebrow">05 / Quantum AI</p>
+                <h2>Quantum Virtual Mind</h2>
+                <p>
+                  Our brain–computer interface (BCI) programme asks what a personal EEG model can
+                  add to a learning session, a guided meditation, or a research visit. Each proposed
+                  study pairs the model with an independent measure of the outcome.
+                </p>
+                <span class="tag">
+                  <span class="dot" aria-hidden="true"> </span>Proposed BCI studies</span
+                >
+                <p><a class="text-link" href="#bci-models">Compare the three EEG models</a></p>
+              </div>
+              <figure class="usecase-image">
+                <img
+                  src="images/bci/bci-network-brain-v3.jpg?v=4b59e6b560ad"
+                  alt="Illustration of a brain-shaped network beside a set of EEG traces"
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>CONCEPTUAL RESEARCH ARTWORK / NOT A MODEL RESULT</figcaption>
+              </figure>
+            </div>
+            <div class="usecase-grid">
+              <article class="usecase-card" id="mind-case-1">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/bci/usecase-mind-atlas-v6.svg?v=6c71a80b82ed"
+                    data-preview-title="Superlearning Mind Atlas"
+                    data-preview-caption="Synthetic time–frequency power map aligned with reading, practice, and recall periods."
+                    aria-label="Enlarge Superlearning Mind Atlas illustration"
+                  >
+                    <img
+                      src="images/bci/usecase-mind-atlas-v6.svg?v=6c71a80b82ed"
+                      alt="Synthetic time–frequency power map aligned with reading, practice, and recall periods."
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Synthetic EEG power during a learning task</figcaption>
+                </figure>
+                <h3>Superlearning &amp; focus</h3>
+                <p>
+                  Can EEG recorded during practice help predict what a learner recalls later?
+                </p>
+                <details class="scenario-details">
+                  <summary>Explore the study</summary>
+                  <h4>Superlearning Mind Atlas</h4>
+                  <p>
+                    Align EEG windows to reading, practice, and recall. The Superlearning Mind Atlas
+                    would map how the signal varies across those tasks for each learner.
+                  </p>
+                  <h4>How we would test it</h4>
+                  <p>
+                    Predict recall scores in later sessions. Compare the model with task history
+                    alone and with conventional EEG band power.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Mind&amp;case=mind-atlas"
+                  >Discuss this study</a>
+              </article>
+              <article class="usecase-card" id="mind-case-2">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/bci/usecase-adaptive-session-v6.svg?v=3b346ebe52a1"
+                    data-preview-title="Adaptive Session Engine"
+                    data-preview-caption="Synthetic neural-model feature aligned with guided meditation, music, and creative art events."
+                    aria-label="Enlarge Adaptive Session Engine illustration"
+                  >
+                    <img
+                      src="images/bci/usecase-adaptive-session-v6.svg?v=3b346ebe52a1"
+                      alt="Synthetic neural-model feature aligned with guided meditation, music, and creative art events."
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Synthetic model signal across session activities</figcaption>
+                </figure>
+                <h3>Restoration &amp; creative wellbeing</h3>
+                <p>
+                  Does a guided meditation or music session benefit from adjusting its timing to EEG
+                  and participant feedback?
+                </p>
+                <details class="scenario-details">
+                  <summary>Explore the study</summary>
+                  <h4>Adaptive Session Engine</h4>
+                  <p>
+                    Time-stamp activity changes, record the participant’s choices, and flag noisy
+                    intervals. The proposed Adaptive Session Engine would log which cue it suggested
+                    and when.
+                  </p>
+                  <h4>How we would test it</h4>
+                  <p>
+                    Compare a participant-rated session outcome under model-informed timing and a
+                    fixed schedule, accounting for the participant’s preferences.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Mind&amp;case=adaptive-session"
+                  >Discuss this study</a>
+              </article>
+              <article class="usecase-card" id="mind-case-3">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/bci/usecase-longitudinal-record-v6.svg?v=cc94f53acf9f"
+                    data-preview-title="Longitudinal State Record"
+                    data-preview-caption="Three research visits linked to synthetic EEG traces, coupling matrices, and personal model versions."
+                    aria-label="Enlarge Longitudinal State Record illustration"
+                  >
+                    <img
+                      src="images/bci/usecase-longitudinal-record-v6.svg?v=cc94f53acf9f"
+                      alt="Three research visits linked to synthetic EEG traces, coupling matrices, and personal model versions."
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Synthetic EEG and model versions across three visits</figcaption>
+                </figure>
+                <h3>Mental health &amp; neurological research</h3>
+                <p>
+                  Which changes in a person’s EEG recur across research visits under comparable
+                  recording conditions?
+                </p>
+                <details class="scenario-details">
+                  <summary>Explore the study</summary>
+                  <h4>Longitudinal State Record</h4>
+                  <p>
+                    Match task windows and record changes in equipment, signal quality, and
+                    preprocessing. The proposed Longitudinal State Record would link each visit to
+                    its model version.
+                  </p>
+                  <h4>How we would test it</h4>
+                  <p>
+                    Test repeatability across visits and compare model features with conventional
+                    EEG measures and independently collected study assessments.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Mind&amp;case=longitudinal-record"
+                  >Discuss this study</a>
+              </article>
+            </div>
+            <section class="bci-models" id="bci-models" aria-labelledby="bci-models-heading">
+              <h3 id="bci-models-heading">How the three models use an EEG recording</h3>
+              <div class="model-comparison-grid">
+                <div>
+                  <h4>NeuroPhasor</h4>
+                  <p>
+                    For a chosen frequency band, NeuroPhasor estimates the phase and instantaneous
+                    frequency of each EEG channel. In the learning study, researchers could align
+                    these time series with practice and recall events, then check whether the
+                    patterns repeat across sessions and relate to independently scored recall.
+                  </p>
+                </div>
+                <div>
+                  <h4>Classical Virtual Mind (CVM)</h4>
+                  <p>
+                    CVM learns an energy function from the channel states. Its port-Hamiltonian
+                    equations describe coupling and damping as the state evolves. For a guided
+                    meditation study, CVM could start from a short EEG window and forecast the
+                    next interval. The recorded interval provides the reference for scoring it.
+                  </p>
+                </div>
+                <div>
+                  <h4>Quantum Virtual Mind (QVM)</h4>
+                  <p>
+                    The QVM prototype encodes the channel states in a parameterized quantum
+                    circuit. Circuit measurements define the energy function, and a classical
+                    integrator advances the state. A longitudinal study could compare QVM and CVM
+                    on identical windows from a later visit and report forecast error and
+                    computational cost at the same horizon.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <details class="component-details">
+              <summary>How would a personal model update be tested? <span aria-hidden="true">+</span></summary>
+              <div class="component-body">
+                <p>
+                  Train a candidate on earlier sessions and freeze it before evaluating a later
+                  recording. Compare its predictions with the previously accepted model and a
+                  conventional EEG baseline. Keep the channel layout, preprocessing, and forecast
+                  horizon consistent. Agentome would record which model produced each forecast.
+                  <a class="text-link" href="research.html#agentic-bci">Explore the Agentome architecture</a>
+                </p>
+              </div>
+            </details>
+            <details class="component-details">
+              <summary>Related BCI research questions <span aria-hidden="true">+</span></summary>
+              <div class="component-body">
+                <p>
+                  Learning studies could also test the timing of neurofeedback or practice breaks.
+                  Restoration studies could examine sleep onset and stress ratings. For neural
+                  interface research, recorded signals can be replayed through a simulated device
+                  to measure decoding accuracy and response latency.
+                </p>
+              </div>
+            </details>
+            <div class="usecase-section-footer">
+              <p>
+                The figures use synthetic signals to illustrate each study design. Participant
+                outcomes would be measured in a separate evaluation.
+              </p>
+              <a class="text-link" href="platform.html#mind"
+                >Return to the platform overview
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div
+        class="page-category-group"
+        role="group"
+        aria-labelledby="applications-quantum-finance"
+        data-page-category="Quantum Finance"
+      >
+        <div class="container page-category-heading">
+          <p class="page-category-title" id="applications-quantum-finance">Quantum Finance</p>
+          <p class="page-category-scope">Quantum Virtual Finance</p>
         </div>
-      </section>
+        <section class="section usecase-section finance" id="finance-applications">
+          <span id="qvf-section" class="anchor-alias" aria-hidden="true"> </span>
+          <div class="container">
+            <div class="usecase-feature">
+              <div class="usecase-intro">
+                <p class="eyebrow">06 / Quantum Finance</p>
+                <h2>Quantum Virtual Finance</h2>
+                <p>
+                  Explore financial markets as evolving systems. Quantum Virtual Finance
+                  investigates quantum representations of market state, regime transitions,
+                  portfolio constraints, and cross-asset relationships.
+                </p>
+                <span class="tag">
+                  <span class="dot" aria-hidden="true"> </span>Research in development</span
+                >
+              </div>
+              <figure class="usecase-image">
+                <img
+                  src="images/quantum/quantum-finance.jpg?v=28f72aff420f"
+                  alt="Orange wireframe market landscape with linked paths across its peaks and troughs"
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>CONCEPTUAL RESEARCH ARTWORK / NOT A MODEL RESULT</figcaption>
+              </figure>
+            </div>
+            <div class="usecase-grid">
+              <article class="usecase-card" id="finance-case-1">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-market-regimes.jpg?v=e165d0a8d54a"
+                    data-preview-title="Market regimes &amp; risk"
+                    aria-label="Enlarge representative illustration: Market regimes &amp; risk"
+                  >
+                    <img
+                      src="images/quantum/usecase-market-regimes.jpg?v=e165d0a8d54a"
+                      alt="Conceptual financial charts showing market price regimes, a volatility spike, and a rolling correlation heatmap"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual risk analysis</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>01 / RESEARCH APPLICATION</span>
+                  <span class="dot" aria-hidden="true"> </span>
+                </div>
+                <h3>Market regimes & risk</h3>
+                <p>
+                  Investigate changing regimes, volatility, tail events, and systemic exposure using
+                  historical or synthetic market scenarios.
+                </p>
+                <p class="usecase-focus">Regime detection · Tail behavior · Stress tests</p>
+                <details class="scenario-details">
+                  <summary>Explore the question</summary>
+                  <h4>Research inputs</h4>
+                  <p>Historical market windows, asset returns, and scenario definitions.</p>
+                  <h4>What we would evaluate</h4>
+                  <p>
+                    Regime labels, risk estimates, and uncertainty compared with classical
+                    baselines.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Finance&amp;case=finance-case-1"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="finance-case-2">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-portfolio.jpg?v=b28940d14efa"
+                    data-preview-title="Portfolio optimization"
+                    aria-label="Enlarge representative illustration: Portfolio optimization"
+                  >
+                    <img
+                      src="images/quantum/usecase-portfolio.jpg?v=b28940d14efa"
+                      alt="Conceptual risk–return efficient frontier with feasible portfolios and contrasting asset allocation weights"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual allocation research</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>02 / RESEARCH APPLICATION</span>
+                  <span class="dot" aria-hidden="true"> </span>
+                </div>
+                <h3>Portfolio optimization</h3>
+                <p>
+                  Compare quantum and classical approaches to asset allocation under explicit
+                  constraints and risk assumptions.
+                </p>
+                <p class="usecase-focus">Allocation · Constraints · Correlations</p>
+                <details class="scenario-details">
+                  <summary>Explore the question</summary>
+                  <h4>Research inputs</h4>
+                  <p>
+                    Asset universe, return assumptions, covariance estimates, and allocation
+                    constraints.
+                  </p>
+                  <h4>What we would evaluate</h4>
+                  <p>
+                    Feasibility, risk–return trade-offs, and compute cost across matched methods.
+                  </p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Finance&amp;case=finance-case-2"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="usecase-card" id="finance-case-3">
+                <figure class="usecase-card-art">
+                  <a
+                    class="usecase-art-link"
+                    href="images/quantum/usecase-strategy-evaluation.jpg?v=f2efaa9aab9e"
+                    data-preview-title="Strategy evaluation"
+                    aria-label="Enlarge representative illustration: Strategy evaluation"
+                  >
+                    <img
+                      src="images/quantum/usecase-strategy-evaluation.jpg?v=f2efaa9aab9e"
+                      alt="Conceptual strategy backtest comparing model curves, a benchmark, a held-out period, and drawdowns"
+                      loading="lazy"
+                      decoding="async"
+                      width="1536"
+                      height="1024"
+                    />
+                    <span class="art-enlarge" aria-hidden="true">↗</span>
+                  </a>
+                  <figcaption>Conceptual backtest illustration</figcaption>
+                </figure>
+                <div class="usecase-index">
+                  <span>03 / RESEARCH APPLICATION</span>
+                  <span class="dot" aria-hidden="true"> </span>
+                </div>
+                <h3>Strategy evaluation</h3>
+                <p>
+                  Study feature representations, correlation changes, and strategy behavior through
+                  reproducible backtesting.
+                </p>
+                <p class="usecase-focus">Backtesting · Features · Analytics</p>
+                <details class="scenario-details">
+                  <summary>Explore the question</summary>
+                  <h4>Research inputs</h4>
+                  <p>
+                    Time-ordered datasets, strategy rules, cost assumptions, and held-out periods.
+                  </p>
+                  <h4>What we would evaluate</h4>
+                  <p>Out-of-sample behavior, drawdowns, and sensitivity to modeling choices.</p>
+                </details>
+                <a
+                  class="text-link"
+                  href="contact.html?intent=Research&amp;domain=Quantum+Virtual+Finance&amp;case=finance-case-3"
+                  >Discuss this research<span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </article>
+            </div>
+            <details class="component-details topic-details">
+              <summary>More finance research directions <span aria-hidden="true">+</span></summary>
+              <div class="component-body">
+                <ul>
+                  <li>Market regime detection: bull, bear, crisis, and recovery</li>
+                  <li>Tail-risk and rare-event scenario analysis</li>
+                  <li>Portfolio optimization under high volatility</li>
+                  <li>Systemic risk across multi-asset portfolios</li>
+                  <li>Alpha-signal research using historical datasets</li>
+                  <li>Cross-asset correlation breakdown studies</li>
+                  <li>Quantum–classical strategy backtesting</li>
+                  <li>Research dashboards for risk and market-state analysis</li>
+                </ul>
+              </div>
+            </details>
+            <div class="usecase-section-footer">
+              <p>
+                Research scope, data access, assumptions, and validation requirements are defined
+                with each collaborator.
+              </p>
+              <a class="text-link" href="research.html#agentic-finance"
+                >Explore the Quantum Finance Agentome <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="platform.html#finance"
+                >Quantum Virtual Finance platform <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
       <section class="cta-section">
         <div class="container cta-inner">
           <div>
-            <p class="eyebrow">Collaborate with Mindverse</p>
-            <h2>Bring a dataset.<br />Define a comparison.</h2>
+            <p class="eyebrow">Work with Mindverse</p>
+            <h2>A complex system.<br />A focused research question.</h2>
             <p>
-              Describe your recordings, study question, and current analysis baseline. We can
-              discuss a scoped comparison and the evidence it would need.
+              Tell us what you want to model, which inputs you have, and what a useful comparison
+              would look like.
             </p>
           </div>
           <a class="button" href="contact.html"
-            >Start a conversation<span class="arrow" aria-hidden="true">↗</span>
-          </a>
+            >Start a conversation<span class="arrow" aria-hidden="true">↗</span></a
+          >
         </div>
       </section>
+      <dialog
+        class="image-preview"
+        id="usecase-image-preview"
+        aria-labelledby="image-preview-title"
+        aria-describedby="image-preview-caption"
+      >
+        <div class="image-preview-header">
+          <h2 id="image-preview-title">Research application illustration</h2>
+          <button type="button" class="image-preview-close" aria-label="Close image preview">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="image-preview-media" id="image-preview-media"></div>
+        <p id="image-preview-caption">
+          AI-generated representative illustration. This artwork introduces the research application
+          and does not show a measured or simulated result.
+        </p>
+      </dialog>
     </main>
-    <dialog
-      class="image-preview"
-      id="usecase-image-preview"
-      aria-labelledby="image-preview-title"
-      aria-describedby="image-preview-caption"
-    >
-      <div class="image-preview-header">
-        <h2 id="image-preview-title">BCI research illustration</h2>
-        <button type="button" class="image-preview-close" aria-label="Close image preview">
-          Close <span aria-hidden="true">×</span>
-        </button>
-      </div>
-      <div class="image-preview-media" id="image-preview-media"></div>
-      <p id="image-preview-caption">
-        Conceptual scientific illustrations with synthetic signals, task labels, sleep stages, model
-        states, and trajectories. These are not participant recordings, validated classifications,
-        confidence intervals, or measured application benefits.
-      </p>
-    </dialog>
     <footer class="site-footer">
       <div class="container">
         <section class="newsletter" aria-labelledby="newsletter-title">
           <div>
             <p class="eyebrow">Research updates</p>
-            <h2 id="newsletter-title">Follow the work.</h2>
-            <p>Occasional updates on research and publications.</p>
+            <h2 id="newsletter-title">Follow the research.</h2>
+            <p>Occasional updates on research, publications, and workshops.</p>
           </div>
-          <form id="footer-subscribe-form">
+          <form id="footer-subscribe-form" aria-label="Research newsletter signup">
             <fieldset disabled>
-              <legend class="sr-only">Research newsletter signup</legend>
-              <label for="newsletter-email">Email address</label>
-              <div class="newsletter-fields">
+              <legend class="visually-hidden">Research newsletter signup</legend>
+              <label for="subscribe-email">Email address</label>
+              <div class="newsletter-input">
                 <input
-                  id="newsletter-email"
+                  id="subscribe-email"
                   name="email"
                   type="email"
                   autocomplete="email"
+                  maxlength="180"
                   placeholder="you@example.com"
                   required
-                  maxlength="180"
-                />
-                <button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
+                /><button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
               </div>
             </fieldset>
             <p id="subscribe-message" class="form-help" role="status" aria-live="polite"></p>
-            <noscript>
-              <p class="form-help">Enable JavaScript to subscribe.</p>
-            </noscript>
+            <noscript><p class="form-help">Please enable JavaScript to subscribe.</p></noscript>
           </form>
         </section>
         <div class="footer-main">
           <div class="footer-brand">
-            <a class="brand" href="index.html" aria-label="Mindverse Computing home">
-              <img src="images/brand-mark.png?v=42b4e7ed02aa" width="39" height="39" alt="" />
-              <span class="brand-name">Mindverse Computing</span>
-            </a>
+            <a class="brand" href="index.html" aria-label="Mindverse Computing home"
+              ><img src="images/brand-mark.png?v=42b4e7ed02aa" alt="" width="39" height="39" /><span
+                class="brand-name"
+                >Mindverse Computing</span
+              ></a
+            >
             <p>
-              Agentome combines structure-preserving Large Physics Models with continual
-              personalization, backend orchestration, and frontend guidance for learning,
-              restoration, and research.
+              Physics AI for complex systems. Hybrid models, scientific insight, and new
+              computational possibilities.
             </p>
           </div>
           <div class="footer-column">
-            <h2>The platform</h2>
-            <a href="platform.html">How it works</a>
-            <a href="platform.html#stack">The four layers</a>
-            <a href="platform.html#agents">Backend & frontend agents</a>
-            <a href="services.html#evidence">Research evidence</a>
+            <h2>Physics AI</h2>
+            <a href="platform.html#fluid-dynamics">Fluid Dynamics</a
+            ><a href="platform.html#plasma-dynamics">Plasma Dynamics</a>
           </div>
           <div class="footer-column">
-            <h2>Research directions</h2>
-            <a href="services.html#superlearning">Superlearning</a>
-            <a href="services.html#restoration">Restoration & Creative Wellbeing</a>
-            <a href="services.html#clinical">Mental Health & Neurological Research</a>
+            <h2>Quantum AI</h2>
+            <a href="platform.html#quantum-matter">Quantum Matter</a
+            ><a href="platform.html#omics">Quantum Virtual Omics</a
+            ><a href="platform.html#mind">Quantum Virtual Mind (BCI)</a>
           </div>
           <div class="footer-column">
-            <h2>Company</h2>
-            <a href="market.html">Market</a>
-            <a href="investors.html">Investors</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html?subject=Ask+for+the+drafts#contact-form">Request drafts</a>
-            <a class="contact-inquiry-link" href="contact.html#contact-form">Send an inquiry ↗</a>
+            <h2>Quantum Finance</h2>
+            <a href="platform.html#finance">Quantum Virtual Finance</a>
+          </div>
+          <div class="footer-column">
+            <h2>Explore</h2>
+            <a href="platform.html">Platform</a><a href="services.html">Applications</a
+            ><a href="research.html">Research & methods</a
+            ><a href="planning.html">Research roadmap</a
+            ><a href="workshops.html">Workshops & learning</a
+            ><a href="invest.html">Company & vision</a><a href="contact.html">Contact</a>
           </div>
         </div>
-        <p class="footer-notice">
-          Model research is ongoing. Continual personalization and integrated Agentome workflows are
-          in development; application programmes are proposals. Illustrations are synthetic. This
-          site does not offer diagnosis or treatment.
-        </p>
         <div class="footer-bottom">
           <p>© <span data-year>2026</span> Mindverse Computing. All rights reserved.</p>
           <p>Lynnwood, Washington, USA</p>

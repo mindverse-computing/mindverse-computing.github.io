@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.mindversecomputing.com/contact.html</loc></url>
+  <url><loc>https://www.mindversecomputing.com/demo.html</loc></url>
   <url><loc>https://www.mindversecomputing.com/</loc></url>
-  <url><loc>https://www.mindversecomputing.com/investors.html</loc></url>
+  <url><loc>https://www.mindversecomputing.com/invest.html</loc></url>
   <url><loc>https://www.mindversecomputing.com/market.html</loc></url>
+  <url><loc>https://www.mindversecomputing.com/planning.html</loc></url>
   <url><loc>https://www.mindversecomputing.com/platform.html</loc></url>
+  <url><loc>https://www.mindversecomputing.com/research.html</loc></url>
   <url><loc>https://www.mindversecomputing.com/services.html</loc></url>
+  <url><loc>https://www.mindversecomputing.com/workshops.html</loc></url>
 </urlset>
