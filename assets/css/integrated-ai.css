@@ -4494,3 +4494,18 @@ body .page-hero .lead:last-child{margin-bottom:0}
 .usecase-card .usecase-focus{min-height:0;margin-top:4px;padding-top:10px;margin-bottom:12px}
 .usecase-section.mind .usecase-card > p{font-size:14px;line-height:1.65}
 .usecase-section.mind .usecase-card-art figcaption{font-size:10px;letter-spacing:normal}
+
+/* Product-first subject panels with compact, contextual learning/library links. */
+.domain-grid.integrated-domain-grid .domain-card{grid-template-areas:"image number" "image title" "image summary" "labels labels" "product product" "related related"}
+.subject-product-link{grid-area:product;margin-top:4px}
+.product-scope-link{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--category-accent,var(--text));text-decoration:none;padding:5px 0}
+.subject-site-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px}
+.context-site-link{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13px;line-height:1.4;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding:3px 0}
+.context-site-link:hover,.product-scope-link:hover{color:var(--category-accent,var(--text));border-bottom-color:currentColor}
+.context-site-link:focus-visible,.product-scope-link:focus-visible{outline:2px solid var(--category-accent,var(--text));outline-offset:4px}
+.domain-card>.subject-site-links{grid-area:related;margin-top:0}
+.domain-category-group>.subject-site-links{margin:-8px 0 18px}
+.page-category-heading>.subject-site-links{margin:8px 0 0}
+.domain-detail .feature-copy>.subject-site-links{margin-top:18px}
+.planned-physics-section .subject-site-links,.planned-finance-section .subject-site-links{margin-top:12px}
+@media(max-width:520px){.subject-site-links{column-gap:14px}.context-site-link{font-size:12px;min-height:36px}}
