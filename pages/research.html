@@ -94,7 +94,7 @@
     <link rel="icon" href="../assets/images/favicon-32.png?v=22af50e72d9c" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="../assets/css/integrated-ai.css?v=4a328ab92fb7" />
+    <link rel="stylesheet" href="../assets/css/integrated-ai.css?v=b16c43221271" />
     <link rel="stylesheet" href="../assets/css/agentome.css?v=8de804a5f3e4" />
     <script type="application/ld+json">
       {
@@ -129,7 +129,7 @@
     <script defer src="../assets/js/integrated-ai.js?v=d9d837f610ba"></script>
     <script defer src="../assets/js/agentome-diagram.js?v=ffebcf0f8883"></script>
   </head>
-  <body>
+  <body class="research-page">
     <!-- Google Tag Manager fallback retained from the previous website. -->
     <noscript>
       <iframe
@@ -170,13 +170,13 @@
           </div>
         </div>
       </section>
-      <section class="section section-border research-compact" id="hybrid-modeling"><span id="approach"></span><div class="container"><h2>Models, surrogates and agentic workflows</h2><p>These architectures are research proposals. Large Physics Model (LPM) names the proposed subject-specific model layer, connected through SDKs, pipelines and agentic backend and frontend interfaces. Classical simulation and physical references define the problem; physics-informed models and learned surrogates approximate selected quantities. Quantum components are evaluated against matched classical methods.</p><p class="note">Select a diagram node to inspect its role. Detailed study walkthroughs are expandable below each architecture.</p><p class="research-references">Framework references: <a href="https://developer.nvidia.com/physicsnemo" target="_blank" rel="noopener noreferrer">NVIDIA PhysicsNeMo</a> · <a href="https://developer.nvidia.com/cuda-q" target="_blank" rel="noopener noreferrer">NVIDIA CUDA-Q</a></p></div></section>
+      <section class="section section-border research-compact" id="hybrid-modeling"><span id="approach"></span><div class="container"><h2>Models, surrogates and agentic workflows</h2><p>These architectures are research proposals. Large Physics Model (LPM) names the proposed subject-specific model layer, connected through SDKs, pipelines and agentic backend and frontend interfaces. Classical simulation and physical references define the problem; physics-informed models and learned surrogates approximate selected quantities. Quantum components are evaluated against matched classical methods.</p><p class="note">Select a diagram node to inspect its role. Selected architectures include expandable study walkthroughs.</p><p class="research-references">Framework references: <a href="https://developer.nvidia.com/physicsnemo" target="_blank" rel="noopener noreferrer">NVIDIA PhysicsNeMo</a> · <a href="https://developer.nvidia.com/cuda-q" target="_blank" rel="noopener noreferrer">NVIDIA CUDA-Q</a></p></div></section>
       <section class="section section-border" id="agentic-fluid" aria-labelledby="agentic-fluid-title" data-category-theme="physics">
         <div class="container">
           <div class="section-header">
             <div>
               
-              <h2 id="agentic-fluid-title">Fluid Agentome</h2>
+              <h2 id="agentic-fluid-title">Fluid Dynamics Agentome</h2><div class="research-subject-links" data-research-subject="fluid" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#fluid" aria-label="Explore Fluid Dynamics course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/fluid.html" aria-label="Explore Fluid Dynamics models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
           <details class="agentome-fallback" id="fluid-agents">
@@ -315,7 +315,7 @@
           </figure>
           <div class="agentome-core-copy" id="fluid-core">
             <h3>Fluid LPM core</h3>
-            <p>The proposed Large Physics Model (LPM) for Fluid Dynamics would provide the subject model layer for physics-informed neural networks, neural operators and fluid dynamics surrogates. Connect flow data and reference simulations with surrogate training, inference and evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop reusable flow representations and fluid dynamics surrogates, evaluated against analytical or numerical references.</p>
+            <p>The proposed Fluid LPM would connect flow data and reference simulations with PINNs, neural operators and fluid dynamics surrogates. Reusable flow representations would support training, inference and evaluation against analytical or numerical references, with geometry, forcing and resolution recorded for each comparison.</p>
             
           </div>
           <details class="agentome-study research-study" aria-labelledby="fluid-study-title">
@@ -346,7 +346,7 @@
           <div class="section-header">
             <div>
               
-              <h2 id="agentic-plasma-title">Plasma Agentome</h2>
+              <h2 id="agentic-plasma-title">Plasma Dynamics Agentome</h2><div class="research-subject-links" data-research-subject="plasma" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#plasma" aria-label="Explore Plasma Dynamics course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/plasma.html" aria-label="Explore Plasma Dynamics models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
           <details class="agentome-fallback" id="plasma-agents">
@@ -485,7 +485,7 @@
           </figure>
           <div class="agentome-core-copy" id="plasma-core">
             <h3>Plasma LPM core</h3>
-            <p>The proposed Large Physics Model (LPM) for Plasma Dynamics would provide the subject model layer for physics-informed neural networks, kinetic and fluid models, and plasma dynamics surrogates. Connect diagnostic data and kinetic or fluid simulations with surrogate fitting, field reconstruction and evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop plasma dynamics surrogates for reduced evolution, energy exchange and field prediction within specified plasma regimes.</p>
+            <p>The proposed Plasma LPM would connect diagnostic data with kinetic and fluid simulations, reduced evolution models and field surrogates. Comparisons would retain the plasma regime, normalization and observation operators, with separate checks for energy exchange, field constraints and held-out prediction.</p>
             
           </div>
           <details class="agentome-study research-study" aria-labelledby="plasma-study-title">
@@ -510,7 +510,7 @@
           </details>
           
         </div>
-      </section><section id="thermodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Thermal Physics</h2><span class="planned-badge">Planned</span></div><p>Thermodynamic states, energy balances, equations of state and thermal-process surrogates.</p></div></section><section id="electrodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Electrodynamics</h2><span class="planned-badge">Planned</span></div><p>Maxwell equations, electromagnetic fields, wave propagation and field-response surrogates.</p></div></section>
+      </section><section id="thermodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Thermal Physics</h2><span class="planned-badge">Planned</span></div><p>Thermodynamic states, energy balances, equations of state and thermal-process surrogates.</p><div class="research-subject-links" data-research-subject="thermodynamics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#thermal" aria-label="View planned Thermal Physics course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/thermal.html" aria-label="View planned Thermal Physics model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section><section id="electrodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Electrodynamics</h2><span class="planned-badge">Planned</span></div><p>Maxwell equations, electromagnetic fields, wave propagation and field-response surrogates.</p><div class="research-subject-links" data-research-subject="electrodynamics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#electrodynamics" aria-label="View planned Electrodynamics course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/electrodynamics.html" aria-label="View planned Electrodynamics model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section>
       <section class="section architecture-section" id="quantum-architecture">
         <div class="container architecture-grid">
           <div class="architecture-intro">
@@ -600,7 +600,7 @@
           </div>
         </div>
       </section>
-      <section class="section section-border" id="quantum-chemistry" data-category-theme="quantum"><div class="container"><h2>Quantum Chemistry</h2><p>Electronic-structure references, qubit representations and learned molecular surrogates. Define the basis, geometry, charge and target before comparing an energy estimate.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>Molecular geometry, orbital basis, charge/spin, active space, Hamiltonian and the target observable.</p></div><div><h3>Evaluation and limits</h3><p>Compare energies, forces or observables with a matched reference in the same basis and active space. Account for state preparation, optimization, sampling and model error.</p></div></div>
+      <section class="section section-border" id="quantum-chemistry" data-category-theme="quantum"><div class="container"><h2>Quantum Chemistry Agentome</h2><div class="research-subject-links" data-research-subject="chemistry" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-chemistry" aria-label="Explore Quantum Chemistry course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/chemistry.html" aria-label="Explore Quantum Chemistry models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div><p>Electronic-structure references, qubit representations and learned molecular surrogates. Define the basis, geometry, charge and target before comparing an energy estimate.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>Molecular geometry, orbital basis, charge/spin, active space, Hamiltonian and the target observable.</p></div><div><h3>Evaluation and limits</h3><p>Compare energies, forces or observables with a matched reference in the same basis and active space. Account for state preparation, optimization, sampling and model error.</p></div></div>
 <details class="agentome-fallback" id="chemistry-agents">
             <summary>Explore Quantum Chemistry Agentome roles</summary>
             <div class="agentome-role-groups">
@@ -695,7 +695,7 @@
           </figure>
           <div class="agentome-core-copy" id="chemistry-core">
             <h3>Chemistry LPM core</h3>
-<p>The proposed Large Physics Model (LPM) for Quantum Chemistry would provide the subject model layer for electronic-structure calculations, molecular representations and chemistry surrogates. Connect molecular inputs, classical electronic-structure references and quantum calculations with surrogate training and evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop molecular representations and chemistry surrogates with declared basis sets, active spaces and target observables.</p>
+<p>The proposed Chemistry LPM would connect molecular inputs, electronic-structure references and quantum calculations with learned representations and chemistry surrogates. Each comparison would specify geometry, basis, charge, spin, active space and target observables, distinguishing solver error from the approximation defining the molecular problem.</p>
           </div>
           
 </div></section><section class="section section-border" id="agentic-matter" aria-labelledby="agentic-matter-title" data-category-theme="quantum">
@@ -703,7 +703,7 @@
           <div class="section-header">
             <div>
               
-              <h2 id="agentic-matter-title">Agentome for Quantum Matter research</h2>
+              <h2 id="agentic-matter-title">Quantum Matter Agentome</h2><div class="research-subject-links" data-research-subject="matter" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-matter" aria-label="Explore Quantum Matter course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/matter.html" aria-label="Explore Quantum Matter models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
           <details class="agentome-fallback" id="matter-agents">
@@ -842,18 +842,18 @@
           </figure>
           <div class="agentome-core-copy" id="matter-core">
             <h3>Matter LPM core</h3>
-            <p>The proposed Large Physics Model (LPM) for Quantum Matter would provide the subject model layer for many-body simulation, quantum-state representations and matter surrogates. Connect lattice Hamiltonians, many-body references and quantum simulations with surrogate fitting and observable evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop quantum-state representations and matter surrogates for collective phases, correlations and dynamics, with controlled reference calculations.</p>
+            <p>The proposed Matter LPM would connect lattice Hamiltonians, many-body references and quantum simulations with state representations and observable surrogates. Studies would examine phases, correlations or dynamics through controlled finite-system references, with symmetry, truncation and finite-size assumptions recorded.</p>
           </div>
           <details class="agentome-study research-study"><summary id="matter-study-title">Following a correlated electron pair</summary><ol><li><strong>Fix the model.</strong> Specify hopping, on-site repulsion, particle number and boundary conditions for a Hubbard dimer.</li><li><strong>Estimate the dynamics.</strong> Evolve a prepared two-electron state with the candidate solver and measure double occupancy over time.</li><li><strong>Check the reference.</strong> Compare exact evolution in the same sector, vary the time step and record uncertainty and symmetry checks.</li></ol></details>
           
         </div>
-      </section><section class="section section-border planned-subject-section" id="agentic-fields" data-category-theme="quantum" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Quantum Fields</h2><span class="planned-badge">Planned</span></div><p>Computational quantum field theory, lattice gauge theory and lattice QCD. Research details will be added as this subject develops.</p></div></section>
+      </section><section class="section section-border planned-subject-section" id="agentic-fields" data-category-theme="quantum" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Quantum Fields</h2><span class="planned-badge">Planned</span></div><p>Computational quantum field theory, lattice gauge theory and lattice QCD. Research details will be added as this subject develops.</p><div class="research-subject-links" data-research-subject="quantum-fields" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-fields" aria-label="View planned Quantum Fields course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/quantum-field.html" aria-label="View planned Quantum Fields model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section>
       <section class="section section-border" id="agentic-omics" aria-labelledby="agentic-omics-title" data-category-theme="bio">
         <div class="container">
           <div class="section-header">
             <div>
               
-              <h2 id="agentic-omics-title">Agentome for Omics research</h2>
+              <h2 id="agentic-omics-title">Multi-Omics Integration Agentome</h2><div class="research-subject-links" data-research-subject="omics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/bio-neuro-ai.html#omics" aria-label="Explore Multi-Omics Integration course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/omics.html" aria-label="Explore Multi-Omics Integration models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
           <details class="agentome-fallback" id="omics-agents">
@@ -991,7 +991,7 @@
           </figure>
           <div class="agentome-core-copy" id="omics-core">
             <h3>Omics LPM core</h3>
-            <p>The proposed Large Physics Model (LPM) for Multi-Omics Integration would provide the subject model layer for multi-omics data integration, cellular-state representations and subject-specific surrogates. Connect assay data, reference atlases and donor metadata with integration, surrogate training and held-out evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop cellular-state representations and multi-omics surrogates, with explicit assay, population and donor-level evaluation boundaries.</p>
+            <p>The proposed Omics LPM would connect molecular assays, reference atlases and donor metadata with multi-omics integration and cellular-state surrogates. Evaluation would preserve assay, population and donor boundaries, separating representation quality, response prediction and independent biological evidence.</p>
             
           </div>
           <details class="agentome-study research-study">
@@ -1028,7 +1028,7 @@
           <div class="section-header">
             <div>
               
-              <h2 id="agentic-bci-title">Agentome for BCI research</h2>
+              <h2 id="agentic-bci-title">Brain Computer Interface Agentome</h2><div class="research-subject-links" data-research-subject="mind" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/bio-neuro-ai.html#bci" aria-label="Explore Brain Computer Interface course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/bci.html" aria-label="Explore Brain Computer Interface models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
           <details class="agentome-fallback" id="agents">
@@ -1165,7 +1165,7 @@
           </figure>
           <div class="agentome-core-copy" id="core">
             <h3>BCI LPM core</h3>
-            <p>The proposed Large Physics Model (LPM) for Brain Computer Interface would provide the subject model layer for EEG processing, neural decoding and neural dynamics surrogates. Connect EEG preprocessing, signal representations and neural decoding with surrogate fitting and session-level evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop neural dynamics surrogates and decoding models, preserving recording provenance, preprocessing conventions and held-out sessions.</p>
+            <p>The proposed BCI LPM would connect EEG preprocessing, neural signal representations and decoding with neural dynamics surrogates. Comparisons would retain recording provenance, preprocessing and calibration conventions, with independent session or subject tests and a clear distinction between offline prediction and interactive performance.</p>
             
           </div>
           <details class="agentome-study research-study" aria-labelledby="agentome-study-heading">
@@ -1219,7 +1219,7 @@
           <div class="section-header">
             <div>
               
-              <h2 id="agentic-finance-title">Agentome for Econophysics AI research</h2>
+              <h2 id="agentic-finance-title">Econophysics AI Agentome</h2><div class="research-subject-links" data-research-subject="finance" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#market" aria-label="Explore Market Surrogates course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/market.html" aria-label="Explore Market Surrogates models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
           <details class="agentome-fallback" id="finance-agents">
@@ -1358,7 +1358,7 @@
           </figure>
           <div class="agentome-core-copy" id="finance-core">
             <h3>Finance LPM core</h3>
-            <p>The proposed Large Physics Model (LPM) for Market Surrogates would provide the subject model layer for market data preparation, forecasting and market dynamics surrogates. Connect as-of market data, statistical references and scenario models with surrogate fitting and time-ordered evaluation. Proposed backend agents support data preparation, model development and evaluation. Conversational frontend interfaces support researcher communication, result inspection and evidence review. Develop market-state and scenario surrogates, separating predictive tests, assumed mechanisms and causal claims. The shared Finance LPM core would also organize a Large Physics Model for Futures &amp; Systematic Trading, with separate contract, strategy and evaluation records.</p>
+            <p>The proposed Finance LPM would connect point-in-time market data, statistical references and scenario models with time-ordered surrogate evaluation. Market and futures studies would retain separate targets, contract accounting and research records. Predictive tests, assumed scenario mechanisms and causal claims would remain distinct.</p>
           </div>
           <details class="agentome-study research-study" aria-labelledby="finance-study-title">
             <summary id="finance-study-title">Comparing portfolio solvers on a historical rebalance</summary>
@@ -1381,7 +1381,7 @@
           </details>
           
         </div>
-      </section><section class="section section-border" id="algorithmic-trading" data-category-theme="finance"><div class="container"><h2>Futures &amp; Systematic Trading</h2><p>We’re developing SDKs and pipelines for futures data, strategy research and contract-aware surrogates. The proposed Large Physics Model (LPM) for Futures &amp; Systematic Trading connects subject-specific surrogate models with agentic interfaces for backend development and frontend research communication.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>As-of price/contract histories, session/calendar rules, split boundaries, multipliers, costs and position constraints.</p></div><div><h3>Evaluation and limits</h3><p>Use time-ordered held-out periods and training-only transformations. Reconcile contract P&amp;L, roll treatment and costs; synthetic results do not establish live trading performance.</p></div></div></div></section><section id="quantum-finance" class="section section-border planned-finance-section" data-category-theme="finance" data-status="planned"><div class="container"><div class="feature-grid"><div class="feature-visual"><img src="../assets/images/subjects/quantum-finance-v2.png?v=fbb978523133" alt="Luminous amber quantum circuit flowing into a probability ribbon and financial surface" loading="lazy" width="256" height="256" /></div><div class="feature-copy"><h2>Quantum Finance</h2><span class="planned-badge">Planned</span><p>Quantum and hybrid approaches to financial modeling, with classical benchmarks and explicit resource accounting.</p><p>This subject is planned. Detailed models and research results will be added as the work develops.</p></div></div></div></section>
+      </section><section class="section section-border" id="algorithmic-trading" data-category-theme="finance"><div class="container"><h2>Futures &amp; Systematic Trading</h2><div class="research-subject-links" data-research-subject="trading" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#futures" aria-label="Explore Futures &amp; Systematic Trading course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/futures.html" aria-label="Explore Futures &amp; Systematic Trading models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div><p>We’re developing SDKs and pipelines for futures data, strategy research and contract-aware surrogates. The proposed Large Physics Model (LPM) for Futures &amp; Systematic Trading connects subject-specific surrogate models with agentic interfaces for backend development and frontend research communication.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>As-of price/contract histories, session/calendar rules, split boundaries, multipliers, costs and position constraints.</p></div><div><h3>Evaluation and limits</h3><p>Use time-ordered held-out periods and training-only transformations. Reconcile contract P&amp;L, roll treatment and costs; synthetic results do not establish live trading performance.</p></div></div></div></section><section id="quantum-finance" class="section section-border planned-finance-section" data-category-theme="finance" data-status="planned"><div class="container"><div class="feature-grid"><div class="feature-visual"><img src="../assets/images/subjects/quantum-finance-v2.png?v=fbb978523133" alt="Luminous amber quantum circuit flowing into a probability ribbon and financial surface" loading="lazy" width="256" height="256" /></div><div class="feature-copy"><h2>Quantum Finance</h2><span class="planned-badge">Planned</span><p>Quantum and hybrid approaches to financial modeling, with classical benchmarks and explicit resource accounting.</p><p>This subject is planned. Detailed models and research results will be added as the work develops.</p></div></div><div class="research-subject-links" data-research-subject="quantum-finance" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#quantum-finance" aria-label="View planned Quantum Finance course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/quantum-finance.html" aria-label="View planned Quantum Finance model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section>
       <section class="section architecture-section section-border" id="physics-architecture">
         <div class="container architecture-grid">
           <div class="architecture-intro">
@@ -1592,7 +1592,7 @@
             <noscript><p class="form-help">Please enable JavaScript to subscribe.</p></noscript>
           </form>
         </section>
-        <div class="footer-main">
+        <section class="footer-applications" id="footer-applications" aria-labelledby="footer-applications-title"><div class="footer-applications-heading"><h2 id="footer-applications-title">Applications</h2><a href="services.html">Explore applications <span aria-hidden="true">↗</span></a></div><nav class="footer-applications-grid" aria-label="Applications by research category"><section class="footer-application-category" data-category-theme="physics"><h3 class="footer-category-title">Physics AI</h3><ul><li><a href="services.html#fluid-dynamics">Fluid Dynamics</a></li><li><a href="services.html#plasma-dynamics">Plasma Dynamics</a></li><li><a href="services.html#thermodynamics">Thermal Physics<span class="planned-badge">Planned</span></a></li><li><a href="services.html#electrodynamics">Electrodynamics<span class="planned-badge">Planned</span></a></li></ul></section><section class="footer-application-category" data-category-theme="quantum"><h3 class="footer-category-title">Quantum AI</h3><ul><li><a href="services.html#quantum-chemistry-applications">Quantum Chemistry</a></li><li><a href="services.html#quantum-matter">Quantum Matter</a></li><li><a href="services.html#quantum-fields-applications">Quantum Fields<span class="planned-badge">Planned</span></a></li></ul></section><section class="footer-application-category" data-category-theme="bio"><h3 class="footer-category-title">Bio &amp; Neuro AI</h3><ul><li><a href="services.html#omics-applications">Multi-Omics Integration</a></li><li><a href="services.html#mind-applications">Brain Computer Interface</a></li></ul></section><section class="footer-application-category" data-category-theme="finance"><h3 class="footer-category-title">Econophysics AI</h3><ul><li><a href="services.html#finance-applications">Market Surrogates</a></li><li><a href="services.html#algorithmic-trading-applications">Futures &amp; Systematic Trading</a></li><li><a href="services.html#quantum-finance-applications">Quantum Finance<span class="planned-badge">Planned</span></a></li></ul></section></nav></section><div class="footer-main">
           <div class="footer-brand">
             <a class="brand" href="../index.html" aria-label="Mindverse Computing home"
               ><img src="../assets/images/brand-mark.png?v=42b4e7ed02aa" alt="" width="39" height="39" /><span

@@ -4509,3 +4509,47 @@ body .page-hero .lead:last-child{margin-bottom:0}
 .domain-detail .feature-copy>.subject-site-links{margin-top:18px}
 .planned-physics-section .subject-site-links,.planned-finance-section .subject-site-links{margin-top:12px}
 @media(max-width:520px){.subject-site-links{column-gap:14px}.context-site-link{font-size:12px;min-height:36px}}
+
+/* Four category columns provide a compact application directory in every footer. */
+.footer-applications{padding:0 0 30px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.footer-applications-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.footer-applications-heading h2{font-size:22px;line-height:1.3;margin:0}
+.footer-applications-heading>a{font-size:13px;color:var(--muted);text-decoration:none}
+.footer-applications-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.footer-category-title{font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--category-accent,var(--text));margin:0 0 12px;line-height:1.5}
+.footer-application-category ul{list-style:none;margin:0;padding:0}
+.footer-application-category li{margin:0}
+.footer-application-category a{display:block;width:fit-content;max-width:100%;padding:7px 0;font-size:13px;line-height:1.55;color:var(--muted);text-decoration:none;overflow-wrap:normal}
+.footer-application-category .planned-badge{margin-left:6px;white-space:nowrap;font-size:9px;vertical-align:baseline}
+.footer-application-category a:hover,.footer-applications-heading>a:hover{color:var(--category-accent,var(--text))}
+.footer-applications a:focus-visible{outline:2px solid var(--category-accent,var(--text));outline-offset:3px}
+@media(max-width:850px){.footer-applications-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}}
+@media(max-width:480px){.footer-applications-heading{align-items:flex-start;margin-bottom:20px}.footer-applications-heading h2{font-size:20px}.footer-applications-heading>a{font-size:12px}.footer-applications-grid{gap:22px 18px}.footer-category-title{font-size:10px}.footer-application-category a{font-size:12px}}
+@media(max-width:340px){.footer-applications-grid{grid-template-columns:minmax(0,1fr)}}
+.site-footer .footer-brand{display:flex;align-items:center;justify-content:space-between;gap:30px;max-width:none;width:100%}
+.site-footer .footer-brand .brand{flex-shrink:0}
+.site-footer .footer-brand p{max-width:58ch;margin:0;font-size:12px;line-height:1.7}
+@media(max-width:700px){.site-footer .footer-brand{align-items:flex-start;flex-direction:column;gap:14px}.site-footer .footer-brand p{max-width:44ch}}
+
+/* Keep the three product destinations compact within each subject card. */
+.domain-card>.subject-product-link{display:flex;align-items:center;flex-wrap:wrap;gap:3px 20px}
+.domain-card>.subject-product-link .product-scope-link{white-space:nowrap;font-size:13px;gap:6px}
+@media(max-width:520px){.domain-card>.subject-product-link{column-gap:15px}.domain-card>.subject-product-link .product-scope-link{font-size:12px;min-height:34px}}
+
+/* Subject-level context follows the application introduction, before its use cases. */
+.application-subject-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:18px}
+.application-subject-links a{white-space:nowrap}
+.application-subject-links .product-scope-link{font-size:13px;min-height:32px}
+@media(max-width:520px){.application-subject-links{column-gap:14px;margin-top:14px}.application-subject-links a,.application-subject-links .product-scope-link{font-size:12px;min-height:36px}}
+
+/* Research sections are subordinate to the page title; diagram labels keep their scale. */
+.research-page main>.section h2,.research-page main>.section .section-header h2,.research-page main>.section .architecture-intro h2{font-size:clamp(25px,2.4vw,32px);line-height:1.25;letter-spacing:-.025em;max-width:36ch;margin-bottom:14px}
+.research-page .section-header{margin-bottom:22px}
+.research-page .agentome-core-copy{margin-top:22px}
+.research-page .agentome-core-copy h3{font-size:20px;line-height:1.35;margin-bottom:10px}
+.research-page .agentome-core-copy p{max-width:90ch;font-size:15px;line-height:1.7}
+.research-subject-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:12px 0 18px}
+.research-subject-links a{white-space:nowrap}
+.research-page .planned-subject-heading h2{margin-bottom:0}
+.research-page .planned-physics-section .research-subject-links,.research-page .planned-subject-section .research-subject-links,.research-page .planned-finance-section .research-subject-links{margin-bottom:0}
+@media(max-width:700px){.research-page main>.section h2,.research-page main>.section .section-header h2,.research-page main>.section .architecture-intro h2{font-size:25px}.research-page .section-header{margin-bottom:18px}.research-subject-links{column-gap:14px}.research-subject-links a{min-height:36px}}
