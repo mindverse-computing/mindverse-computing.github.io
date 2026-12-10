@@ -1,0 +1,82 @@
+/* Continuous category cables and a separate, interconnected outer graph. */
+#mindverse-agentome{
+ --font-size-base:13px;--foreground:var(--text);--background:var(--bg);--muted-foreground:var(--muted);--border:var(--line);
+ --viz-series-1:var(--category-physics);--viz-series-2:var(--category-quantum);--viz-series-3:var(--category-bio);--viz-series-4:var(--category-finance);
+ color:var(--text);font:13px/17px system-ui,sans-serif;min-width:0;
+}
+#mindverse-agentome .ma-heading{min-height:22px;margin-bottom:7px}
+#mindverse-agentome .ma-small{font-size:11px;line-height:14px}
+#mindverse-agentome .ma-muted{color:var(--muted)}
+#mindverse-agentome .ma-scene{position:relative;width:100%;min-width:0}
+#mindverse-agentome .ma-diagram{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+#mindverse-agentome .ma-holder{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:136px;text-align:center}
+#mindverse-agentome .ma-holder[data-kind="resource"]{width:76px}
+#mindverse-agentome .ma-holder[data-kind="subject"]{max-width:90px}
+#mindverse-agentome .ma-node{appearance:none;display:block;width:100%;border:0;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--text);font:500 13px/17px system-ui,sans-serif;padding:3px 5px;border-radius:5px;text-align:center;cursor:pointer;transition:color .18s ease,background .18s ease,box-shadow .18s ease}
+#mindverse-agentome .ma-label,#mindverse-agentome .ma-label>span{display:block}
+#mindverse-agentome .ma-scope{color:var(--muted);margin-bottom:2px;font-weight:400}
+#mindverse-agentome .ma-status{margin-top:2px;color:var(--muted);font-weight:400}
+#mindverse-agentome .ma-holder[data-kind="domain"] .ma-node{font-weight:600;color:var(--ma-node-color)}
+#mindverse-agentome .ma-node:is(:hover,.is-connected,[aria-pressed="true"]){color:var(--ma-node-color);background:color-mix(in srgb,var(--ma-node-color) 9%,var(--bg));box-shadow:0 0 12px color-mix(in srgb,var(--ma-node-color) 12%,transparent)}
+#mindverse-agentome .ma-person{position:absolute;transform:translate(-50%,-50%);width:112px;height:112px;text-align:center;font-weight:500}
+#mindverse-agentome .ma-person img{display:block;max-width:none;height:auto;border-radius:0;transition:filter .18s ease}
+#mindverse-agentome .ma-person.is-connected img{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ma-active) 35%,transparent))}
+#mindverse-agentome .ma-person span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap}
+#mindverse-agentome .ma-caption{position:absolute;transform:translate(-50%,-50%);text-align:center;color:var(--muted);pointer-events:none;background:var(--bg);padding:3px 7px;white-space:nowrap}
+#mindverse-agentome .ma-ring{fill:none;stroke:rgba(175,202,223,.56);stroke-width:1.15;stroke-dasharray:1 7;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(139,190,224,.38));opacity:1}
+#mindverse-agentome .ma-bundle-fiber{fill:none;stroke:currentColor;stroke-width:.95;stroke-linecap:round;opacity:.66;transition:opacity .18s ease,stroke-width .18s ease}
+#mindverse-agentome .ma-bundle-halo{fill:none;stroke:currentColor;stroke-width:16;opacity:.055;stroke-linecap:round;transition:opacity .18s ease}
+#mindverse-agentome .ma-graph-link{fill:none;stroke-width:.8;opacity:.2;transition:opacity .18s ease,stroke-width .18s ease}
+#mindverse-agentome .ma-graph-link.is-cross-domain{stroke-width:1.05;opacity:.35}
+#mindverse-agentome.has-active .ma-bundle-fiber:not(.is-active){opacity:.08}
+#mindverse-agentome.has-active .ma-graph-link:not(.is-active){opacity:.07}
+#mindverse-agentome .ma-bundle-fiber.is-active{stroke-width:1.2;opacity:1;filter:drop-shadow(0 0 2px currentColor)}
+#mindverse-agentome .ma-bundle-halo.is-active{opacity:.1}
+#mindverse-agentome .ma-graph-link.is-active{opacity:.9;stroke-width:1.4}
+#mindverse-agentome .ma-waypoint{fill:var(--bg);fill-opacity:.12;stroke:currentColor;stroke-width:1.2;pointer-events:all;cursor:pointer}
+#mindverse-agentome .ma-waypoint.ma-resource,#mindverse-agentome .ma-waypoint.ma-subject{fill:currentColor;fill-opacity:.85;stroke:var(--bg);stroke-width:1.5}
+#mindverse-agentome .ma-waypoint.is-active{fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:1.7;filter:drop-shadow(0 0 4px currentColor)}
+#mindverse-agentome .ma-label-leader{stroke:currentColor;stroke-width:.7;opacity:.35}
+#mindverse-agentome .ma-label-leader.is-active{opacity:.9}
+#mindverse-agentome .ma-footer{margin-top:4px;min-height:28px;color:var(--muted)}
+#mindverse-agentome .ma-path{overflow-wrap:anywhere}
+#mindverse-agentome .ma-path:empty{visibility:hidden}
+#mindverse-agentome .ma-fallback{font-size:14px;line-height:1.7}
+#mindverse-agentome .ma-fallback a{text-decoration:underline}
+#mindverse-agentome .ma-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#mindverse-agentome[data-layout="compact"] .ma-holder{width:44%;max-width:44%}
+#mindverse-agentome[data-layout="compact"] .ma-holder[data-kind="domain"]{width:90%;max-width:90%}
+#mindverse-agentome[data-layout="compact"] .ma-node{overflow-wrap:anywhere;padding:7px 6px}
+#mindverse-agentome[data-layout="compact"] .ma-caption{font-size:11px;white-space:normal;width:100%}
+@media(prefers-reduced-motion:reduce){#mindverse-agentome *{transition:none!important}}
+/* Shared content gutter, narrow copy and an open right edge for the diagram. */
+.hero.integrated-hero.has-agentome{background:var(--bg);display:block;min-height:0;padding:0;overflow:hidden}
+.hero.integrated-hero.has-agentome:after{display:none}
+.hero.integrated-hero.has-agentome>.container{
+ --hero-content-edge:max(var(--gutter),calc((100% - var(--max))/2));
+ display:grid;grid-template-columns:clamp(340px,28vw,420px) minmax(0,1fr);
+ gap:clamp(24px,2vw,40px);align-items:center;
+ width:100%;max-width:none;margin:0;
+ padding:20px clamp(20px,2vw,32px) 24px var(--hero-content-edge);
+}
+.hero.integrated-hero.has-agentome .hero-content{max-width:none;margin:0;padding:0;min-width:0;text-align:left}
+.hero.integrated-hero.has-agentome #hero-title{font-size:clamp(2.1rem,2.8vw,2.625rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 26px}
+.hero.integrated-hero.has-agentome #hero-title>span{font-size:.6em;line-height:1.35;margin-top:12px}
+.hero.integrated-hero.has-agentome .hero-content>.lead{max-width:390px;font-size:16px;line-height:1.75;margin:0;text-align:left}
+.hero.integrated-hero.has-agentome .mindverse-hero-diagram{margin:0;width:100%;max-width:760px;min-width:0;justify-self:center}
+@media(min-width:1280px){
+ .hero.integrated-hero.has-agentome .hero-content{align-self:start;padding-top:56px}
+}
+@media(max-width:1279px){
+ .hero.integrated-hero.has-agentome>.container{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px var(--hero-content-edge)}
+ .hero.integrated-hero.has-agentome .hero-content{max-width:720px}
+ .hero.integrated-hero.has-agentome .hero-content>.lead{max-width:620px}
+ .hero.integrated-hero.has-agentome .mindverse-hero-diagram{justify-self:center;max-width:760px}
+}
+@media(max-width:700px){
+ .hero.integrated-hero.has-agentome>.container{padding-top:32px;gap:20px}
+ .hero.integrated-hero.has-agentome #hero-title{font-size:clamp(30px,8.5vw,40px)}
+ .hero.integrated-hero.has-agentome #hero-title>span{font-size:.6em}
+}
+@media(prefers-reduced-motion:reduce){#mindverse-agentome .ma-node{transition:none}}
+

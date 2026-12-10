@@ -1,0 +1,118 @@
+/* Homepage typography is separate from the compact interactive diagram. */
+body.mindverse-home {
+  --home-heading-size: var(--site-heading-size);
+}
+
+body.mindverse-home .home-category-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 390px;
+  margin-top: 24px;
+}
+
+body.mindverse-home .home-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--category-accent) 46%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--category-accent) 6%, var(--bg));
+  color: var(--category-accent);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+body.mindverse-home .home-category-button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--category-accent) 15%, var(--bg));
+  border-color: var(--category-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.mindverse-home .home-category-button { transition: none; }
+}
+
+body.mindverse-home .hero.integrated-hero.has-agentome #hero-title {
+  font-size: var(--home-heading-size);
+  line-height: 1.15;
+}
+
+body.mindverse-home main h2 {
+  font-size: var(--home-heading-size);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+body.mindverse-home .research-entry-grid h3 {
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  margin: 16px 0;
+}
+
+body.mindverse-home .research-entry-grid > article {
+  padding: 20px;
+}
+
+body.mindverse-home .research-entry-grid p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+body.mindverse-home .research-entry-grid .tag {
+  font-size: .75rem;
+  line-height: 1.4;
+  letter-spacing: .025em;
+}
+
+body.mindverse-home .research-category-title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--category-accent, var(--text));
+  margin-bottom: 16px;
+}
+
+/* Keep subject scope and method descriptions fully readable. */
+body.mindverse-home .domain-grid.integrated-domain-grid .domain-card p,
+body.mindverse-home .domain-grid.integrated-domain-grid .domain-labels {
+  display: block;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+  overflow: visible;
+  max-height: none;
+}
+
+body.mindverse-home .domain-grid.integrated-domain-grid .domain-number {
+  font-size: .75rem;
+  letter-spacing: .04em;
+}
+
+body.mindverse-home main .planned-badge {
+  font-size: .6875rem;
+}
+
+body.mindverse-home .domain-grid.integrated-domain-grid .domain-card p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+body.mindverse-home .domain-grid.integrated-domain-grid .domain-labels {
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+
+/* Content cards support the diagram instead of competing with its glow. */
+body.mindverse-home :is(.domain-card, .research-entry-grid > article) {
+  --card-glow:
+    inset 0 0 0 1px color-mix(in srgb, var(--card-accent) 40%, transparent),
+    0 4px 20px color-mix(in srgb, var(--card-accent) 12%, transparent);
+  transition: box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}

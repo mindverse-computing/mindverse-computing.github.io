@@ -1,0 +1,275 @@
+/* Shared page hierarchy and readable utilities; scientific diagrams keep their own scale. */
+body.mindverse-site {
+  --site-heading-size: clamp(2.1rem, 2.8vw, 2.625rem);
+  --site-section-size: clamp(1.625rem, 2.4vw, 2rem);
+}
+
+body.mindverse-site .page-hero h1,
+body.mindverse-site .research-hero .research-hero-copy h1,
+body.mindverse-site .recovery h1 {
+  font-size: var(--site-heading-size);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+body.mindverse-site:not(.mindverse-home) .section h2,
+body.mindverse-site:not(.mindverse-home) .contact-intro h2 {
+  font-size: var(--site-section-size);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+body.mindverse-site .cta-inner h2 {
+  font-size: var(--site-heading-size);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+/* Limit long prose lines without changing scientific copy or inspector text. */
+body.mindverse-site:not(.mindverse-home) :is(
+  .feature-copy > p,
+  .usecase-intro > p,
+  .research-compact p,
+  .agentome-core-copy p,
+  .contact-intro > p
+):not(.eyebrow):not(.note):not(.research-references):not(.research-limits) {
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+body.mindverse-site main .planned-badge {
+  font-size: .6875rem;
+}
+
+body.mindverse-site .usecase-card-art figcaption,
+body.mindverse-site .usecase-image figcaption {
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+/* Form text remains readable on touch devices; submission behavior is unchanged. */
+body.mindverse-site .form-field :is(input, select, textarea) {
+  font-size: 1rem;
+}
+
+body.mindverse-site .form-field label {
+  font-size: .875rem;
+}
+
+body.mindverse-site .form-field label span,
+body.mindverse-site .form-help,
+body.mindverse-site .inquiry-routes span {
+  font-size: .75rem;
+  line-height: 1.6;
+}
+
+body.mindverse-site .inquiry-routes strong,
+body.mindverse-site .contact-facts,
+body.mindverse-site .contact-status,
+body.mindverse-site .contact-form .button {
+  font-size: .875rem;
+}
+
+body.mindverse-site .contact-form h3 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+body.mindverse-site .contact-intro .discussion-checklist h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+
+/* One navigation and footer scale across the whole website. */
+body.mindverse-site .main-nav > a,
+body.mindverse-site .main-nav > details > summary {
+  font-size: .875rem;
+}
+
+/* Page links navigate; the adjacent native disclosure opens its category panel. */
+body.mindverse-site .nav-menu-item {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+body.mindverse-site .nav-page-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #b8bec8;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+body.mindverse-site .nav-page-link:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--text);
+}
+
+body.mindverse-site .nav-page-link[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 6px;
+}
+
+body.mindverse-site .nav-menu-item .mega-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 40px;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+body.mindverse-site .nav-menu-item .mega-menu > summary::after {
+  display: inline-block;
+  margin-left: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+body.mindverse-site .nav-menu-item .mega-menu[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+body.mindverse-site .mega-overview {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+body.mindverse-site .mega-overview > .mega-page-link {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--text);
+}
+
+body.mindverse-site .mega-overview > .mega-page-link:is(:hover, :focus-visible) {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+body.mindverse-site .mega-column > a.domain-category {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0 0 8px;
+  padding: 4px 0;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--category-accent);
+}
+
+@media (max-width: 900px) {
+  body.mindverse-site .nav-menu-item {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  body.mindverse-site .nav-page-link {
+    display: flex;
+    width: calc(100% - 48px);
+    min-height: 44px;
+    padding-block: 9px;
+  }
+  body.mindverse-site .nav-menu-item .mega-menu {
+    width: 100%;
+  }
+  body.mindverse-site .nav-menu-item .mega-menu > summary {
+    position: absolute;
+    inset: 0 0 auto auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+  }
+  body.mindverse-site .nav-menu-item .mega-menu > .mega-dropdown {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+body.mindverse-site .newsletter h2 {
+  font-size: clamp(1.625rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+body.mindverse-site .footer-applications-heading h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+body.mindverse-site .newsletter p,
+body.mindverse-site .newsletter label,
+body.mindverse-site .newsletter button,
+body.mindverse-site .site-footer .footer-brand p,
+body.mindverse-site .footer-applications-heading > a,
+body.mindverse-site .footer-application-category a,
+body.mindverse-site .footer-social a,
+body.mindverse-site .footer-bottom {
+  font-size: .875rem;
+}
+
+body.mindverse-site .newsletter input {
+  font-size: 1rem;
+}
+
+body.mindverse-site .newsletter .form-help {
+  font-size: .75rem;
+}
+
+body.mindverse-site .footer-category-title {
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+/* Text panels use a restrained edge light, separate from visual and diagram glow. */
+body.mindverse-site :is(
+  .domain-details-grid > div,
+  .usecase-card,
+  .editorial-item,
+  .architecture-layer,
+  .agentome-core-copy,
+  .agentome-evidence,
+  .agentome-study,
+  .discussion-checklist,
+  .inquiry-routes > a
+) {
+  --card-glow:
+    inset 0 0 0 1px color-mix(in srgb, var(--card-accent) 40%, transparent),
+    0 4px 20px color-mix(in srgb, var(--card-accent) 12%, transparent);
+  transition: box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+@media (max-width: 700px) {
+  body.mindverse-site {
+    --site-heading-size: clamp(1.875rem, 8.5vw, 2.1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.mindverse-site :is(
+    .domain-details-grid > div,
+    .usecase-card,
+    .editorial-item,
+    .architecture-layer,
+    .agentome-core-copy,
+    .agentome-evidence,
+    .agentome-study,
+    .discussion-checklist,
+    .inquiry-routes > a
+  ) { transition: none; }
+}
