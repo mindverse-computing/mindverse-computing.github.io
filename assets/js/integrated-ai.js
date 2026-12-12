@@ -52,8 +52,8 @@
   const scenes = {
     "quantum-fields": {"image": "assets/images/quantum/usecase-interacting-fields.jpg?v=3ef6039a1d4c", "alt": "Magenta and pale-blue field wave packets overlap above a faint spacetime grid", "label": "Quantum Fields · Planned"},
     chemistry: {"image": "assets/images/quantum/usecase-quantum-chemistry.jpg?v=f68d035a3a8f", "alt": "Representative molecular illustration for electronic-structure research", "label": "Quantum Chemistry"},
-    trading: {"image": "assets/images/quantum/usecase-strategy-evaluation.jpg?v=f2efaa9aab9e", "alt": "Representative strategy-evaluation chart illustrating time-ordered financial research", "label": "Futures & Systematic Trading"},
-    "quantum-finance": {"image": "assets/images/subjects/quantum-finance-v2.png?v=fbb978523133", "alt": "Luminous amber quantum circuit flowing into a probability ribbon and financial surface", "label": "Quantum Finance · Planned"},
+    trading: {"image": "assets/images/quantum/usecase-strategy-evaluation.jpg?v=6b0c883b47ad", "alt": "Representative strategy-evaluation chart illustrating time-ordered financial research", "label": "Futures & Systematic Trading"},
+    "quantum-finance": {"image": "assets/images/subjects/quantum-finance-v2.png?v=94524be9f541", "alt": "Luminous amber quantum circuit flowing into a probability ribbon and financial surface", "label": "Quantum Finance · Planned"},
 
     fluid: {
       image: 'assets/images/physics/fluid-dynamics.jpg?v=13573cdd884f',
@@ -81,7 +81,7 @@
       label: 'Brain Computer Interface',
     },
     finance: {
-      image: 'assets/images/quantum/quantum-finance.jpg?v=28f72aff420f',
+      image: 'assets/images/quantum/quantum-finance.jpg?v=a0c4a7d7d53f',
       alt: 'Orange wireframe market landscape with linked paths across its peaks and troughs',
       label: 'Market Surrogates',
     },
