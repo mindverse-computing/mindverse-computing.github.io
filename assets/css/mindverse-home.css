@@ -117,3 +117,21 @@ body.mindverse-home :is(.domain-card, .research-entry-grid > article) {
     0 4px 20px color-mix(in srgb, var(--card-accent) 12%, transparent);
   transition: box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
 }
+
+/* Hero links to the Academy and Studio sites. */
+body.mindverse-home .home-site-actions .button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: .875rem;
+  text-align: center;
+}
+
+/* Second hero paragraph introducing Academy and Studio. */
+body.mindverse-home .hero.integrated-hero.has-agentome .hero-content > .lead.hero-sites-lead {
+  margin-top: 14px;
+}
+body.mindverse-home .hero-sites-lead strong {
+  color: var(--text);
+  font-weight: 600;
+}

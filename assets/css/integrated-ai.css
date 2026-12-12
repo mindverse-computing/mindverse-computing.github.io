@@ -4598,3 +4598,19 @@ body .page-hero .lead:last-child{margin-bottom:0}
     margin-top:10px;
   }
 }
+
+/* Subject status: Available, In research and Planned share one badge shape (see tools/subject_status.py). */
+.status-badge{display:inline-block;padding:2px 7px;border:1px solid currentColor;border-radius:4px;font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;vertical-align:middle;white-space:nowrap}
+.status-badge[data-status="available"]{color:#7fd8a4;border-color:color-mix(in srgb,#7fd8a4 55%,transparent)}
+.status-badge[data-status="in-research"]{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 55%,transparent)}
+.mega-column > a .status-badge{margin-left:7px;font-size:9px}
+.footer-application-category .status-badge{margin-left:6px;font-size:9px;vertical-align:baseline}
+.domain-number .status-badge,.domain-number .planned-badge{margin-left:2px}
+.usecase-intro h2 + .status-badge,.section h2 + .status-badge,.feature-copy h2 + .status-badge{margin:0 0 14px}
+.status-tag[data-status="available"]{color:#7fd8a4}
+.status-tag[data-status="in-research"]{color:var(--blue)}
+.status-key{padding-top:28px}
+.status-key p{margin:0;max-width:980px;font-size:12px;line-height:1.9;color:#9da7b6}
+.status-key .status-key-title{color:var(--text);font-weight:600;margin-right:6px}
+.status-key .status-badge,.status-key .planned-badge{margin:0 4px 0 6px}
+#domains .status-key{padding:0 0 26px;width:auto;margin:0}
