@@ -17,15 +17,22 @@
 #mindverse-agentome .ma-scope{color:var(--muted);margin-bottom:2px;font-weight:400}
 #mindverse-agentome .ma-holder[data-kind="domain"] .ma-node{font-weight:600;color:var(--ma-node-color)}
 #mindverse-agentome .ma-node:is(:hover,.is-connected,[aria-pressed="true"]){color:var(--ma-node-color);background:color-mix(in srgb,var(--ma-node-color) 9%,var(--bg));box-shadow:0 0 12px color-mix(in srgb,var(--ma-node-color) 12%,transparent)}
-#mindverse-agentome .ma-person{appearance:none;position:absolute;transform:translate(-50%,-50%);width:112px;height:112px;isolation:isolate;border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer;touch-action:manipulation}
+#mindverse-agentome .ma-person{appearance:none;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:100px;height:100px;isolation:isolate;border:1px solid rgba(175,202,223,.6);padding:10px;background:var(--bg);color:var(--text);border-radius:50%;cursor:pointer;touch-action:manipulation;transition:border-color .3s ease,box-shadow .5s ease}
 #mindverse-agentome .ma-person:focus-visible{outline:2px solid var(--category-quantum);outline-offset:8px}
-#mindverse-agentome .ma-person img{position:relative;display:block;max-width:none;height:auto;border-radius:0;transition:filter .5s ease}
+#mindverse-agentome .ma-core-label{position:relative;display:block;font:600 14px/1.3 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em;text-align:center;transition:text-shadow .5s ease}
 #mindverse-agentome .ma-person::before{content:"";position:absolute;inset:-22px;z-index:-1;border-radius:50%;background:conic-gradient(from 20deg,var(--category-physics),var(--category-quantum),var(--category-bio),var(--category-finance),var(--category-physics));filter:blur(18px);opacity:0;transition:opacity .5s ease;pointer-events:none}
-#mindverse-agentome .ma-person:hover img{filter:drop-shadow(0 0 8px rgba(161,215,239,.6))}
-#mindverse-agentome .ma-person.is-connected img{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ma-active) 35%,transparent))}
-#mindverse-agentome .ma-person.is-illuminated::before{opacity:.48}
-#mindverse-agentome .ma-person.is-illuminated img{filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 13px rgba(164,224,248,.85))}
-#mindverse-agentome .ma-person span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap}
+#mindverse-agentome .ma-person:hover{border-color:rgba(186,230,247,.9);box-shadow:0 0 16px rgba(161,215,239,.2)}
+#mindverse-agentome .ma-person.is-connected{border-color:var(--ma-active);box-shadow:0 0 18px color-mix(in srgb,var(--ma-active) 28%,transparent)}
+#mindverse-agentome .ma-person.is-illuminated::before{opacity:.4}
+#mindverse-agentome .ma-person.is-illuminated{border-color:rgba(216,243,255,.95);box-shadow:0 0 20px rgba(164,224,248,.4)}
+#mindverse-agentome .ma-person.is-illuminated .ma-core-label{text-shadow:0 0 10px rgba(192,233,250,.65)}
+#mindverse-agentome.is-heartbeat .ma-person::before{opacity:.16}
+#mindverse-agentome.is-heartbeat .ma-person{border-color:rgba(186,230,247,.75)}
+#mindverse-agentome .ma-heartbeat-layer{pointer-events:none}
+#mindverse-agentome .ma-heartbeat-head{fill:none;stroke-width:2.1;stroke-linecap:round;opacity:.8;filter:drop-shadow(0 0 3px currentColor);pointer-events:none}
+#mindverse-agentome .ma-heartbeat-node{fill:none;stroke:currentColor;stroke-width:1.5;stroke-opacity:0;filter:drop-shadow(0 0 3px currentColor);pointer-events:none}
+#mindverse-agentome.has-active .ma-heartbeat-head:not(.is-active){opacity:.18}
+#mindverse-agentome.has-active .ma-heartbeat-node:not(.is-active){opacity:.15}
 #mindverse-agentome .ma-caption{position:absolute;transform:translate(-50%,-50%);text-align:center;color:var(--muted);pointer-events:none;background:var(--bg);padding:3px 7px;white-space:nowrap}
 #mindverse-agentome .ma-ring{fill:none;stroke:rgba(175,202,223,.56);stroke-width:1.15;stroke-dasharray:1 7;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(139,190,224,.38));opacity:1}
 #mindverse-agentome .ma-bundle-fiber{fill:none;stroke:currentColor;stroke-width:.95;stroke-linecap:round;opacity:.66;transition:opacity .4s ease,stroke-width .18s ease,filter .5s ease}

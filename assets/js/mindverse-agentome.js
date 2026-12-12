@@ -56,7 +56,7 @@
   const nodes = new Map(), parents = new Map(), fibers = [], network = [], halos = [];
   let selected = null, hovered = null, focused = null, lastWidth = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let wave = null;
+  let wave = null, heartbeat = null, heartbeatEnabled = true, pageActive = true;
   function wrap(text,limit) {const out=[];let line='';for(const word of text.split(' ')){if(line&&(line+' '+word).length>limit){out.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)out.push(line);return out;}
   function textLines(element,text,limit) {wrap(text,limit).forEach((line,i)=>{if(i)element.append(document.createElement('br'));element.append(document.createTextNode(line));});}
   function node(id,label,kind,domain,short=label,scope=null,planned=false,detail='') {
@@ -105,10 +105,10 @@
   function smooth(points){let d=`M ${points[0].x} ${points[0].y}`;for(let i=0;i<points.length-1;i++){const a=points[Math.max(0,i-1)],b=points[i],c=points[i+1],e=points[Math.min(points.length-1,i+2)];d+=` C ${b.x+(c.x-a.x)/6} ${b.y+(c.y-a.y)/6} ${c.x-(e.x-b.x)/6} ${c.y-(e.y-b.y)/6} ${c.x} ${c.y}`;}return d;}
   function layout(){
     const width=scene.getBoundingClientRect().width;if(width<1)return;lastWidth=width;
-    stopWave();
+    stopWave();stopHeartbeat();
     const compact=width<736,scale=Math.min(.8,(width-80)/700),cx=width/2,cy=compact?70:330;
     root.dataset.layout=compact?'compact':'radial';annotations.replaceChildren();nodes.forEach(n=>n.render(compact));
-    const imageSize=compact?80:88;Object.assign(person.style,{left:cx+'px',top:cy+'px',width:imageSize+'px',height:imageSize+'px'});person.querySelector('img').style.width=imageSize+'px';
+    const coreSize=compact?92:100;Object.assign(person.style,{left:cx+'px',top:cy+'px',width:coreSize+'px',height:coreSize+'px'});
     nodes.forEach(n=>{n.w=n.button.offsetWidth;n.h=n.button.offsetHeight;});
     let height=660;
     if(!compact){
@@ -120,8 +120,8 @@
       annotation('Front-end agents',cx,cy-146*scale);annotation('Back-end agents',cx,cy-216*scale);
       const placed=[...annotations.children].map(e=>{const x=parseFloat(e.style.left),y=parseFloat(e.style.top);return{left:x-e.offsetWidth/2-5,right:x+e.offsetWidth/2+5,top:y-e.offsetHeight/2-5,bottom:y+e.offsetHeight/2+5};});
       const portBoxes=[...nodes.values()].map(n=>({left:n.x-9*scale,right:n.x+9*scale,top:n.y-9*scale,bottom:n.y+9*scale}));
-      const portraitClearance=imageSize/2+10;
-      const portraitBox={left:cx-portraitClearance,right:cx+portraitClearance,top:cy-portraitClearance,bottom:cy+portraitClearance};
+      const coreClearance=coreSize/2+10;
+      const coreBox={left:cx-coreClearance,right:cx+coreClearance,top:cy-coreClearance,bottom:cy+coreClearance};
       const trunkSamples=[];domains.forEach(d=>{const p=[polar(62,d.core,cx,cy),nodes.get(d.frontend[0]),nodes.get(d.backend[0]),nodes.get(d.id)];for(let j=0;j<3;j++)for(let i=0;i<=12;i++)trunkSamples.push({x:p[j].x+(p[j+1].x-p[j].x)*i/12,y:p[j].y+(p[j+1].y-p[j].y)*i/12});});
       const order=[...nodes.values()].sort((a,b)=>({frontend:0,backend:1,domain:2,resource:3,subject:4}[a.kind]-{frontend:0,backend:1,domain:2,resource:3,subject:4}[b.kind]));
       for(const n of order){
@@ -132,7 +132,7 @@
           const y=Math.max(n.h/2+10,Math.min(height-n.h/2-10,n.y+Math.sin(tangent+shift)*r));
           const b={left:x-n.w/2-4,right:x+n.w/2+4,top:y-n.h/2-4,bottom:y+n.h/2+4};
           let score=placed.reduce((s,p)=>s+overlap(b,p)*150,0);
-          score+=portBoxes.reduce((s,p)=>s+overlap(b,p)*70,0)+overlap(b,portraitBox)*150;
+          score+=portBoxes.reduce((s,p)=>s+overlap(b,p)*70,0)+overlap(b,coreBox)*150;
           score+=trunkSamples.filter(p=>inside(p,b)).length*30+Math.hypot(x-n.x,y-n.y)+(shift===0?0:8);
           candidates.push({x,y,b,score});
         }
@@ -166,9 +166,9 @@
       const group=el('g',{'data-bundle':d.id,style:'color:'+d.color},bundleLayer);
       const front=nodes.get(d.frontend[0]),back=nodes.get(d.backend[0]),fork=nodes.get(d.id);
       const targets=[...d.resources.map(r=>r[0]),...d.subjects.map(s=>s[0])];
-      const start=polar(imageSize*.3,d.core,cx,cy),base=[start,front,back,fork],ghost=compact?{x:fork.x,y:fork.y+70}:polar(285*scale,d.angle,cx,cy);
+      const start=polar(coreSize*.3,d.core,cx,cy),base=[start,front,back,fork],ghost=compact?{x:fork.x,y:fork.y+70}:polar(285*scale,d.angle,cx,cy);
       const tangent=base.map((p,i)=>i===0?unit({x:cx,y:cy},p):unit(base[i-1],base[i+1]||ghost));
-      function trunk(lane){const q=base.map((p,i)=>{const t=tangent[i],normal={x:-t.y,y:t.x};return i===0?polar(imageSize*.3,d.core+lane*1.65,cx,cy):add(p,normal,lane*(compact?1.25:2.25*scale));});
+      function trunk(lane){const q=base.map((p,i)=>{const t=tangent[i],normal={x:-t.y,y:t.x};return i===0?polar(coreSize*.3,d.core+lane*1.65,cx,cy):add(p,normal,lane*(compact?1.25:2.25*scale));});
         const stages=[];let path=`M ${q[0].x} ${q[0].y}`;for(let i=0;i<3;i++){const h=Math.hypot(q[i+1].x-q[i].x,q[i+1].y-q[i].y)*.36,c1=add(q[i],tangent[i],h),c2=add(q[i+1],tangent[i+1],-h);path+=` C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${q[i+1].x} ${q[i+1].y}`;stages.push({id:base[i+1].id,path});}return{path,last:q[3],stages};}
       const halo=el('path',{d:trunk(0).path,class:'ma-bundle-halo'},group);halos.push({domain:d,element:halo});
       targets.forEach((id,index)=>{
@@ -193,7 +193,7 @@
       n.marker=el('circle',{cx:n.x,cy:n.y,r:(n.kind==='domain'?13:['frontend','backend'].includes(n.kind)?11:4.5)*(compact?1:scale),class:'ma-waypoint ma-'+n.kind,'data-node':n.id,style:'color:'+n.domain.color},ports);
       n.marker.addEventListener('pointerenter',()=>{hovered=n.id;paint();});n.marker.addEventListener('pointerleave',()=>{hovered=null;paint();});n.marker.addEventListener('click',()=>{n.button.focus();n.button.click();});
     });
-    paint();
+    paint();reconcileHeartbeat();
   }
   function lineage(id){const out=[id];while(parents.has(id)){id=parents.get(id);out.unshift(id);}return out;}
   function paint(){
@@ -202,12 +202,93 @@
       const whole=['frontend','backend','domain'].includes(n.kind);
       fibers.forEach(f=>{if(whole?f.domain===n.domain:f.target===id||f.via.includes(id)){activeFibers.add(f);related.add(f.target);f.via.forEach(key=>related.add(key));related.add('self');}});
       network.forEach(e=>{const on=whole?(nodes.get(e.from).domain===n.domain||nodes.get(e.to).domain===n.domain):e.from===id||e.to===id;if(on){activeLinks.add(e);related.add(e.from);related.add(e.to);}});
-      pathLabel.textContent=n.label+' · Example path · '+lineage(id).map(key=>key==='self'?'Your Mindverse':nodes.get(key).short).join(' → ');
+      pathLabel.textContent=n.label+' · Example path · '+lineage(id).map(key=>key==='self'?'Mindverse':nodes.get(key).short).join(' → ');
     }else pathLabel.textContent='';
     root.classList.toggle('has-active',Boolean(n));root.style.setProperty('--ma-active',n?.domain.color||domains[0].color);person.classList.toggle('is-connected',related.has('self'));
     fibers.forEach(f=>f.element.classList.toggle('is-active',activeFibers.has(f)));network.forEach(e=>e.path.classList.toggle('is-active',activeLinks.has(e)));
     halos.forEach(h=>h.element.classList.toggle('is-active',n?.domain===h.domain));
     nodes.forEach(node=>{const on=related.has(node.id)||node.id===id;node.button.classList.toggle('is-connected',on);node.button.setAttribute('aria-pressed',String(node.id===selected));node.marker?.classList.toggle('is-active',on);node.leader?.classList.toggle('is-active',on);});
+    heartbeat?.highlights.forEach(({element,source})=>element.classList.toggle('is-active',source.classList.contains('is-active')));
+  }
+  // One reusable pulse train per connection. A first-traversal mask keeps the
+  // signal causal; later heartbeats follow it without adding any SVG elements.
+  function startHeartbeat(){
+    if(heartbeat||!fibers.length)return;
+    stopWave();
+    const beatPeriod=1000,pulsePeriod=2000,animations=[],highlights=[];
+    const layer=el('g',{class:'ma-heartbeat-layer','aria-hidden':'true'});
+    svg.insertBefore(layer,svg.querySelector('.ma-label-leaders'));
+    const defs=el('defs',{},layer),bounds=svg.getAttribute('viewBox').split(' ').map(Number);
+    const arrivals=new Map([...nodes.keys()].map(id=>[id,Infinity]));
+    const lengths=new Map(),measure=path=>{
+      if(!lengths.has(path)){const p=document.createElementNS(ns,'path');p.setAttribute('d',path);lengths.set(path,p.getTotalLength());}
+      return lengths.get(path);
+    };
+    const speed=Math.max(...fibers.map(f=>f.element.getTotalLength()),1)/3000,launch=180;
+    let index=0;
+    function train(source,color,length,delay,duration,reverse=false){
+      const d=source.getAttribute('d'),maskId='ma-beat-reveal-'+index++;
+      const mask=el('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:-32,y:-32,width:bounds[2]+64,height:bounds[3]+64},defs);
+      const reveal=el('path',{d,pathLength:1000,fill:'none',stroke:'white','stroke-width':14,'stroke-dasharray':'1000 1000'},mask);
+      const head=el('path',{d,pathLength:1000,class:'ma-heartbeat-head',stroke:source.getAttribute('stroke')||'currentColor',style:'color:'+color,mask:'url(#'+maskId+')'},layer);
+      const pitch=pulsePeriod/duration*1000,dash=Math.min(160,pitch*.22,24/Math.max(length,1)*1000);
+      head.setAttribute('stroke-dasharray',dash+' '+(pitch-dash));
+      animations.push(reveal.animate([{strokeDashoffset:reverse?-1000:1000},{strokeDashoffset:0}],{duration,delay,easing:'linear',fill:'both'}));
+      animations.push(head.animate([{strokeDashoffset:reverse?-1000:dash},{strokeDashoffset:reverse?-1000+pitch:dash-pitch}],{duration:pulsePeriod,delay,easing:'linear',iterations:Infinity,fill:'both'}));
+      highlights.push({element:head,source});
+    }
+    fibers.forEach(f=>{
+      f.stages.forEach(s=>arrivals.set(s.id,Math.min(arrivals.get(s.id),launch+measure(s.path)/speed)));
+      const length=f.element.getTotalLength();train(f.element,f.domain.color,length,launch,length/speed);
+    });
+    const edges=network.map(e=>{const length=e.path.getTotalLength();return{...e,length,duration:Math.max(300,Math.min(1000,length/speed))};});
+    const pending=new Set(nodes.keys());
+    while(pending.size){
+      const id=[...pending].reduce((a,b)=>arrivals.get(a)<=arrivals.get(b)?a:b);pending.delete(id);
+      edges.forEach(e=>{const other=e.from===id?e.to:e.to===id?e.from:null;if(other&&pending.has(other))arrivals.set(other,Math.min(arrivals.get(other),arrivals.get(id)+e.duration));});
+    }
+    edges.forEach(e=>{const reverse=arrivals.get(e.to)<arrivals.get(e.from),first=reverse?e.to:e.from;train(e.path,nodes.get(first).domain.color,e.length,arrivals.get(first),e.duration,reverse);});
+    nodes.forEach(n=>{
+      const port=el('circle',{cx:n.x,cy:n.y,r:Number(n.marker.getAttribute('r'))+2.5,class:'ma-heartbeat-node',style:'color:'+n.domain.color},layer);
+      animations.push(port.animate([{strokeOpacity:0,offset:0},{strokeOpacity:.72,offset:.06},{strokeOpacity:.2,offset:.18},{strokeOpacity:0,offset:.36},{strokeOpacity:0,offset:1}],{duration:pulsePeriod,delay:arrivals.get(n.id),iterations:Infinity,fill:'both'}));
+      highlights.push({element:port,source:n.marker});
+    });
+    const rest={transform:'translate(-50%, -50%) scale(1)',boxShadow:'0 0 10px rgba(164,224,248,.1)'};
+    animations.push(person.animate([
+      {...rest,offset:0},
+      {transform:'translate(-50%, -50%) scale(1.035)',boxShadow:'0 0 24px rgba(164,224,248,.34)',offset:.14},
+      {...rest,offset:.42},{...rest,offset:1}
+    ],{duration:beatPeriod,iterations:Infinity,easing:'ease-in-out',fill:'both'}));
+    const began=document.timeline.currentTime??performance.now();animations.forEach(a=>{a.startTime=began;});
+    heartbeat={animations,highlights,layer,paused:[]};root.classList.add('is-heartbeat');
+    root.dataset.heartbeatState='running';root.dataset.waveState='heartbeat';paint();
+  }
+  function stopHeartbeat(){
+    if(!heartbeat)return;
+    heartbeat.animations.forEach(a=>a.cancel());heartbeat.layer.remove();heartbeat=null;
+    root.classList.remove('is-heartbeat');root.dataset.waveState='idle';
+  }
+  function reconcileHeartbeat(){
+    const reduced=reducedMotion.matches||!svg.animate;
+    if(reduced){
+      stopHeartbeat();root.dataset.heartbeatState='reduced-motion';person.removeAttribute('aria-pressed');
+      person.setAttribute('aria-label','Mindverse: illuminate every connection');person.title='Illuminate every connection';return;
+    }
+    person.setAttribute('aria-pressed',String(heartbeatEnabled));
+    person.setAttribute('aria-label',heartbeatEnabled?'Mindverse: pause heartbeat':'Mindverse: start heartbeat');
+    person.title=heartbeatEnabled?'Pause the heartbeat':'Start the heartbeat';
+    if(!heartbeatEnabled){stopHeartbeat();root.dataset.heartbeatState='paused';return;}
+    const r=scene.getBoundingClientRect(),visible=pageActive&&!document.hidden&&r.bottom>0&&r.top<window.innerHeight;
+    if(!visible){
+      if(heartbeat&&!heartbeat.paused.length){
+        heartbeat.paused=heartbeat.animations.filter(a=>a.playState==='running'||a.pending);
+        heartbeat.paused.forEach(a=>a.pause());
+      }
+      root.dataset.heartbeatState='suspended';return;
+    }
+    if(!heartbeat)startHeartbeat();
+    else if(heartbeat.paused.length){heartbeat.paused.forEach(a=>a.play());heartbeat.paused=[];}
+    root.dataset.heartbeatState='running';
   }
   // The illumination follows the actual Bezier geometry, including every
   // shared trunk and cross-domain link. It never changes the pinned concept.
@@ -295,12 +376,18 @@
     }
     current.frame=requestAnimationFrame(tick);
   }
-  person.addEventListener('click',illuminate);
-  root.addEventListener('keydown',event=>{if(event.key==='Escape')stopWave();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWave();});
-  window.addEventListener('pagehide',()=>stopWave());
-  reducedMotion.addEventListener('change',()=>stopWave());
+  person.addEventListener('click',()=>{
+    if(reducedMotion.matches||!svg.animate){illuminate();return;}
+    heartbeatEnabled=!heartbeatEnabled;stopWave();reconcileHeartbeat();
+    announcement.textContent=heartbeatEnabled?'Mindverse heartbeat started. Select the centre to pause.':'Mindverse heartbeat paused. Select the centre to resume.';
+  });
+  root.addEventListener('keydown',event=>{if(event.key==='Escape'){stopWave();heartbeatEnabled=false;reconcileHeartbeat();}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWave();reconcileHeartbeat();});
+  window.addEventListener('pagehide',()=>{pageActive=false;stopWave();reconcileHeartbeat();});
+  window.addEventListener('pageshow',()=>{pageActive=true;reconcileHeartbeat();});
+  reducedMotion.addEventListener('change',()=>{stopWave();reconcileHeartbeat();});
   root.dataset.waveState='idle';
   const observer=new ResizeObserver(()=>{const width=scene.getBoundingClientRect().width;if(Math.abs(width-lastWidth)>.5)layout();});observer.observe(scene);
-  person.querySelector('img').addEventListener('load',layout);document.fonts?.ready.then(layout);layout();
+  const visibilityObserver=new IntersectionObserver(()=>reconcileHeartbeat());visibilityObserver.observe(scene);
+  document.fonts?.ready.then(layout);layout();
 })();

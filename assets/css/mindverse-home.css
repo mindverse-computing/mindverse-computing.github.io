@@ -40,6 +40,7 @@ body.mindverse-home .home-category-button:is(:hover, :focus-visible) {
 body.mindverse-home .hero.integrated-hero.has-agentome #hero-title {
   font-size: var(--home-heading-size);
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 body.mindverse-home main h2 {
