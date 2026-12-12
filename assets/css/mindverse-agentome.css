@@ -104,3 +104,5 @@
 }
 @media(prefers-reduced-motion:reduce){#mindverse-agentome .ma-node{transition:none}}
 
+/* Hero diagram buttons meet the 24px minimum touch target. */
+.ma-node{min-height:24px}
