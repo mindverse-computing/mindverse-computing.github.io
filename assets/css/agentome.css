@@ -639,3 +639,105 @@
 .agentome-study.research-study{padding-block:18px;margin-top:22px}
 .agentome-study.research-study:not([open]){padding-block:16px}
 @media(max-width:700px){.agentome-architecture{margin-bottom:18px}.agentome-study.research-study{margin-top:18px}}
+
+/* Glowing fibre bundles and the users-to-core heartbeat (12 December 2026). */
+.agentome-wire {
+  opacity: 0.14;
+}
+.agentome-bundles,
+.agentome-bundles path {
+  pointer-events: none;
+}
+.agentome-bundles path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.agentome-bundle {
+  transition: opacity 0.3s ease;
+}
+.agentome-bundle-halo {
+  stroke: var(--map-accent);
+  stroke-width: 18;
+  opacity: 0.06;
+}
+.agentome-bundle-strand {
+  stroke: var(--map-accent);
+  stroke-width: 0.7;
+  opacity: 0.3;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+}
+.agentome-bundle-strand.is-centre {
+  stroke: var(--map-light);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+.agentome-bundle.is-related .agentome-bundle-strand,
+.agentome-bundle.is-flow-route .agentome-bundle-strand {
+  opacity: 0.95;
+  stroke-width: 1.2;
+}
+.agentome-bundle.is-related .agentome-bundle-halo,
+.agentome-bundle.is-flow-route .agentome-bundle-halo {
+  opacity: 0.16;
+}
+.agentome-bundle.is-muted {
+  opacity: 0.18;
+}
+.agentome-bundle-pulse {
+  stroke: color-mix(in srgb, var(--map-light) 55%, white);
+  stroke-width: 3;
+  stroke-dasharray: 16 100;
+  stroke-dashoffset: 16;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px var(--map-accent)) drop-shadow(0 0 7px var(--map-accent));
+}
+.agentome-architecture.is-live .agentome-bundle-pulse {
+  animation: agentome-bundle-pulse 6s linear infinite;
+  animation-delay: calc(var(--stage, 0) * 1.25s);
+}
+.agentome-architecture.is-flowing .agentome-bundle-pulse {
+  animation-play-state: paused;
+  visibility: hidden;
+}
+@keyframes agentome-bundle-pulse {
+  0% { stroke-dashoffset: 16; opacity: 0; }
+  2% { opacity: 1; }
+  20% { stroke-dashoffset: -100; opacity: 1; }
+  21%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+/* The users' node and the model core glow as the heartbeat leaves and arrives. */
+.agentome-architecture.is-live [data-node-id="users"] .agentome-node-aura,
+.agentome-architecture.is-live [data-node-id="core"] .agentome-node-aura {
+  animation: agentome-node-beat 6s ease-out infinite;
+}
+.agentome-architecture.is-live [data-node-id="core"] .agentome-node-aura {
+  animation-delay: 3.75s;
+}
+@keyframes agentome-node-beat {
+  0% { opacity: 0.9; }
+  12%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agentome-architecture.is-live .agentome-bundle-pulse,
+  .agentome-architecture.is-live [data-node-id] .agentome-node-aura {
+    animation: none;
+  }
+}
+.agentome-architecture.is-flowing [data-node-id] .agentome-node-aura {
+  animation: none;
+}
+
+/* Dotted outlines for the front-end and back-end rings; the model core stays solid. */
+.agentome-ring.frontend,
+.agentome-ring.backend-outline {
+  stroke-width: 1.6;
+  stroke-dasharray: 0.1 7;
+  stroke-linecap: round;
+}
+.agentome-ring.frontend {
+  stroke-opacity: 0.55;
+}
+.agentome-ring.backend-outline {
+  stroke-opacity: 0.8;
+}

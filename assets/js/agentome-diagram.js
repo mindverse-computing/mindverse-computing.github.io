@@ -384,7 +384,7 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
   const layerCopy = {
     all: [readText(title), readText(description), 'Proposed research architecture', fallback.id],
     core: [nodes[0].title, nodes[0].description, 'Model core', domainElement('core').id],
-    backend: ['Backend agents', groupDescription('backend-agents'),
+    backend: ['Back-end agents', groupDescription('backend-agents'),
       'Data and model operations', domainElement('backend-agents').id],
     frontend: [readText(domainElement('frontend-agents').querySelector('h3')),
       groupDescription('frontend-agents'),
@@ -419,7 +419,10 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
     root.classList.remove('is-flowing');
     signals.replaceChildren();
     nodeElements.forEach((group) => group.classList.remove('is-flow-lit'));
-    edgeElements.forEach(({ item }) => item.classList.remove('is-flow-route'));
+    edgeElements.forEach(({ item, bundle }) => {
+      item.classList.remove('is-flow-route');
+      bundle?.classList.remove('is-flow-route');
+    });
   }
 
   function startFlow(source) {
@@ -481,7 +484,10 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
           head.setAttribute('stroke-dashoffset', 2 - distance);
         }
         if (distance === 100) {
-          stage.routes.forEach(({ item }) => item.classList.add('is-flow-route'));
+          stage.routes.forEach(({ item }) => {
+            item.classList.add('is-flow-route');
+            edgeElements.find((entry) => entry.item === item)?.bundle?.classList.add('is-flow-route');
+          });
           stage.arrivals.forEach(light);
           signals.replaceChildren();
           packets = null;
@@ -511,6 +517,12 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
         layer === 'all' || [edge.from, edge.to].some((id) => byId.get(id)?.layer === layer);
       item.classList.toggle('is-related', Boolean(related));
       item.classList.toggle('is-muted', !inLayer || Boolean(emphasis && !related));
+    });
+    edgeElements.forEach(({ item, bundle }) => {
+      if (!bundle) return;
+      bundle.classList.toggle('is-related', item.classList.contains('is-related'));
+      bundle.classList.toggle('is-muted', item.classList.contains('is-muted'));
+      bundle.classList.toggle('is-flow-route', item.classList.contains('is-flow-route'));
     });
   }
   function showLayer(next) {
@@ -551,7 +563,7 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
       const contacts = document.createElement('span');
       contacts.className = 'agentome-role-contacts';
       const heading = document.createElement('strong');
-      heading.textContent = frontend ? 'Backend partners' : 'Frontend contact';
+      heading.textContent = frontend ? 'Back-end partners' : 'Front-end contact';
       const names = document.createElement('span');
       names.textContent = partners.join(' · ');
       contacts.append(heading, names);
@@ -561,15 +573,15 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
       node.layer === 'core'
         ? 'Model core'
         : node.layer === 'backend'
-          ? 'Backend agent'
+          ? 'Back-end agent'
           : node.layer === 'users'
             ? 'People & feedback'
-            : 'Frontend agent';
+            : 'Front-end agent';
     redrawState();
     if (id === 'core' || id === 'users') {
       description.textContent += id === 'core'
-        ? ' The signal travels from the core through backend agents to frontend agents.'
-        : ' The signal travels through frontend agents, then backend agents, and reaches the core.';
+        ? ' The signal travels from the core through back-end agents to front-end agents.'
+        : ' The signal travels through front-end agents, then back-end agents, and reaches the core.';
       startFlow(id);
     }
   }
@@ -725,7 +737,74 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
     wiring.appendChild(group);
     edgeElements.push({ item: group, edge });
   });
-  svg.append(wiring, signals);
+  // Glowing fibre bundles over the circuit traces (12 December 2026): each link becomes a
+  // ribbon of strands that fan out along the route and gather at both nodes, and a heartbeat
+  // pulse travels from the users through the front-end and back-end agents into the core.
+  const flowOrder = { users: 0, frontend: 1, backend: 2, core: 3 };
+  function unit(dx, dy) {
+    const length = Math.hypot(dx, dy) || 1;
+    return [dx / length, dy / length];
+  }
+  function bundlePath(points, offset) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      const length = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+      lengths.push(length);
+      total += length;
+    }
+    let travelled = 0;
+    const shifted = points.map((point, i) => {
+      if (i > 0) travelled += lengths[i - 1];
+      const before = points[Math.max(0, i - 1)];
+      const after = points[Math.min(points.length - 1, i + 1)];
+      const [ux, uy] = unit(after[0] - before[0], after[1] - before[1]);
+      const spread = offset * Math.sin(Math.PI * (total ? travelled / total : 0));
+      return [point[0] - uy * spread, point[1] + ux * spread];
+    });
+    const f = (value) => value.toFixed(1);
+    let d = 'M' + f(shifted[0][0]) + ',' + f(shifted[0][1]);
+    for (let i = 1; i < shifted.length - 1; i++) {
+      const [px, py] = shifted[i - 1];
+      const [cx, cy] = shifted[i];
+      const [nx, ny] = shifted[i + 1];
+      const radius = Math.min(16, Math.hypot(cx - px, cy - py) / 2, Math.hypot(nx - cx, ny - cy) / 2);
+      const [ax, ay] = unit(cx - px, cy - py);
+      const [bx, by] = unit(nx - cx, ny - cy);
+      d += ' L' + f(cx - ax * radius) + ',' + f(cy - ay * radius) +
+        ' Q' + f(cx) + ',' + f(cy) + ' ' + f(cx + bx * radius) + ',' + f(cy + by * radius);
+    }
+    const last = shifted[shifted.length - 1];
+    return d + ' L' + f(last[0]) + ',' + f(last[1]);
+  }
+  const bundles = element('g', { class: 'agentome-bundles', 'aria-hidden': 'true' });
+  edgeElements.forEach((entry) => {
+    const { edge } = entry;
+    const fromOrder = flowOrder[byId.get(edge.from)?.layer] ?? 1;
+    const toOrder = flowOrder[byId.get(edge.to)?.layer] ?? 1;
+    // Orient every bundle along the heartbeat: users -> front-end -> back-end -> core.
+    const points = fromOrder > toOrder ? [...edge.points].reverse() : edge.points;
+    const group = element('g', { class: 'agentome-bundle', style: '--stage:' + Math.min(fromOrder, toOrder) });
+    group.appendChild(element('path', { d: bundlePath(points, 0), class: 'agentome-bundle-halo' }));
+    [-9, -6, -3, 0, 3, 6, 9].forEach((offset) =>
+      group.appendChild(element('path', {
+        d: bundlePath(points, offset),
+        class: 'agentome-bundle-strand' + (offset === 0 ? ' is-centre' : ''),
+      }))
+    );
+    group.appendChild(element('path', { d: bundlePath(points, 0), class: 'agentome-bundle-pulse', pathLength: 100 }));
+    bundles.appendChild(group);
+    entry.bundle = group;
+  });
+  svg.append(wiring, bundles, signals);
+  // The heartbeat runs only while this diagram is on screen.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => root.classList.toggle('is-live', entry.isIntersecting), {
+      rootMargin: '0px 0px -10% 0px',
+    }).observe(root);
+  } else {
+    root.classList.add('is-live');
+  }
   const captions = element('g', { class: 'agentome-circuit-labels', 'aria-hidden': 'true' });
   const labelPaths = element('defs');
   function circularLayerLabel(radius, name, layer) {
@@ -744,8 +823,9 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
     text.appendChild(element('textPath', { href: '#' + id, startOffset: '50%' }, name));
     captions.appendChild(text);
   }
-  circularLayerLabel(310, 'FRONTEND AGENTS', 'frontend');
-  circularLayerLabel(195, 'BACKEND AGENTS', 'backend');
+  // Labels sit well inside their rings so the dotted outlines stay clear (12 December 2026).
+  circularLayerLabel(297, 'FRONT-END AGENTS', 'frontend');
+  circularLayerLabel(182, 'BACK-END AGENTS', 'backend');
   svg.appendChild(labelPaths);
   svg.appendChild(captions);
   nodes.forEach((node) => {
@@ -765,8 +845,12 @@ document.querySelectorAll('.agentome-architecture').forEach((root) => {
     if (node.layer === 'core') {
       group.appendChild(element('circle', { cx: 450, cy: 355, r: 85, class: 'agentome-core-hit' }));
       const [domainName, ...modelName] = node.title.split(' ');
-      label(group, 450, 350, [domainName], { class: 'agentome-core-name' });
-      label(group, 450, 379, [modelName.join(' ')], { class: 'agentome-core-subtitle' });
+      // Names too wide for the core circle break at a syllable (Econophysics -> Econo- / physics).
+      const coreBreaks = { Econophysics: ['Econo-', 'physics'] };
+      const nameLines = coreBreaks[domainName] || [domainName];
+      const lift = (nameLines.length - 1) * 12;
+      label(group, 450, 350 - lift, nameLines, { class: 'agentome-core-name' });
+      label(group, 450, 379 + lift, [modelName.join(' ')], { class: 'agentome-core-subtitle' });
     } else {
       group.appendChild(
         element('circle', { cx: node.x, cy: node.y, r: 13, class: 'agentome-node-hit' })

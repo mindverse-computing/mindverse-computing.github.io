@@ -117,3 +117,7 @@
  .mindverse-hero-diagram .mindverse-hero-static{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
  .mindverse-hero-diagram #mindverse-agentome{display:none}
 }
+
+/* Central node: the Mindverse logo in white (brand-mark-mono.png) in place of the word. */
+#mindverse-agentome .ma-core-logo{display:block;width:58px;height:auto;margin:0 auto;opacity:.95;transition:filter .5s ease,opacity .5s ease;pointer-events:none}
+#mindverse-agentome .ma-person:hover .ma-core-logo,#mindverse-agentome .ma-person.is-illuminated .ma-core-logo{opacity:1;filter:drop-shadow(0 0 8px rgba(192,233,250,.6))}
