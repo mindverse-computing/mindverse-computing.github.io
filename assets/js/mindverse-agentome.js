@@ -106,8 +106,10 @@
   function layout(){
     const width=scene.getBoundingClientRect().width;if(width<1)return;lastWidth=width;
     stopWave();stopHeartbeat();
-    const compact=width<736,scale=Math.min(.8,(width-80)/700),cx=width/2,cy=compact?70:330;
-    root.dataset.layout=compact?'compact':'radial';annotations.replaceChildren();nodes.forEach(n=>n.render(compact));
+    const compact=width<600,scale=Math.min(.8,(width-80)/700),cx=width/2,cy=compact?70:330;
+    root.dataset.layout=compact?'compact':'radial';annotations.replaceChildren();nodes.forEach(n=>n.render(false));
+    // Phones: scoped resources and subjects fold into their category (the subject cards below list them).
+    const folded=n=>compact&&(n.kind==='resource'||n.kind==='subject');nodes.forEach(n=>{n.holder.style.display=folded(n)?'none':'';});
     const coreSize=compact?92:100;Object.assign(person.style,{left:cx+'px',top:cy+'px',width:coreSize+'px',height:coreSize+'px'});
     nodes.forEach(n=>{n.w=n.button.offsetWidth;n.h=n.button.offsetHeight;});
     let height=660;
@@ -139,10 +141,16 @@
         candidates.sort((a,b)=>a.score-b.score);const best=candidates[0];labelAt(n,best.x,best.y);placed.push(best.b);
       }
     }else{
-      function rows(ids,y){for(let i=0;i<ids.length;i+=2){const pair=ids.slice(i,i+2),h=Math.max(...pair.map(id=>nodes.get(id).h));pair.forEach((id,j)=>{const n=nodes.get(id);labelAt(n,width*(j?.75:.25),y+h/2);n.x=n.lx;n.y=y-7;});y+=h+26;}return y;}
-      let y=174;
-      for(const[kind,caption]of [['frontend','Front-end agents'],['backend','Back-end agents']]){annotation(caption,cx,y-20);y=rows(domains.map(d=>d[kind][0]),y)+42;}
-      domains.forEach(d=>{const n=nodes.get(d.id);labelAt(n,cx,y+n.h/2);n.x=cx;n.y=y-7;y+=n.h+35;annotation('SDKs · pipelines · MCP · models · artifacts',cx,y-10);y=rows(d.resources.map(r=>r[0]),y+12)+20;y=rows(d.subjects.map(s=>s[0]),y)+42;});height=y;
+      // One column per category, so each category's fiber bundle runs straight down without crossing labels.
+      const colX=i=>width*(i+.5)/domains.length;let y=cy+coreSize/2+54;
+      for(const[kind,caption]of [['frontend','Front-end agents'],['backend','Back-end agents']]){
+        annotation(caption,cx,y-24);const h=Math.max(...domains.map(d=>nodes.get(d[kind][0]).h));
+        domains.forEach((d,i)=>{const n=nodes.get(d[kind][0]);n.x=colX(i);n.y=y;labelAt(n,colX(i),y+18+h/2);});y+=18+h+52;
+      }
+      const h=Math.max(...domains.map(d=>nodes.get(d.id).h));
+      domains.forEach((d,i)=>{const n=nodes.get(d.id);n.x=colX(i);n.y=y;labelAt(n,colX(i),y+20+h/2);});y+=20+h+28;
+      domains.forEach(d=>[...d.resources.map(r=>r[0]),...d.subjects.map(t=>t[0])].forEach(id=>{const n=nodes.get(id),f=nodes.get(d.id);n.x=f.x;n.y=f.y;labelAt(n,f.lx,f.ly);}));
+      height=y;
     }
     scene.style.height=height+'px';svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.replaceChildren();fibers.length=0;network.length=0;halos.length=0;
     const defs=el('defs',{});
@@ -150,6 +158,7 @@
     const graphLayer=el('g',{'aria-hidden':'true',class:'ma-outer-graph'});
     links.forEach(([from,to,why],i)=>{
       const a=nodes.get(from),b=nodes.get(to),cross=a.domain!==b.domain;
+      if(folded(a)||folded(b))return;
       let points;
       if(compact){const bend=(a.y+b.y)/2;points=[a,{x:a.x,y:bend},{x:b.x,y:bend},b];}
       else{
@@ -166,9 +175,9 @@
       const group=el('g',{'data-bundle':d.id,style:'color:'+d.color},bundleLayer);
       const front=nodes.get(d.frontend[0]),back=nodes.get(d.backend[0]),fork=nodes.get(d.id);
       const targets=[...d.resources.map(r=>r[0]),...d.subjects.map(s=>s[0])];
-      const start=polar(coreSize*.3,d.core,cx,cy),base=[start,front,back,fork],ghost=compact?{x:fork.x,y:fork.y+70}:polar(285*scale,d.angle,cx,cy);
+      const coreAngle=compact?90+(1.5-d.index)*22:d.core,start=polar(coreSize*.3,coreAngle,cx,cy),base=[start,front,back,fork],ghost=compact?{x:fork.x,y:fork.y+70}:polar(285*scale,d.angle,cx,cy);
       const tangent=base.map((p,i)=>i===0?unit({x:cx,y:cy},p):unit(base[i-1],base[i+1]||ghost));
-      function trunk(lane){const q=base.map((p,i)=>{const t=tangent[i],normal={x:-t.y,y:t.x};return i===0?polar(coreSize*.3,d.core+lane*1.65,cx,cy):add(p,normal,lane*(compact?1.25:2.25*scale));});
+      function trunk(lane){const q=base.map((p,i)=>{const t=tangent[i],normal={x:-t.y,y:t.x};return i===0?polar(coreSize*.3,coreAngle+lane*1.65,cx,cy):add(p,normal,lane*(compact?1.25:2.25*scale));});
         const stages=[];let path=`M ${q[0].x} ${q[0].y}`;for(let i=0;i<3;i++){const h=Math.hypot(q[i+1].x-q[i].x,q[i+1].y-q[i].y)*.36,c1=add(q[i],tangent[i],h),c2=add(q[i+1],tangent[i+1],-h);path+=` C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${q[i+1].x} ${q[i+1].y}`;stages.push({id:base[i+1].id,path});}return{path,last:q[3],stages};}
       const halo=el('path',{d:trunk(0).path,class:'ma-bundle-halo'},group);halos.push({domain:d,element:halo});
       targets.forEach((id,index)=>{
@@ -190,7 +199,7 @@
     const leaders=el('g',{'aria-hidden':'true',class:'ma-label-leaders'}),ports=el('g',{'aria-hidden':'true',class:'ma-node-ports'});
     nodes.forEach(n=>{
       if(!compact){const direction=unit({x:n.lx,y:n.ly},n),t=Math.min(n.w/2/Math.max(Math.abs(direction.x),.001),n.h/2/Math.max(Math.abs(direction.y),.001));const p=add({x:n.lx,y:n.ly},direction,t);n.leader=el('line',{x1:n.x,y1:n.y,x2:p.x,y2:p.y,class:'ma-label-leader',style:'color:'+n.domain.color},leaders);}
-      n.marker=el('circle',{cx:n.x,cy:n.y,r:(n.kind==='domain'?13:['frontend','backend'].includes(n.kind)?11:4.5)*(compact?1:scale),class:'ma-waypoint ma-'+n.kind,'data-node':n.id,style:'color:'+n.domain.color},ports);
+      n.marker=el('circle',{cx:n.x,cy:n.y,r:(n.kind==='domain'?13:['frontend','backend'].includes(n.kind)?11:4.5)*(compact?1:scale),class:'ma-waypoint ma-'+n.kind,'data-node':n.id,style:'color:'+n.domain.color+(folded(n)?';display:none':'')},ports);
       n.marker.addEventListener('pointerenter',()=>{hovered=n.id;paint();});n.marker.addEventListener('pointerleave',()=>{hovered=null;paint();});n.marker.addEventListener('click',()=>{n.button.focus();n.button.click();});
     });
     paint();reconcileHeartbeat();
