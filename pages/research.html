@@ -94,7 +94,7 @@
     <link rel="icon" href="../assets/images/favicon-32.png?v=22af50e72d9c" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="../assets/css/integrated-ai.css?v=4824ba349c68" />
+    <link rel="stylesheet" href="../assets/css/integrated-ai.css?v=758bf967b597" />
     <link rel="stylesheet" href="../assets/css/agentome.css?v=8de804a5f3e4" />
     <script type="application/ld+json">
       {
@@ -126,7 +126,7 @@
     </script>
     <script defer src="../assets/js/site-analytics.js?v=25318efff672"></script>
     <script defer src="../assets/js/subscription-service.js?v=9a629299a9fb"></script>
-    <script defer src="../assets/js/integrated-ai.js?v=d9d837f610ba"></script>
+    <script defer src="../assets/js/integrated-ai.js?v=052e853470b4"></script>
     <script defer src="../assets/js/agentome-diagram.js?v=ffebcf0f8883"></script>
   <link rel="stylesheet" href="../assets/css/mindverse-site.css?v=faab33786e3f"></head>
   <body class="research-page mindverse-site">
@@ -169,8 +169,207 @@
             </p>
           </div>
         </div>
-      </section><div class="container status-key" id="site-status-key"><p><span class="status-key-title">Status</span> <span class="status-badge" data-status="available">Available</span> ready to explore in Studio and Academy · <span class="status-badge" data-status="in-research">In research</span> active work, results not yet published · <span class="planned-badge">Planned</span> on the roadmap. All work here is research; no production service, quantum advantage or new performance result is claimed.</p></div>
-      <section class="section section-border research-compact" id="hybrid-modeling"><span id="approach"></span><div class="container"><h2>Models, surrogates and agentic workflows</h2><p>These architectures are research proposals. Large Physics Model (LPM) names the proposed subject-specific model layer, connected through SDKs, pipelines and agentic backend and frontend interfaces. Classical simulation and physical references define the problem; physics-informed models and learned surrogates approximate selected quantities. Quantum components are evaluated against matched classical methods.</p><p class="note">Select a diagram node to inspect its role. Selected architectures include expandable study walkthroughs.</p><p class="research-references">Framework references: <a href="https://developer.nvidia.com/physicsnemo" target="_blank" rel="noopener noreferrer">NVIDIA PhysicsNeMo</a> · <a href="https://developer.nvidia.com/cuda-q" target="_blank" rel="noopener noreferrer">NVIDIA CUDA-Q</a></p></div></section>
+      </section><nav class="category-jump" aria-label="Jump to a category"><div class="container"><a href="#research-physics-ai" data-category-theme="physics">Physics AI</a><a href="#research-quantum-ai" data-category-theme="quantum">Quantum AI</a><a href="#research-bio-neuro-ai" data-category-theme="bio">Bio &amp; Neuro AI</a><a href="#research-econophysics-ai" data-category-theme="finance">Econophysics AI</a></div></nav>
+      <section class="section section-border research-compact" id="hybrid-modeling"><span id="approach"></span><div class="container"><h2>Models, surrogates and agentic workflows</h2><p>These architectures are research proposals. Large Physics Model (LPM) names the proposed subject-specific model layer, connected through SDKs, pipelines and agentic backend and frontend interfaces. Classical simulation and physical references define the problem; physics-informed models and learned surrogates approximate selected quantities. Quantum components are evaluated against matched classical methods.</p><p class="note">Select a diagram node to inspect its role. Selected architectures include expandable study walkthroughs.</p><p class="research-references">Framework references: <a href="https://developer.nvidia.com/physicsnemo" target="_blank" rel="noopener noreferrer">NVIDIA PhysicsNeMo</a> · <a href="https://developer.nvidia.com/cuda-q" target="_blank" rel="noopener noreferrer">NVIDIA CUDA-Q</a></p></div></section> <section class="section architecture-section section-border" id="physics-architecture">
+        <div class="container architecture-grid">
+          <div class="architecture-intro">
+            
+            <h2>Physical modeling architecture</h2>
+            <p>
+              Physical data, modeling, AI workflows, and evaluation each answer a different
+              question. Explore how we organize the research around them.
+            </p>
+            <span class="tag">Research blueprint</span>
+            
+          </div>
+          <div class="architecture-stack">
+            <details class="architecture-layer" name="research-architecture" open>
+              <summary>
+                <span class="layer-index">01</span>
+                <span class="layer-title">Data &amp; provenance</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>What does the model start from?</h3>
+                <p>
+                  Geometry, material configurations, operating conditions, and observations
+                  establish the physical context. Track the source, units, and preparation of each
+                  input.
+                </p>
+                <div class="layer-tags">
+                  <span>Geometry</span>
+                  <span>Conditions</span>
+                  <span>Observations</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A defined system and a traceable reference
+                  dataset.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="research-architecture">
+              <summary>
+                <span class="layer-index">02</span>
+                <span class="layer-title">Physical models</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>Which description fits the system?</h3>
+                <p>
+                  Choose a physical description suited to the domain and regime. Make assumptions,
+                  parameters, and boundary conditions explicit before introducing a learned
+                  approximation.
+                </p>
+                <div class="layer-tags">
+                  <span>Physical regime</span>
+                  <span>Model assumptions</span>
+                  <span>Reference methods</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A model specification with its assumptions and
+                  reference methods.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="research-architecture">
+              <summary>
+                <span class="layer-index">03</span>
+                <span class="layer-title">AI workflows</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>What should the model help explore?</h3>
+                <p>
+                  Investigate learned approximations, parameter studies, and AI-assisted research
+                  workflows. A researcher defines the objective and reviews the choices made along
+                  the way.
+                </p>
+                <div class="layer-tags">
+                  <span>Model development</span>
+                  <span>Parameter studies</span>
+                  <span>Researcher review</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A bounded modeling or exploration task with a
+                  clear objective.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="research-architecture">
+              <summary>
+                <span class="layer-index">04</span>
+                <span class="layer-title">Evaluation &amp; insight</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>When is a prediction useful?</h3>
+                <p>
+                  Compare quantities against a reference, examine behavior on held-out cases, and
+                  document where the approach is applicable. Connect the result to the original
+                  scientific question.
+                </p>
+                <div class="layer-tags">
+                  <span>Reference comparison</span>
+                  <span>Applicability</span>
+                  <span>Interpretation</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A comparison report with conditions, metrics, and
+                  limitations.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section> <section class="section architecture-section" id="quantum-architecture">
+        <div class="container architecture-grid">
+          <div class="architecture-intro">
+            
+            <h2>Quantum modeling architecture</h2>
+            <p>
+              A shared computational foundation supports three distinct modeling programs. A quantum
+              representation is a modeling choice; its usefulness must be demonstrated for the task.
+            </p>
+            <span class="tag">
+              <span class="dot" aria-hidden="true"> </span>Research blueprint</span>
+          </div>
+          <div class="architecture-stack">
+            <details class="architecture-layer" name="quantum-method-layers" open>
+              <summary>
+                <span class="layer-index">01</span>
+                <span class="layer-title">QDT Engine</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>How is a system represented?</h3>
+                <p>
+                  Investigate state reconstruction from classical data, Hamiltonian formulations,
+                  tensor networks, and hybrid state evolution. Noise-aware simulation and error
+                  mitigation are part of the experimental workflow.
+                </p>
+                <div class="layer-tags">
+                  <span>State encoding</span>
+                  <span>Tensor networks</span>
+                  <span>Variational methods</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A domain-specific state model with documented
+                  assumptions.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="quantum-method-layers">
+              <summary>
+                <span class="layer-index">02</span>
+                <span class="layer-title">Digital Twin Builder</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>How does the model become a workflow?</h3>
+                <p>
+                  Organize data ingestion, preprocessing, encoding, twin construction, validation,
+                  and updating. Proposed API and SDK integrations connect the stages while keeping
+                  data lineage and model versions traceable.
+                </p>
+                <div class="layer-tags">
+                  <span>Data preparation</span>
+                  <span>Twin lifecycle</span>
+                  <span>Validation</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A reproducible research pipeline and reference
+                  dataset.
+                </p>
+              </div>
+            </details>
+            <details class="architecture-layer" name="quantum-method-layers">
+              <summary>
+                <span class="layer-index">03</span>
+                <span class="layer-title">AI Orchestration Layer</span>
+                <span class="layer-symbol" aria-hidden="true"> </span>
+              </summary>
+              <div class="layer-body">
+                <h3>Which steps can be assisted or automated?</h3>
+                <p>
+                  Explore AI agents, adaptive parameter search, resource scheduling, anomaly
+                  detection, and natural-language research interfaces. Researcher review defines the
+                  objective and checks the resulting choices.
+                </p>
+                <div class="layer-tags">
+                  <span>AI agents</span>
+                  <span>Adaptive search</span>
+                  <span>Researcher review</span>
+                </div>
+                <p class="layer-output">
+                  <strong>Research output</strong>A reviewed experiment configuration and execution
+                  record.
+                </p>
+                
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
       <section class="section section-border" id="agentic-fluid" aria-labelledby="agentic-fluid-title" data-category-theme="physics"><span id="research-physics-ai" class="anchor-alias" aria-hidden="true"></span>
         <div class="container">
           <div class="section-header">
@@ -315,7 +514,7 @@
           </figure>
           <div class="agentome-core-copy" id="fluid-core">
             <h3>Fluid LPM core</h3>
-            <p>The proposed Fluid LPM would connect flow data and reference simulations with PINNs, neural operators and fluid dynamics surrogates. Reusable flow representations would support training, inference and evaluation against analytical or numerical references, with geometry, forcing and resolution recorded for each comparison.</p>
+            <p>The proposed Fluid LPM connects flow data and reference simulations with PINNs, neural operators and fluid dynamics surrogates. Reusable flow representations support training, inference and evaluation against analytical or numerical references, with geometry, forcing and resolution recorded for each comparison.</p>
             
           </div>
           <details class="agentome-study research-study" aria-labelledby="fluid-study-title">
@@ -485,7 +684,7 @@
           </figure>
           <div class="agentome-core-copy" id="plasma-core">
             <h3>Plasma LPM core</h3>
-            <p>The proposed Plasma LPM would connect diagnostic data with kinetic and fluid simulations, reduced evolution models and field surrogates. Comparisons would retain the plasma regime, normalization and observation operators, with separate checks for energy exchange, field constraints and held-out prediction.</p>
+            <p>The proposed Plasma LPM connects diagnostic data with kinetic and fluid simulations, reduced evolution models and field surrogates. Comparisons retain the plasma regime, normalization and observation operators, with separate checks for energy exchange, field constraints and held-out prediction.</p>
             
           </div>
           <details class="agentome-study research-study" aria-labelledby="plasma-study-title">
@@ -510,97 +709,9 @@
           </details>
           
         </div>
-      </section><section id="thermodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Thermal Physics</h2><span class="planned-badge">Planned</span></div><p>Thermodynamic states, energy balances, equations of state and thermal-process surrogates.</p><div class="research-subject-links" data-research-subject="thermodynamics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#thermal" aria-label="View planned Thermal Physics course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/thermal.html" aria-label="View planned Thermal Physics model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section><section id="electrodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Electrodynamics</h2><span class="planned-badge">Planned</span></div><p>Maxwell equations, electromagnetic fields, wave propagation and field-response surrogates.</p><div class="research-subject-links" data-research-subject="electrodynamics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#electrodynamics" aria-label="View planned Electrodynamics course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/electrodynamics.html" aria-label="View planned Electrodynamics model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section>
-      <section class="section architecture-section" id="quantum-architecture"><span id="research-quantum-ai" class="anchor-alias" aria-hidden="true"></span>
-        <div class="container architecture-grid">
-          <div class="architecture-intro">
-            
-            <h2>Quantum modeling architecture</h2>
-            <p>
-              A shared computational foundation supports three distinct modeling programs. A quantum
-              representation is a modeling choice; its usefulness must be demonstrated for the task.
-            </p>
-            <span class="tag">
-              <span class="dot" aria-hidden="true"> </span>Research blueprint</span>
-          </div>
-          <div class="architecture-stack">
-            <details class="architecture-layer" name="quantum-method-layers" open>
-              <summary>
-                <span class="layer-index">01</span>
-                <span class="layer-title">QDT Engine</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>How is a system represented?</h3>
-                <p>
-                  Investigate state reconstruction from classical data, Hamiltonian formulations,
-                  tensor networks, and hybrid state evolution. Noise-aware simulation and error
-                  mitigation are part of the experimental workflow.
-                </p>
-                <div class="layer-tags">
-                  <span>State encoding</span>
-                  <span>Tensor networks</span>
-                  <span>Variational methods</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A domain-specific state model with documented
-                  assumptions.
-                </p>
-              </div>
-            </details>
-            <details class="architecture-layer" name="quantum-method-layers">
-              <summary>
-                <span class="layer-index">02</span>
-                <span class="layer-title">Digital Twin Builder</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>How does the model become a workflow?</h3>
-                <p>
-                  Organize data ingestion, preprocessing, encoding, twin construction, validation,
-                  and updating. Proposed API and SDK integrations connect the stages while keeping
-                  data lineage and model versions traceable.
-                </p>
-                <div class="layer-tags">
-                  <span>Data preparation</span>
-                  <span>Twin lifecycle</span>
-                  <span>Validation</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A reproducible research pipeline and reference
-                  dataset.
-                </p>
-              </div>
-            </details>
-            <details class="architecture-layer" name="quantum-method-layers">
-              <summary>
-                <span class="layer-index">03</span>
-                <span class="layer-title">AI Orchestration Layer</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>Which steps can be assisted or automated?</h3>
-                <p>
-                  Explore AI agents, adaptive parameter search, resource scheduling, anomaly
-                  detection, and natural-language research interfaces. Researcher review defines the
-                  objective and checks the resulting choices.
-                </p>
-                <div class="layer-tags">
-                  <span>AI agents</span>
-                  <span>Adaptive search</span>
-                  <span>Researcher review</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A reviewed experiment configuration and execution
-                  record.
-                </p>
-                
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section class="section section-border" id="quantum-chemistry" data-category-theme="quantum"><div class="container"><h2>Quantum Chemistry Agentome</h2><span class="status-badge" data-status="in-research">In research</span><div class="research-subject-links" data-research-subject="chemistry" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-chemistry" aria-label="Explore Quantum Chemistry course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/chemistry.html" aria-label="Explore Quantum Chemistry models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div><p>Electronic-structure references, qubit representations and learned molecular surrogates. Define the basis, geometry, charge and target before comparing an energy estimate.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>Molecular geometry, orbital basis, charge/spin, active space, Hamiltonian and the target observable.</p></div><div><h3>Evaluation and limits</h3><p>Compare energies, forces or observables with a matched reference in the same basis and active space. Account for state preparation, optimization, sampling and model error.</p></div></div>
+      </section><section id="thermodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Thermal Physics</h2><span class="planned-badge">Planned</span></div><p>Thermodynamic states, energy balances, equations of state and thermal-process surrogates.</p><div class="research-subject-links" data-research-subject="thermodynamics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#thermal" aria-label="View Thermal Physics (in progress) in Academy">In progress in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/thermal.html" aria-label="View Thermal Physics (in progress) in Studio">In progress in Studio <span aria-hidden="true">↗</span></a></div></div></section><section id="electrodynamics" class="section section-border  planned-physics-section" data-category-theme="physics" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Electrodynamics</h2><span class="planned-badge">Planned</span></div><p>Maxwell equations, electromagnetic fields, wave propagation and field-response surrogates.</p><div class="research-subject-links" data-research-subject="electrodynamics" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/physics-ai.html#electrodynamics" aria-label="View Electrodynamics (in progress) in Academy">In progress in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/electrodynamics.html" aria-label="View Electrodynamics (in progress) in Studio">In progress in Studio <span aria-hidden="true">↗</span></a></div></div></section>
+      
+      <section class="section section-border" id="quantum-chemistry" data-category-theme="quantum"><span id="research-quantum-ai" class="anchor-alias" aria-hidden="true"></span><div class="container"><h2>Quantum Chemistry Agentome</h2><span class="status-badge" data-status="in-research">In research</span><div class="research-subject-links" data-research-subject="chemistry" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-chemistry" aria-label="Explore Quantum Chemistry course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/chemistry.html" aria-label="Explore Quantum Chemistry models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div><p>Electronic-structure references, qubit representations and learned molecular surrogates. Define the basis, geometry, charge and target before comparing an energy estimate.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>Molecular geometry, orbital basis, charge/spin, active space, Hamiltonian and the target observable.</p></div><div><h3>Evaluation and limits</h3><p>Compare energies, forces or observables with a matched reference in the same basis and active space. Account for state preparation, optimization, sampling and model error.</p></div></div>
 <details class="agentome-fallback" id="chemistry-agents">
             <summary>Explore Quantum Chemistry Agentome roles</summary>
             <div class="agentome-role-groups">
@@ -695,7 +806,7 @@
           </figure>
           <div class="agentome-core-copy" id="chemistry-core">
             <h3>Chemistry LPM core</h3>
-<p>The proposed Chemistry LPM would connect molecular inputs, electronic-structure references and quantum calculations with learned representations and chemistry surrogates. Each comparison would specify geometry, basis, charge, spin, active space and target observables, distinguishing solver error from the approximation defining the molecular problem.</p>
+<p>The proposed Chemistry LPM connects molecular inputs, electronic-structure references and quantum calculations with learned representations and chemistry surrogates. Each comparison specifies geometry, basis, charge, spin, active space and target observables, distinguishing solver error from the approximation defining the molecular problem.</p>
           </div>
           
 </div></section><section class="section section-border" id="agentic-matter" aria-labelledby="agentic-matter-title" data-category-theme="quantum">
@@ -842,12 +953,12 @@
           </figure>
           <div class="agentome-core-copy" id="matter-core">
             <h3>Matter LPM core</h3>
-            <p>The proposed Matter LPM would connect lattice Hamiltonians, many-body references and quantum simulations with state representations and observable surrogates. Studies would examine phases, correlations or dynamics through controlled finite-system references, with symmetry, truncation and finite-size assumptions recorded.</p>
+            <p>The proposed Matter LPM connects lattice Hamiltonians, many-body references and quantum simulations with state representations and observable surrogates. Studies examine phases, correlations or dynamics through controlled finite-system references, with symmetry, truncation and finite-size assumptions recorded.</p>
           </div>
           <details class="agentome-study research-study"><summary id="matter-study-title">Following a correlated electron pair</summary><ol><li><strong>Fix the model.</strong> Specify hopping, on-site repulsion, particle number and boundary conditions for a Hubbard dimer.</li><li><strong>Estimate the dynamics.</strong> Evolve a prepared two-electron state with the candidate solver and measure double occupancy over time.</li><li><strong>Check the reference.</strong> Compare exact evolution in the same sector, vary the time step and record uncertainty and symmetry checks.</li></ol></details>
           
         </div>
-      </section><section class="section section-border planned-subject-section" id="agentic-fields" data-category-theme="quantum" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Quantum Fields</h2><span class="planned-badge">Planned</span></div><p>Computational quantum field theory, lattice gauge theory and lattice QCD. Research details will be added as this subject develops.</p><div class="research-subject-links" data-research-subject="quantum-fields" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-fields" aria-label="View planned Quantum Fields course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/quantum-fields.html" aria-label="View planned Quantum Fields model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section>
+      </section><section class="section section-border planned-subject-section" id="agentic-fields" data-category-theme="quantum" data-status="planned"><div class="container"><div class="planned-subject-heading"><h2>Quantum Fields</h2><span class="planned-badge">Planned</span></div><p>Computational quantum field theory, lattice gauge theory and lattice QCD. Research details will be added as this subject develops.</p><div class="research-subject-links" data-research-subject="quantum-fields" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/quantum-ai.html#quantum-fields" aria-label="View Quantum Fields (in progress) in Academy">In progress in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/quantum-fields.html" aria-label="View Quantum Fields (in progress) in Studio">In progress in Studio <span aria-hidden="true">↗</span></a></div></div></section>
       <section class="section section-border" id="agentic-omics" aria-labelledby="agentic-omics-title" data-category-theme="bio"><span id="research-bio-neuro-ai" class="anchor-alias" aria-hidden="true"></span>
         <div class="container">
           <div class="section-header">
@@ -991,7 +1102,7 @@
           </figure>
           <div class="agentome-core-copy" id="omics-core">
             <h3>Omics LPM core</h3>
-            <p>The proposed Omics LPM would connect molecular assays, reference atlases and donor metadata with multi-omics integration and cellular-state surrogates. Evaluation would preserve assay, population and donor boundaries, separating representation quality, response prediction and independent biological evidence.</p>
+            <p>The proposed Omics LPM connects molecular assays, reference atlases and donor metadata with multi-omics integration and cellular-state surrogates. Evaluation preserves assay, population and donor boundaries, separating representation quality, response prediction and independent biological evidence.</p>
             
           </div>
           <details class="agentome-study research-study">
@@ -1165,11 +1276,11 @@
           </figure>
           <div class="agentome-core-copy" id="core">
             <h3>BCI LPM core</h3>
-            <p>The proposed BCI LPM would connect EEG preprocessing, neural signal representations and decoding with neural dynamics surrogates. Comparisons would retain recording provenance, preprocessing and calibration conventions, with independent session or subject tests and a clear distinction between offline prediction and interactive performance.</p>
+            <p>The proposed BCI LPM connects EEG preprocessing, neural signal representations and decoding with neural dynamics surrogates. Comparisons retain recording provenance, preprocessing and calibration conventions, with independent session or subject tests and a clear distinction between offline prediction and interactive performance.</p>
             
           </div>
           <details class="agentome-study research-study" aria-labelledby="agentome-study-heading">
-            <summary id="agentome-study-heading">How a recording session would move through Agentome</summary>
+            <summary id="agentome-study-heading">How a recording session moves through Agentome</summary>
             <ol>
               <li>
                 <strong>Prepare the recording.</strong> Align EEG windows with reading, practice,
@@ -1358,7 +1469,7 @@
           </figure>
           <div class="agentome-core-copy" id="finance-core">
             <h3>Finance LPM core</h3>
-            <p>The proposed Finance LPM would connect point-in-time market data, statistical references and scenario models with time-ordered surrogate evaluation. Market and futures studies would retain separate targets, contract accounting and research records. Predictive tests, assumed scenario mechanisms and causal claims would remain distinct.</p>
+            <p>The proposed Finance LPM connects point-in-time market data, statistical references and scenario models with time-ordered surrogate evaluation. Market and futures studies retain separate targets, contract accounting and research records. Predictive tests, assumed scenario mechanisms and causal claims remain distinct.</p>
           </div>
           <details class="agentome-study research-study" aria-labelledby="finance-study-title">
             <summary id="finance-study-title">Comparing portfolio solvers on a historical rebalance</summary>
@@ -1381,119 +1492,8 @@
           </details>
           
         </div>
-      </section><section class="section section-border" id="algorithmic-trading" data-category-theme="finance"><div class="container"><h2>Futures &amp; Systematic Trading</h2><span class="status-badge" data-status="in-research">In research</span><div class="research-subject-links" data-research-subject="trading" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#futures" aria-label="Explore Futures &amp; Systematic Trading course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/futures.html" aria-label="Explore Futures &amp; Systematic Trading models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div><p>We’re developing SDKs and pipelines for futures data, strategy research and contract-aware surrogates. The proposed Large Physics Model (LPM) for Futures &amp; Systematic Trading connects subject-specific surrogate models with agentic interfaces for backend development and frontend research communication.</p><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>As-of price/contract histories, session/calendar rules, split boundaries, multipliers, costs and position constraints.</p></div><div><h3>Evaluation and limits</h3><p>Use time-ordered held-out periods and training-only transformations. Reconcile contract P&amp;L, roll treatment and costs; synthetic results do not establish live trading performance.</p></div></div></div></section><section id="quantum-finance" class="section section-border planned-finance-section" data-category-theme="finance" data-status="planned"><div class="container"><div class="feature-grid"><div class="feature-visual"><img src="../assets/images/subjects/quantum-finance-v2.png?v=fbb978523133" srcset="../assets/images/subjects/quantum-finance-v2.w480.webp?v=d29678aff13f 480w, ../assets/images/subjects/quantum-finance-v2.w960.webp?v=f984c680901b 960w, ../assets/images/subjects/quantum-finance-v2.w1440.webp?v=c1e9976d3a12 1440w, ../assets/images/subjects/quantum-finance-v2.png?v=fbb978523133 1536w" sizes="(max-width: 640px) 92vw, 360px" alt="Luminous amber quantum circuit flowing into a probability ribbon and financial surface" loading="lazy" width="256" height="256" /></div><div class="feature-copy"><h2>Quantum Finance</h2><span class="planned-badge">Planned</span><p>Quantum and hybrid approaches to financial modeling, with classical benchmarks and explicit resource accounting.</p><p>This subject is planned. Detailed models and research results will be added as the work develops.</p></div></div><div class="research-subject-links" data-research-subject="quantum-finance" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#quantum-finance" aria-label="View planned Quantum Finance course outlines in Academy">Academy plans <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/quantum-finance.html" aria-label="View planned Quantum Finance model collection in Studio">Studio plans <span aria-hidden="true">↗</span></a></div></div></section>
-      <section class="section architecture-section section-border" id="physics-architecture">
-        <div class="container architecture-grid">
-          <div class="architecture-intro">
-            
-            <h2>Physical modeling architecture</h2>
-            <p>
-              Physical data, modeling, AI workflows, and evaluation each answer a different
-              question. Explore how we organize the research around them.
-            </p>
-            <span class="tag">Research blueprint</span>
-            
-          </div>
-          <div class="architecture-stack">
-            <details class="architecture-layer" name="research-architecture" open>
-              <summary>
-                <span class="layer-index">01</span>
-                <span class="layer-title">Data &amp; provenance</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>What does the model start from?</h3>
-                <p>
-                  Geometry, material configurations, operating conditions, and observations
-                  establish the physical context. Track the source, units, and preparation of each
-                  input.
-                </p>
-                <div class="layer-tags">
-                  <span>Geometry</span>
-                  <span>Conditions</span>
-                  <span>Observations</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A defined system and a traceable reference
-                  dataset.
-                </p>
-              </div>
-            </details>
-            <details class="architecture-layer" name="research-architecture">
-              <summary>
-                <span class="layer-index">02</span>
-                <span class="layer-title">Physical models</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>Which description fits the system?</h3>
-                <p>
-                  Choose a physical description suited to the domain and regime. Make assumptions,
-                  parameters, and boundary conditions explicit before introducing a learned
-                  approximation.
-                </p>
-                <div class="layer-tags">
-                  <span>Physical regime</span>
-                  <span>Model assumptions</span>
-                  <span>Reference methods</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A model specification with its assumptions and
-                  reference methods.
-                </p>
-              </div>
-            </details>
-            <details class="architecture-layer" name="research-architecture">
-              <summary>
-                <span class="layer-index">03</span>
-                <span class="layer-title">AI workflows</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>What should the model help explore?</h3>
-                <p>
-                  Investigate learned approximations, parameter studies, and AI-assisted research
-                  workflows. A researcher defines the objective and reviews the choices made along
-                  the way.
-                </p>
-                <div class="layer-tags">
-                  <span>Model development</span>
-                  <span>Parameter studies</span>
-                  <span>Researcher review</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A bounded modeling or exploration task with a
-                  clear objective.
-                </p>
-              </div>
-            </details>
-            <details class="architecture-layer" name="research-architecture">
-              <summary>
-                <span class="layer-index">04</span>
-                <span class="layer-title">Evaluation &amp; insight</span>
-                <span class="layer-symbol" aria-hidden="true"> </span>
-              </summary>
-              <div class="layer-body">
-                <h3>When is a prediction useful?</h3>
-                <p>
-                  Compare quantities against a reference, examine behavior on held-out cases, and
-                  document where the approach is applicable. Connect the result to the original
-                  scientific question.
-                </p>
-                <div class="layer-tags">
-                  <span>Reference comparison</span>
-                  <span>Applicability</span>
-                  <span>Interpretation</span>
-                </div>
-                <p class="layer-output">
-                  <strong>Research output</strong>A comparison report with conditions, metrics, and
-                  limitations.
-                </p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
+      </section><section class="section section-border" id="algorithmic-trading" data-category-theme="finance"><div class="container"><h2>Futures &amp; Systematic Trading</h2><span class="status-badge" data-status="in-research">In research</span><div class="research-subject-links" data-research-subject="trading" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#futures" aria-label="Explore Futures &amp; Systematic Trading course outlines in Academy">Learn in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/futures.html" aria-label="Explore Futures &amp; Systematic Trading models and methods in Studio">Models in Studio <span aria-hidden="true">↗</span></a></div><div class="domain-details-grid"><div><h3>Subject research scope</h3><p>As-of price/contract histories, session/calendar rules, split boundaries, multipliers, costs and position constraints.</p></div><div><h3>Evaluation and limits</h3><p>Use time-ordered held-out periods and training-only transformations. Reconcile contract P&amp;L, roll treatment and costs; synthetic results do not establish live trading performance.</p></div></div></div></section><section id="quantum-finance" class="section section-border planned-finance-section" data-category-theme="finance" data-status="planned"><div class="container"><div class="feature-grid"><div class="feature-visual"><img src="../assets/images/subjects/quantum-finance-v2.png?v=fbb978523133" srcset="../assets/images/subjects/quantum-finance-v2.w480.webp?v=d29678aff13f 480w, ../assets/images/subjects/quantum-finance-v2.w960.webp?v=f984c680901b 960w, ../assets/images/subjects/quantum-finance-v2.w1440.webp?v=c1e9976d3a12 1440w, ../assets/images/subjects/quantum-finance-v2.png?v=fbb978523133 1536w" sizes="(max-width: 640px) 92vw, 360px" alt="Luminous amber quantum circuit flowing into a probability ribbon and financial surface" loading="lazy" width="256" height="256" /></div><div class="feature-copy"><h2>Quantum Finance</h2><span class="planned-badge">Planned</span><p>Quantum and hybrid approaches to financial modeling, with classical benchmarks and explicit resource accounting.</p><p>This subject is planned. Detailed models and research results will be added as the work develops.</p></div></div><div class="research-subject-links" data-research-subject="quantum-finance" data-connection-scope="subject"><a class="context-site-link" data-related-site="academy" href="https://academy.mindversecomputing.com/pages/econophysics-ai.html#quantum-finance" aria-label="View Quantum Finance (in progress) in Academy">In progress in Academy <span aria-hidden="true">↗</span></a><a class="context-site-link" data-related-site="studio" href="https://studio.mindversecomputing.com/subjects/quantum-finance.html" aria-label="View Quantum Finance (in progress) in Studio">In progress in Studio <span aria-hidden="true">↗</span></a></div></div></section>
+      
       <section class="section section-border research-compact" id="methods"><div class="container"><h2>Represent, optimize and execute</h2><p>Hamiltonians, tensor networks (MPS and PEPS), variational methods (VQE and QAOA), inverse modeling, circuit synthesis, circuit cutting and noise-aware execution are selected for the task and compute budget.</p></div></section>
       <section class="section" id="evaluation">
         <div class="container split-section">
@@ -1592,15 +1592,14 @@
             <noscript><p class="form-help">Please enable JavaScript to subscribe.</p></noscript>
           </form>
         </section>
-        <section class="footer-applications" id="footer-applications" aria-labelledby="footer-applications-title"><div class="footer-applications-heading"><h2 id="footer-applications-title">Applications</h2><a href="services.html">Explore applications <span aria-hidden="true">↗</span></a></div><nav class="footer-applications-grid" aria-label="Applications by research category"><section class="footer-application-category" data-category-theme="physics"><h3 class="footer-category-title">Physics AI</h3><ul><li><a href="services.html#fluid-dynamics">Fluid Dynamics<span class="status-badge" data-status="available">Available</span></a></li><li><a href="services.html#plasma-dynamics">Plasma Dynamics<span class="status-badge" data-status="available">Available</span></a></li><li><a href="services.html#thermodynamics">Thermal Physics<span class="planned-badge">Planned</span></a></li><li><a href="services.html#electrodynamics">Electrodynamics<span class="planned-badge">Planned</span></a></li></ul></section><section class="footer-application-category" data-category-theme="quantum"><h3 class="footer-category-title">Quantum AI</h3><ul><li><a href="services.html#quantum-chemistry-applications">Quantum Chemistry<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#quantum-matter">Quantum Matter<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#quantum-fields-applications">Quantum Fields<span class="planned-badge">Planned</span></a></li></ul></section><section class="footer-application-category" data-category-theme="bio"><h3 class="footer-category-title">Bio &amp; Neuro AI</h3><ul><li><a href="services.html#omics-applications">Multi-Omics Integration<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#mind-applications">Brain Computer Interface<span class="status-badge" data-status="in-research">In research</span></a></li></ul></section><section class="footer-application-category" data-category-theme="finance"><h3 class="footer-category-title">Econophysics AI</h3><ul><li><a href="services.html#finance-applications">Market Surrogates<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#algorithmic-trading-applications">Futures &amp; Systematic Trading<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#quantum-finance-applications">Quantum Finance<span class="planned-badge">Planned</span></a></li></ul></section></nav></section><div class="footer-main">
+        <section class="footer-applications" id="footer-applications" aria-labelledby="footer-applications-title"><div class="footer-applications-heading"><h2 id="footer-applications-title">Applications</h2><a href="services.html">Explore applications <span aria-hidden="true">↗</span></a></div><nav class="footer-applications-grid" aria-label="Applications by research category"><section class="footer-application-category" data-category-theme="physics"><h3 class="footer-category-title">Physics AI</h3><ul><li><a href="services.html#fluid-dynamics">Fluid Dynamics<span class="status-badge" data-status="available">Available</span></a></li><li><a href="services.html#plasma-dynamics">Plasma Dynamics<span class="status-badge" data-status="available">Available</span></a></li><li><a href="services.html#thermodynamics">Thermal Physics<span class="planned-badge">Planned</span></a></li><li><a href="services.html#electrodynamics">Electrodynamics<span class="planned-badge">Planned</span></a></li></ul></section><section class="footer-application-category" data-category-theme="quantum"><h3 class="footer-category-title">Quantum AI</h3><ul><li><a href="services.html#quantum-chemistry-applications">Quantum Chemistry<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#quantum-matter">Quantum Matter<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#quantum-fields-applications">Quantum Fields<span class="planned-badge">Planned</span></a></li></ul></section><section class="footer-application-category" data-category-theme="bio"><h3 class="footer-category-title">Bio &amp; Neuro AI</h3><ul><li><a href="services.html#omics-applications">Multi-Omics Integration<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#mind-applications">Brain Computer Interface<span class="status-badge" data-status="in-research">In research</span></a></li></ul></section><section class="footer-application-category" data-category-theme="finance"><h3 class="footer-category-title">Econophysics AI</h3><ul><li><a href="services.html#finance-applications">Market Surrogates<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#algorithmic-trading-applications">Futures &amp; Systematic Trading<span class="status-badge" data-status="in-research">In research</span></a></li><li><a href="services.html#quantum-finance-applications">Quantum Finance<span class="planned-badge">Planned</span></a></li></ul></section></nav></section><nav class="footer-site-links" aria-label="Site pages"><a href="platform.html">Platform</a><a href="services.html">Applications</a><a href="research.html">Research</a><a href="https://studio.mindversecomputing.com/">Studio</a><a href="https://academy.mindversecomputing.com/">Academy</a><a href="contact.html">Contact</a></nav><div class="footer-main">
           <div class="footer-brand">
             <a class="brand" href="../index.html" aria-label="Mindverse Computing home"
               ><img src="../assets/images/brand-mark.png?v=42b4e7ed02aa" alt="" width="39" height="39" /><span
                 class="brand-name"
                 >Mindverse Computing</span></a>
             <p>
-              Physics AI for complex systems. Hybrid models, scientific insight, and new
-              computational possibilities.
+              Physics AI for complex systems. SDKs, pipelines and Large Physics Models for flows, plasmas, matter, cells, neural dynamics and markets.
             </p>
           </div>
           

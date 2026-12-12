@@ -391,7 +391,7 @@ L 816.48 483.3
 " style="fill: none; stroke: #23394c; stroke-width: 1.5; stroke-linecap: square"/>
   </g>
   <g id="text_14">
-   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #74d7f0" x="56.16" y="28.62" transform="rotate(-0 56.16 28.62)">RESTORATION / ADAPTIVE SESSION ENGINE</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #74d7f0" x="56.16" y="28.62" transform="rotate(-0 56.16 28.62)">SESSIONS / ADAPTIVE SESSION ENGINE</text>
   </g>
   <g id="text_15">
    <text style="font-weight: 500; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #e5f1f7" x="56.16" y="65.88" transform="rotate(-0 56.16 65.88)">Session events and evolving state</text>
