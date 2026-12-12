@@ -1,0 +1,145 @@
+/* Platform, Applications and Research: a numbered chapter opener for each research
+   category, and sections that rise into view as the reader scrolls
+   (assets/js/page-chapters.js; built by tools/page_chapters.py). Without JavaScript,
+   or with reduced motion, everything is shown at once. */
+.page-chapter-opener {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-content: end;
+  min-height: min(50vh, 540px);
+  padding: clamp(88px, 12vh, 140px) 0 clamp(44px, 7vh, 72px);
+  border-top: 1px solid var(--line);
+}
+.page-category-group:has(> .page-chapter-opener) {
+  border-top: 0;
+}
+.page-chapter-opener::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 78% at 8% 58%, color-mix(in srgb, var(--category-accent) 17%, transparent), transparent 72%),
+    radial-gradient(36% 60% at 92% 24%, color-mix(in srgb, var(--category-accent) 7%, transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.page-chapter-opener::after {
+  content: attr(data-chapter);
+  position: absolute;
+  right: max(var(--gutter), calc((100% - var(--max)) / 2));
+  bottom: -0.2em;
+  z-index: -1;
+  pointer-events: none;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(170px, 25vw, 380px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--category-accent) 42%, transparent);
+}
+.page-chapter-opener .page-category-heading,
+[data-category-theme] .page-chapter-opener .page-category-heading {
+  display: block;
+  border-top: 0;
+  padding-top: 0;
+}
+.page-chapter-index {
+  margin: 0 0 22px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.page-chapter-index span {
+  color: var(--category-accent);
+}
+.page-chapter-index::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 16px;
+  background: var(--category-accent);
+}
+[data-category-theme] .page-chapter-opener .page-category-title,
+.page-chapter-opener .page-category-heading .page-category-title {
+  max-width: 11ch;
+  margin: 0;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(52px, 6.6vw, 108px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.page-category-group > .page-chapter-opener + .section,
+.page-chapter-opener + .section {
+  border-top: 0;
+}
+
+/* The sticky category bar marks the category being read. */
+.category-jump a {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.category-jump a[aria-current="true"] {
+  border-color: var(--category-accent);
+  background: color-mix(in srgb, var(--category-accent) 18%, transparent);
+  color: var(--text);
+}
+
+/* Scroll reveal. */
+.chapters-reveal section[data-chapter-reveal],
+.chapters-reveal .page-chapter-opener[data-chapter-reveal] .page-category-heading > *,
+.chapters-reveal .page-chapter-opener[data-chapter-reveal]::after {
+  opacity: 0;
+  transform: translateY(44px);
+  transition:
+    opacity 0.95s cubic-bezier(0.2, 0.65, 0.2, 1),
+    transform 0.95s cubic-bezier(0.2, 0.65, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.chapters-reveal .page-chapter-opener[data-chapter-reveal] .page-category-heading > :nth-child(2) {
+  --reveal-delay: 0.12s;
+}
+.chapters-reveal .page-chapter-opener[data-chapter-reveal]::after {
+  --reveal-delay: 0.2s;
+  transform: translateY(80px);
+}
+.chapters-reveal section.is-revealed,
+.chapters-reveal .page-chapter-opener.is-revealed .page-category-heading > *,
+.chapters-reveal .page-chapter-opener.is-revealed::after {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .page-chapter-opener {
+    min-height: 0;
+    padding: 84px 0 36px;
+  }
+  .page-chapter-opener::after {
+    font-size: clamp(130px, 38vw, 220px);
+  }
+}
+@media (max-width: 640px) {
+  .page-chapter-opener {
+    padding: 64px 0 28px;
+  }
+  .page-chapter-opener::after {
+    display: none;
+  }
+  [data-category-theme] .page-chapter-opener .page-category-title,
+  .page-chapter-opener .page-category-heading .page-category-title {
+    font-size: clamp(42px, 12vw, 56px);
+  }
+  .chapters-reveal section[data-chapter-reveal],
+  .chapters-reveal .page-chapter-opener[data-chapter-reveal] .page-category-heading > * {
+    transform: translateY(26px);
+  }
+}

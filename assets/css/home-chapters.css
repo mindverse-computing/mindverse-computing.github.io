@@ -1,0 +1,268 @@
+/* Home page: one full-height chapter per research category (Physics AI, Quantum AI,
+   Bio & Neuro AI, Econophysics AI). The intro stays pinned while the subject cards
+   rise into view one by one. Without JavaScript, or with reduced motion, everything
+   is shown at once. */
+.home-chapters {
+  position: relative;
+  padding-bottom: 0;
+}
+.home-chapters > .container .section-header {
+  margin-bottom: 0;
+}
+.home-chapter {
+  --chapter: #79d5ef;
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(84px, 11vh, 132px) 0;
+  border-top: 1px solid var(--line);
+  overflow: clip;
+  isolation: isolate;
+}
+.home-chapters .domain-category-group.home-chapter + .domain-category-group.home-chapter {
+  margin-top: 0;
+}
+.home-chapters > .container + .home-chapter-rail + .home-chapter,
+.home-chapters > .container + .home-chapter {
+  margin-top: 54px;
+}
+.home-chapter[data-category-theme="quantum"] { --chapter: #bda2ff; }
+.home-chapter[data-category-theme="bio"] { --chapter: #77d8bc; }
+.home-chapter[data-category-theme="finance"] { --chapter: #f5bf75; }
+.home-chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 60% at 8% 22%, color-mix(in srgb, var(--chapter) 15%, transparent), transparent 72%),
+    radial-gradient(40% 50% at 96% 92%, color-mix(in srgb, var(--chapter) 7%, transparent), transparent 70%);
+  opacity: 0.55;
+  transition: opacity 1.2s ease;
+}
+.home-chapter.is-active::before {
+  opacity: 1;
+}
+.home-chapter-inner {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 2fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+.home-chapter-intro {
+  position: sticky;
+  top: 140px;
+}
+.home-chapter-index {
+  margin: 0 0 22px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.home-chapter-index span {
+  color: var(--chapter);
+}
+.home-chapter-index::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 16px;
+  background: var(--chapter);
+}
+.home-chapters .home-chapter .research-category-title {
+  margin: 0 0 26px;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(40px, 4.4vw, 66px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--text);
+}
+.home-chapter-lead {
+  margin: 0 0 14px;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.25;
+  color: var(--text);
+}
+.home-chapter-text {
+  max-width: 36ch;
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.home-chapter .product-scope-link {
+  color: var(--chapter);
+}
+
+/* Subject cards: one full-width panel per subject, read one after another. */
+.home-chapters .home-chapter .integrated-domain-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 80px;
+}
+.home-chapters .home-chapter .domain-card {
+  display: block;
+}
+.home-chapters .home-chapter .domain-card > * {
+  grid-column: auto;
+  grid-row: auto;
+}
+.home-chapters .home-chapter .domain-grid.integrated-domain-grid .domain-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 2.6;
+  margin: 0 0 22px;
+}
+.home-chapters .home-chapter .domain-grid.integrated-domain-grid .domain-image img {
+  width: 100%;
+  height: 100%;
+}
+.home-chapters .home-chapter .domain-card h4 {
+  min-height: 0;
+  font-size: clamp(24px, 2vw, 30px);
+}
+
+/* Scroll reveal (enabled by assets/js/home-chapters.js). */
+.chapters-reveal .home-chapter-intro > *,
+.chapters-reveal .home-chapter .domain-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.65, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.65, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.chapters-reveal .home-chapter-intro.is-revealed > *,
+.chapters-reveal .home-chapter .domain-card.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+.chapters-reveal .home-chapter-intro > :nth-child(2) { --reveal-delay: 0.1s; }
+.chapters-reveal .home-chapter-intro > :nth-child(3) { --reveal-delay: 0.2s; }
+.chapters-reveal .home-chapter-intro > :nth-child(n + 4) { --reveal-delay: 0.3s; }
+
+/* Chapter rail: fixed on wide screens while the chapters are on screen. */
+.home-chapter-rail {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .home-chapter-rail {
+    position: fixed;
+    top: 50%;
+    right: 18px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .chapters-in-view .home-chapter-rail {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .home-chapter-rail a {
+    --chapter: #79d5ef;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 24px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .home-chapter-rail a:nth-child(2) { --chapter: #bda2ff; }
+  .home-chapter-rail a:nth-child(3) { --chapter: #77d8bc; }
+  .home-chapter-rail a:nth-child(4) { --chapter: #f5bf75; }
+  .home-chapter-rail a .rail-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .home-chapter-rail a::after {
+    content: "";
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.6;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+  .home-chapter-rail a:hover,
+  .home-chapter-rail a:focus-visible,
+  .home-chapter-rail a[aria-current="true"] {
+    color: var(--text);
+  }
+  .home-chapter-rail a[aria-current="true"]::after {
+    width: 34px;
+    background: var(--chapter);
+    opacity: 1;
+  }
+}
+@media (min-width: 1680px) {
+  .home-chapter-rail a .rail-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    text-transform: uppercase;
+  }
+}
+
+/* Tablet and phone: stacked chapters, natural height, intro not pinned. */
+@media (max-width: 1000px) {
+  .home-chapters .home-chapter .domain-grid.integrated-domain-grid .domain-image {
+    aspect-ratio: 2.1;
+  }
+  .home-chapters .home-chapter .integrated-domain-grid {
+    gap: 64px;
+  }
+  .home-chapter {
+    min-height: 0;
+    padding: 72px 0;
+  }
+  .home-chapter-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .home-chapter-intro {
+    position: static;
+  }
+  .home-chapter-text {
+    max-width: 60ch;
+  }
+}
+@media (max-width: 640px) {
+  .home-chapter {
+    padding: 56px 0;
+  }
+  .home-chapters .home-chapter .integrated-domain-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .home-chapters .home-chapter .domain-grid.integrated-domain-grid .domain-image {
+    aspect-ratio: 1.6;
+  }
+  .chapters-reveal .home-chapter-intro > *,
+  .chapters-reveal .home-chapter .domain-card {
+    transform: translateY(24px);
+  }
+}

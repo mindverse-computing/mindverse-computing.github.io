@@ -24,7 +24,7 @@
       ['quantum-sdk','Quantum SDKs','Quantum','SDKs'],
       ['chemistry-pipeline','Chemistry pipeline','Chemistry','Pipeline'],
       ['quantum-mcp','Quantum MCP','Quantum','MCP'],
-      ['matter-lpm','Matter LPM','Matter','LPM'],
+      ['matter-lpm','Matter NQS','Matter','NQS'],
       ['quantum-artifacts','Quantum study artifacts','Quantum','Artifacts']
     ],subjects:[
       ['chemistry','Quantum Chemistry','Chemistry',-75,'chemistry-pipeline'],
